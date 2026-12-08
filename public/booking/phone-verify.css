@@ -1,0 +1,68 @@
+.phone-verification {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px;
+  padding: 12px 14px;
+  border: 1px solid #ecd9d0;
+  border-radius: 14px;
+  background: #fff3ed;
+  font-size: 13px;
+}
+.phone-verification p { margin: 0; }
+.phone-verification-status { font-weight: 600; overflow-wrap: anywhere; }
+.phone-verification-entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 8px;
+}
+.phone-verification-entry label { display: grid; flex: 1 1 9rem; gap: 5px; min-width: 0; }
+.phone-verification-loading > div { display: grid; flex: 1 1 9rem; gap: 5px; min-width: 0; }
+.phone-verification-loading > div .booking-sheen:first-child { width: min(62%, 106px); height: 14px; }
+.phone-verification-loading > div .booking-sheen:last-child { height: 46px; border-radius: 12px; }
+.phone-verification-loading > .booking-sheen { width: min(100%, 108px); height: 44px; border-radius: 12px; }
+.phone-verification-code {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 11px;
+  border: 1px solid var(--control-line, #a49990);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .14em;
+}
+.phone-verification-code[aria-invalid="true"] { border-color: #a22422; }
+.phone-verification-button,
+.phone-verification-resend {
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: transparent;
+  color: #a3311b;
+  font-weight: 600;
+}
+.phone-verification-button { padding-inline: 12px; border-color: #bf7e6a; background: #fff; }
+.phone-verification-resend { padding-inline: 0; text-decoration: underline; text-underline-offset: 3px; }
+.phone-verification-button:enabled:hover { background: #fce3d7; }
+.phone-verification-resend:enabled:hover { color: #772411; }
+.phone-verification button:disabled { color: #655951; text-decoration: none; }
+.phone-verification-error { color: #a22422; }
+.phone-verification-error:empty { margin-top: -8px; }
+.phone-verification-actions:has(button[hidden]) { display: none; }
+.phone-verification-note { color: #655951; font-size: 12px; }
+.phone-verification :focus-visible, .booking-whatsapp input:focus-visible { outline: 2px solid #a3311b; outline-offset: 2px; }
+.booking-whatsapp {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.booking-whatsapp input { width: 18px; height: 18px; margin: 0; accent-color: #a3311b; }
+@media (forced-colors: active) {
+  .phone-verification :focus-visible, .booking-whatsapp input:focus-visible { outline-color: Highlight; }
+}

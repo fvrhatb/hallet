@@ -1,0 +1,74 @@
+.level-emblem {
+  --level-size: 43px;
+  --level-bright: #ffbc8b;
+  --level-mid: #f67b47;
+  --level-dark: #8d2b16;
+  --level-outline: polygon(50% 0, 89% 19%, 95% 62%, 78% 85%, 50% 100%, 22% 85%, 5% 62%, 11% 19%);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--level-size);
+  height: var(--level-size);
+  vertical-align: middle;
+  filter: drop-shadow(0 3px 3px #4a202339);
+}
+.level-emblem[data-palette='copper'] { --level-bright: #ffe2bf; --level-mid: #d98e63; --level-dark: #77321f; }
+.level-emblem[data-palette='gold'] { --level-bright: #fff1ad; --level-mid: #edbb5a; --level-dark: #775015; }
+.level-emblem[data-palette='amethyst'] { --level-bright: #f8d4ff; --level-mid: #c083e7; --level-dark: #64338c; }
+.level-emblem[data-palette='aurora'] { --level-bright: #a9f4ef; --level-mid: #85a7ee; --level-dark: #3e3b91; }
+.level-emblem[data-palette='crown'] { --level-bright: #fff0b0; --level-mid: #e9a0ee; --level-dark: #713c9f; }
+.level-emblem[data-visual='ember'] { --level-outline: polygon(52% 0, 67% 28%, 81% 17%, 94% 61%, 75% 88%, 50% 100%, 21% 86%, 6% 60%, 28% 24%, 37% 39%); }
+.level-emblem[data-visual='copper'] { --level-outline: polygon(30% 4%, 70% 4%, 95% 29%, 95% 71%, 70% 96%, 30% 96%, 5% 71%, 5% 29%); }
+.level-emblem[data-visual='gold'] { --level-outline: polygon(50% 0, 64% 16%, 85% 14%, 85% 35%, 100% 50%, 85% 64%, 85% 85%, 64% 85%, 50% 100%, 36% 85%, 15% 85%, 15% 64%, 0 50%, 15% 36%, 15% 15%, 36% 16%); }
+.level-emblem[data-visual='amethyst'] { --level-outline: polygon(50% 0, 99% 39%, 79% 78%, 50% 100%, 21% 78%, 1% 39%); }
+.level-emblem[data-visual='aurora'] { --level-outline: polygon(50% 0, 67% 17%, 89% 14%, 90% 38%, 100% 56%, 86% 79%, 66% 80%, 50% 100%, 34% 80%, 14% 79%, 0 56%, 10% 38%, 11% 14%, 33% 17%); }
+.level-emblem[data-visual='crown'] { --level-outline: polygon(49% 0, 67% 22%, 92% 5%, 98% 52%, 80% 82%, 50% 100%, 20% 82%, 2% 52%, 8% 5%, 32% 22%); }
+.level-emblem[data-earned='false'] { --level-bright: #e6ddd8; --level-mid: #afa09a; --level-dark: #5d504d; }
+.level-emblem-face {
+  position: relative;
+  isolation: isolate;
+  width: 89%;
+  height: 94%;
+  display: grid;
+  place-items: center;
+  clip-path: var(--level-outline);
+  background: conic-gradient(from 26deg, var(--level-bright), var(--level-mid) 26%, var(--level-dark) 53%, var(--level-mid) 74%, var(--level-bright));
+  color: #fff;
+}
+.level-emblem-face::before {
+  position: absolute;
+  z-index: -1;
+  inset: 10%;
+  clip-path: inherit;
+  background: linear-gradient(150deg, var(--level-dark), #201020 84%);
+  content: '';
+}
+.level-emblem-face span { font: 650 calc(var(--level-size) * .38)/1 Poppins, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.level-emblem[data-advanced='true']::before,
+.level-emblem[data-advanced='true']::after {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+}
+.level-emblem[data-advanced='true']::before {
+  z-index: -1;
+  inset: 6%;
+  background: radial-gradient(var(--level-bright), var(--level-mid) 35%, transparent 70%);
+  animation: level-emblem-aura 2.2s ease-in-out infinite alternate;
+}
+.level-emblem[data-advanced='true']::after {
+  top: 6%;
+  right: 2%;
+  width: 21%;
+  height: 21%;
+  clip-path: polygon(50% 0, 62% 37%, 100% 50%, 63% 63%, 50% 100%, 38% 63%, 0 50%, 37% 38%);
+  background: var(--level-bright);
+  animation: level-emblem-star 1.8s ease-in-out infinite alternate;
+}
+@keyframes level-emblem-aura { from { transform: scale(.85); opacity: .36; } to { transform: scale(1.48); opacity: .85; } }
+@keyframes level-emblem-star { from { transform: translate(-2px, 4px) scale(.48); opacity: .40; } to { transform: translate(3px, -2px) scale(1.2); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .level-emblem[data-advanced='true']::before, .level-emblem[data-advanced='true']::after { animation: none; }
+}

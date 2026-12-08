@@ -1,0 +1,194 @@
+.image-crop {
+  display: grid;
+  gap: 8px;
+}
+
+.image-crop > p:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.image-crop-hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.service-gallery {
+  min-inline-size: 0;
+  margin-block-end: 6px;
+  border: 1px solid #e7c6b5;
+  border-radius: 14px;
+  background: #fff6ef;
+}
+
+.service-gallery summary {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 10px 35px 10px 13px;
+  color: #763521;
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-gallery summary::-webkit-details-marker { display: none; }
+.service-gallery summary small { color: #67564e; font-size: 12px; overflow-wrap: anywhere; }
+.service-gallery summary::after {
+  position: absolute;
+  inset-inline-end: 16px;
+  top: calc(50% - 6px);
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  content: '';
+}
+.service-gallery[open] summary::after { transform: rotate(225deg); top: calc(50% - 2px); }
+.service-gallery summary:focus-visible, .service-gallery-option:focus-visible {
+  outline: 2px solid #a1361c;
+  outline-offset: -2px;
+  border-radius: 11px;
+}
+
+.service-gallery-filter {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 8px;
+  color: #67564e;
+}
+
+.service-gallery-filter select { color: #392822; }
+.service-gallery-status { margin: 0; color: #67564e; font-size: 13px; }
+.service-gallery-status:not(:empty) { margin: 0 12px 10px; }
+.service-gallery-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.service-gallery-retry { margin: 0 12px 10px; }
+
+.service-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-height: min(42dvh, 360px);
+  padding: 6px 9px 9px;
+  overflow: auto;
+}
+
+.service-gallery-option {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px;
+  border: 1px solid #e5d5cb;
+  border-radius: 11px;
+  background: #fffdfa;
+  color: #392822;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.service-gallery-option:hover, .service-gallery-option[aria-pressed='true'] { border-color: #ad4b2d; }
+.service-gallery-option[aria-pressed='true'] { background: #ffe6d7; }
+.service-gallery-thumb, .service-gallery-skeleton {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  background: #f0e2d8;
+  color: #67564e;
+  text-align: center;
+}
+
+.service-gallery-skeleton { margin: 4px; }
+.service-gallery-option img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.service-gallery-name { padding: 0 3px 4px; }
+
+.image-crop-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin-block-start: 8px;
+}
+
+.image-crop-frame {
+  overflow: hidden;
+  border: 1px solid var(--control-line);
+  border-radius: 14px;
+  background: conic-gradient(#e5ded8 25%, #faf6f2 0 50%, #e5ded8 0 75%, #faf6f2 0) 0 0 / 18px 18px;
+}
+
+.image-crop-frame.can-pan {
+  touch-action: none;
+  cursor: grab;
+}
+
+.image-crop-frame.is-dragging {
+  cursor: grabbing;
+}
+
+.image-crop-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.image-crop-adjustments {
+  display: grid;
+  gap: 5px;
+}
+
+.image-crop-adjustments .field {
+  gap: 0;
+}
+
+.image-crop-adjustments input[type='range'] {
+  min-height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  accent-color: var(--accent);
+}
+
+.editor:has(.image-crop) .editor-footer {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 520px) {
+  .service-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-gallery-skeleton:nth-child(n + 3) { display: none; }
+  .image-crop-tools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .image-crop-frame {
+    width: min(100%, 224px);
+    justify-self: center;
+  }
+}

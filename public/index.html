@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    if (new URLSearchParams(location.hash.slice(1)).has('r')) {
+      location.replace('/salonlar' + location.search + location.hash);
+    } else {
+      document.documentElement.setAttribute('data-landing-opening', '');
+    }
+  </script>
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="description" content="Hallet ile işletmene özel bir sayfadan online randevu al, ekibini ve şubelerini tek ajandadan yönet.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hallet · İşletmeler için online randevu">
+  <meta property="og:description" content="İşletmene özel randevu sayfası, ekibine ortak bir ajanda.">
+  <meta property="og:image" content="https://hallet.ferhatb.com/brand/hallet-og-twitter.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hallet Online randevu yazısının yanında turuncu h biçimli sincap maskotu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hallet.ferhatb.com/brand/hallet-og-twitter.jpg">
+  <meta name="twitter:image:alt" content="Hallet Online randevu yazısının yanında turuncu h biçimli sincap maskotu">
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/brand/hallet-apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/landing/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/booking/account-menu.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/ui/transitions.css">
+  <script defer src="/landing/plans.js"></script>
+  <script defer src="/landing/screen.js"></script>
+  <script defer src="/ui/motion.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/booking/account-menu.js"></script>
+  <title>Hallet · İşletmeler için online randevu</title>
+</head>
+<body>
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <p class="sr-only" role="status" data-landing-placeholder="status">Ana sayfa yükleniyor.</p>
+  <header class="site-header">
+    <div class="wrap header-inner landing-opening-header loading-sheen" data-landing-placeholder="header" aria-hidden="true">
+      <span class="booking-sheen landing-opening-logo"></span>
+      <div class="nav landing-opening-nav">
+        <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+      </div>
+      <span class="booking-sheen landing-opening-login"></span>
+    </div>
+    <div class="wrap header-inner" data-landing-content>
+      <a class="wordmark" href="/" aria-label="Hallet ana sayfa"><img src="/brand/hallet-wordmark.png" alt="" width="108" height="30"></a>
+      <nav class="nav" aria-label="Ana menü">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#nasil-calisir">Nasıl çalışır?</a>
+        <a href="#fiyatlar">Fiyatlar</a>
+      </nav>
+      <div class="landing-header-actions">
+        <a class="button button-outline header-login" href="/isletme">İşletme girişi <span aria-hidden="true">↗</span></a>
+        <nav class="customer-menu landing-panel-menu" data-landing-panel-menu aria-label="Hesap" hidden></nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik" tabindex="-1">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="hero-copy landing-opening-hero loading-sheen" data-landing-placeholder="hero" aria-hidden="true">
+        <span class="booking-sheen landing-opening-kicker"></span>
+        <div class="landing-opening-title">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+        <div class="landing-opening-intro">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+        <div class="hero-actions landing-opening-actions">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+      </div>
+      <div class="showcase landing-opening-showcase loading-sheen" data-landing-placeholder="preview" aria-hidden="true">
+        <div class="showcase-top">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+        <div class="demo">
+          <div class="demo-bar">
+            <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+          </div>
+          <div class="demo-title"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="landing-opening-calendar">
+            <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+            <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+          </div>
+        </div>
+        <span class="booking-sheen landing-opening-caption"></span>
+      </div>
+      <div class="hero-copy" data-motion-page data-landing-content>
+        <p class="eyebrow"><span></span> İşletmeler için online randevu</p>
+        <h1 id="page-title">Randevularını <span>tek yerden yönet.</span></h1>
+        <p class="intro">Müşterilerin işletmene özel bağlantıdan randevu alsın. Sen tüm randevularını, ekibini ve şubelerini aynı panelden yönet.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#fiyatlar">Paketleri incele <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="/salonlar">Randevu al <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="showcase" aria-label="Hallet ürün önizlemesi" data-motion-page data-landing-content>
+        <div class="showcase-top">
+          <span class="showcase-label">Ürün önizlemesi</span>
+          <div class="preview-nav" id="preview-tabs" aria-label="Önizleme görünümü" hidden>
+            <button type="button" id="tab-agenda" aria-controls="demo-agenda">Ajanda</button>
+            <button type="button" id="tab-booking" aria-controls="demo-booking">Müşteri ekranı</button>
+          </div>
+        </div>
+        <section id="demo-agenda" class="demo demo-agenda" aria-labelledby="demo-agenda-title">
+          <div class="demo-bar">
+            <div class="demo-logo" aria-hidden="true"></div>
+            <p><strong>Stüdyo Mimoza</strong><small>İşletme paneli</small></p>
+            <span class="demo-view">Haftalık görünüm</span>
+          </div>
+          <div class="demo-title"><h2 id="demo-agenda-title">Haftalık ajanda</h2><span>12–16 Ekim</span></div>
+          <table class="calendar">
+            <caption class="sr-only">Örnek işletmenin haftalık randevuları</caption>
+            <thead><tr><td></td><th scope="col">Pzt <span>12</span></th><th scope="col">Sal <span>13</span></th><th scope="col">Çar <span>14</span></th><th scope="col">Per <span>15</span></th><th scope="col">Cum <span>16</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">09:00</th><td><span class="slot slot-orange">Saç kesimi</span></td><td></td><td><span class="slot slot-lilac">Fön</span></td><td></td><td><span class="slot slot-green">Bakım</span></td></tr>
+              <tr><th scope="row">10:00</th><td></td><td><span class="slot slot-green">Bakım</span></td><td></td><td><span class="slot slot-orange">Saç kesimi</span></td><td></td></tr>
+              <tr><th scope="row">11:00</th><td><span class="slot slot-lilac">Boya</span></td><td></td><td><span class="slot slot-orange">Saç kesimi</span></td><td></td><td><span class="slot slot-lilac">Fön</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="demo-booking" class="demo demo-booking" aria-labelledby="demo-booking-title" hidden>
+          <div class="booking-photo"><p>Stüdyo Mimoza</p></div>
+          <div class="booking-preview">
+            <h2 id="demo-booking-title">Hizmetini seç</h2>
+            <ul><li><strong>Saç kesimi</strong><span>30 dk</span></li><li><strong>Saç bakımı</strong><span>45 dk</span></li><li><strong>Fön</strong><span>20 dk</span></li></ul>
+          </div>
+        </section>
+        <p class="showcase-caption">Örnek işletme · Stüdyo Mimoza</p>
+      </div>
+    </section>
+
+    <section class="features wrap" id="ozellikler" aria-labelledby="features-title">
+      <div class="section-heading landing-opening-heading loading-sheen" data-landing-placeholder="features-heading" aria-hidden="true">
+        <span class="booking-sheen"></span><span class="booking-sheen"></span>
+      </div>
+      <div class="product-stories" data-landing-placeholder="features" aria-hidden="true">
+        <div class="product-story product-story-booking loading-sheen">
+          <div class="product-story-copy product-story-copy-placeholder"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="product-story-media"><span class="booking-sheen product-story-screen-placeholder"></span><span class="booking-sheen product-story-caption-placeholder"></span></div>
+        </div>
+        <div class="product-story product-story-agenda loading-sheen">
+          <div class="product-story-copy product-story-copy-placeholder"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="product-story-media"><span class="booking-sheen product-story-screen-placeholder"></span><span class="booking-sheen product-story-caption-placeholder"></span></div>
+        </div>
+        <div class="product-story product-story-reports loading-sheen">
+          <div class="product-story-copy product-story-copy-placeholder"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen product-story-metrics-placeholder"></span></div>
+          <div class="product-story-media"><span class="booking-sheen product-story-screen-placeholder"></span><span class="booking-sheen product-story-caption-placeholder"></span></div>
+        </div>
+      </div>
+      <div class="section-heading" data-landing-content>
+        <p class="eyebrow"><span></span> Hallet nasıl görünüyor?</p>
+        <h2 id="features-title">Randevudan rapora</h2>
+      </div>
+      <div class="product-stories" data-landing-content>
+        <article class="product-story product-story-booking" id="randevu-ekrani" aria-labelledby="product-booking-title">
+          <div class="product-story-copy">
+            <p class="product-story-label">Randevu ekranı</p>
+            <h3 id="product-booking-title">Müşterin kendi randevusunu alsın</h3>
+            <p>İşletmene özel bağlantıyı web sitende, Instagram’da ya da WhatsApp’ta paylaş. Müşterin telefonundan hizmeti, kuaförü ve uygun saati seçsin.</p>
+          </div>
+          <figure class="product-story-media">
+            <img src="/booking/landing-demo-randevu.jpg" width="1028" height="656" loading="lazy" decoding="async" alt="Stüdyo Mimoza’nın randevu ekranında seçili tarih ve saat ile randevu özeti">
+            <figcaption>Örnek müşteri ekranı <a href="/booking/landing-demo-randevu.jpg" aria-label="Randevu ekranı görselini büyüt">Görseli büyüt</a></figcaption>
+          </figure>
+        </article>
+        <article class="product-story product-story-agenda" id="isletme-ajandasi" aria-labelledby="product-agenda-title">
+          <div class="product-story-copy">
+            <p class="product-story-label">Ajanda</p>
+            <h3 id="product-agenda-title">Telefonla gelen randevu da aynı ajandada</h3>
+            <p>Şube ve kuaför seçerek takvimi gün veya hafta bazında gör. Boş saate manuel randevu ekle, plan değiştiğinde randevuyu başka bir saate taşı.</p>
+          </div>
+          <figure class="product-story-media">
+            <img src="/booking/landing-demo-ajanda.jpg" width="1080" height="710" loading="lazy" decoding="async" alt="Stüdyo Mimoza’nın haftalık ajandasında renklerle ayrılan randevular ve boş saatler">
+            <figcaption>Örnek işletme ajandası <a href="/booking/landing-demo-ajanda.jpg" aria-label="İşletme ajandası görselini büyüt">Görseli büyüt</a></figcaption>
+          </figure>
+        </article>
+        <article class="product-story product-story-reports" id="isletme-raporlari" aria-labelledby="product-reports-title">
+          <div class="product-story-copy">
+            <p class="product-story-label">Raporlar</p>
+            <h3 id="product-reports-title">Hangi hizmetin ne kazandırdığını gör</h3>
+            <p>Şube ve dönem seçerek tekrar gelen müşterileri, iptalleri ve Kasa kayıtlarına göre hizmetlerin net kazancını incele.</p>
+            <p class="product-story-example" id="product-report-example">Stüdyo Mimoza · Örnek rapor</p>
+            <dl class="product-story-metrics" aria-labelledby="product-report-example">
+              <div><dt>Tekrar gelen müşteri</dt><dd>42</dd></div>
+              <div><dt>Saç kesimi net kazancı</dt><dd>24.800 TL</dd></div>
+              <div><dt>İptal edilen randevu</dt><dd>8</dd></div>
+            </dl>
+          </div>
+          <figure class="product-story-media">
+            <img src="/booking/landing-demo-raporlar.jpg" width="1230" height="762" loading="lazy" decoding="async" alt="Örnek raporda tekrar gelen müşteriler, iptaller ve hizmetlere göre net kazanç tablosu">
+            <figcaption>Örnek işletme raporu <a href="/booking/landing-demo-raporlar.jpg" aria-label="İşletme raporu görselini büyüt">Görseli büyüt</a></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="process" id="nasil-calisir" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading landing-opening-heading loading-sheen" data-landing-placeholder="process-heading" aria-hidden="true">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+        <ol class="process-steps landing-opening-steps loading-sheen" data-landing-placeholder="process" aria-hidden="true">
+          <li><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></li>
+          <li><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></li>
+          <li><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></li>
+        </ol>
+        <div class="section-heading" data-landing-content>
+          <p class="eyebrow"><span></span> Nasıl çalışır?</p>
+          <h2 id="process-title">Randevudan önce her şey hazır.</h2>
+        </div>
+        <ol class="process-steps" data-landing-content>
+          <li><h3>İşletmeni tanımla</h3><p>Şubelerini, hizmetlerini ve ekibinin çalışma saatlerini işletme panelinde ayarla.</p></li>
+          <li><h3>Bağlantını paylaş</h3><p>Müşterilerin telefonlarından uygun saati görüp randevu oluştursun.</p></li>
+          <li><h3>Ajandanı takip et</h3><p>Online ve telefonla aldığın randevuları aynı takvimde gör ve yönet.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pricing" id="fiyatlar" aria-labelledby="pricing-title">
+      <div class="wrap pricing-inner">
+        <div class="pricing-header landing-opening-pricing loading-sheen" data-landing-placeholder="pricing" aria-hidden="true">
+          <div><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <span class="booking-sheen landing-opening-period"></span>
+        </div>
+        <div class="pricing-header" data-landing-content>
+          <div class="section-heading pricing-heading">
+            <h2 id="pricing-title">İşletme paketleri</h2>
+            <p class="pricing-intro">Şube ve ekip büyüklüğüne uygun paketi seç.</p>
+          </div>
+          <fieldset class="billing-switch" id="billing-switch" hidden>
+            <legend class="sr-only">Fiyatlandırma dönemi</legend>
+            <label><input type="radio" name="billing" value="monthly" checked><span>Aylık</span></label>
+            <label><input type="radio" name="billing" value="yearly"><span>Yıllık</span></label>
+          </fieldset>
+        </div>
+        <p class="sr-only" id="billing-status" role="status"></p>
+        <noscript><p class="pricing-notice">Paketleri görüntülemek için JavaScript’i aç.</p></noscript>
+        <div id="pricing-load">
+          <p class="sr-only" role="status">Paketler yükleniyor.</p>
+          <div class="pricing-grid" aria-hidden="true">
+            <div class="plan pricing-skeleton loading-sheen">
+              <div class="pricing-skeleton-heading"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+              <div class="plan-cost"><span class="booking-sheen"></span></div>
+              <span class="plan-start booking-sheen"></span>
+            </div>
+            <div class="plan plan-multi pricing-skeleton loading-sheen">
+              <div class="pricing-skeleton-heading"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+              <div class="plan-cost"><span class="booking-sheen"></span></div>
+              <span class="plan-start booking-sheen"></span>
+            </div>
+          </div>
+        </div>
+        <div class="pricing-notice" id="pricing-error" data-landing-content hidden>
+          <p role="alert">Paketler şu anda yüklenemedi.</p>
+          <button class="button button-outline" id="pricing-retry" type="button">Tekrar dene</button>
+        </div>
+        <div id="pricing-offers" data-landing-content hidden>
+          <div class="pricing-grid">
+            <article class="plan" aria-labelledby="plan-starter" data-plan="starter">
+              <div class="plan-heading">
+                <h3 id="plan-starter" data-plan-name="starter">Başlangıç</h3>
+                <p class="plan-desc">Günlük randevu ve ekip düzenini yönet.</p>
+                <p class="plan-capacity" data-capacity></p>
+              </div>
+              <div class="plan-cost">
+                <p class="plan-price"><strong data-price></strong> <span data-unit></span></p>
+                <p class="plan-detail" data-price-detail></p>
+              </div>
+              <p class="plan-extras" hidden><span data-domain-benefit hidden>Özel alan adı</span><span data-market-gift hidden></span></p>
+              <a class="button button-outline plan-start" data-start href="/isletme-kayit?plan=starter&amp;period=monthly">Başla <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="plan plan-multi" aria-labelledby="plan-multi" data-plan="multi">
+              <div class="plan-heading">
+                <h3 id="plan-multi" data-plan-name="multi">Çok Şubeli</h3>
+                <p class="plan-desc">Şubelerinin ajandalarını tek panelden takip et.</p>
+                <p class="plan-capacity" data-capacity></p>
+              </div>
+              <div class="plan-cost">
+                <p class="plan-price"><strong data-price></strong> <span data-unit></span></p>
+                <p class="plan-detail" data-price-detail></p>
+              </div>
+              <p class="plan-extras" hidden><span data-domain-benefit hidden>Özel alan adı</span><span data-market-gift hidden></span></p>
+              <a class="button button-primary plan-start" data-start href="/isletme-kayit?plan=multi&amp;period=monthly">Başla <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <details class="pricing-compare" id="pricing-compare">
+            <summary>Paketleri karşılaştır</summary>
+            <table class="pricing-table">
+              <caption class="sr-only">Paketlere dahil olan özellikler</caption>
+              <colgroup><col class="pricing-feature-col"><col><col></colgroup>
+              <thead>
+                <tr><th scope="col">Özellik</th><th scope="col" data-plan-name="starter">Başlangıç</th><th scope="col" data-plan-name="multi">Çok Şubeli</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Şube sınırı</th><td data-branch-limit="starter"></td><td data-branch-limit="multi"></td></tr>
+                <tr><th scope="row">Personel sınırı</th><td data-staff-limit="starter"></td><td data-staff-limit="multi"></td></tr>
+                <tr><th scope="row">Hallet bağlantısı <small>İşletmene özel online randevu adresi.</small></th><td>Dahil</td><td>Dahil</td></tr>
+                <tr><th scope="row">Randevu ajandası <small>Günlük ve haftalık takvim, manuel randevu, taşıma ve iptal.</small></th><td>Dahil</td><td>Dahil</td></tr>
+                <tr><th scope="row">Birden çok şube ajandası</th><td data-branch-view="starter"></td><td data-branch-view="multi"></td></tr>
+                <tr><th scope="row">Ekip ve vardiya yönetimi <small>Personel ajandaları, çalışma saatleri, hizmet süresi ve fiyatlar.</small></th><td>Dahil</td><td>Dahil</td></tr>
+                <tr><th scope="row">Müşterinin randevusunu yönetmesi</th><td>Dahil</td><td>Dahil</td></tr>
+                <tr><th scope="row">Hallet Market erişimi</th><td>Dahil</td><td>Dahil</td></tr>
+              </tbody>
+              <tbody id="pricing-configured-features"></tbody>
+              <tbody>
+                <tr><th scope="row">Şube bazlı yönetici yetkisi <small>Ajanda, Kasa ve Raporlar için ayrı izinler.</small></th><td data-compare-admin="starter"></td><td data-compare-admin="multi"></td></tr>
+                <tr><th scope="row">Özel alan adı <small>Mevcut adresini bağlamak için DNS ve HTTPS kurulumu gerekir.</small></th><td data-compare-domain="starter"></td><td data-compare-domain="multi"></td></tr>
+                <tr><th scope="row">Market hoş geldin hediyesi <small>Tek seferlik kredi, paket etkinken Market’i ilk açtığında hesabına eklenir. Krediyi bir tema veya koleksiyon ürünü için kullanabilirsin.</small></th><td data-compare-gift="starter"></td><td data-compare-gift="multi"></td></tr>
+              </tbody>
+            </table>
+          </details>
+          <p class="pricing-payment-note">Kurulum sırasında çevrimiçi ödeme alınmaz.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap landing-faq" id="sss" aria-labelledby="faq-title">
+      <div class="landing-faq-layout loading-sheen" data-landing-placeholder="faq" aria-hidden="true">
+        <span class="booking-sheen landing-faq-title-placeholder"></span>
+        <div class="landing-faq-list">
+          <div class="landing-faq-row"><span class="booking-sheen"></span></div>
+          <div class="landing-faq-row"><span class="booking-sheen"></span></div>
+          <div class="landing-faq-row"><span class="booking-sheen"></span></div>
+        </div>
+      </div>
+      <div class="landing-faq-layout" data-landing-content>
+        <h2 id="faq-title">Sık sorulan sorular</h2>
+        <div class="landing-faq-list">
+          <details name="landing-faq">
+            <summary>Müşterim hesap açmak zorunda mı?</summary>
+            <p>Müşterin, işletmene özel bağlantıdan üye olmadan randevu alabilir. Telefon doğrulaması açıksa SMS kodunu girerek randevusunu onaylar.</p>
+          </details>
+          <details name="landing-faq">
+            <summary>Telefonla gelen randevuyu ekleyebilir miyim?</summary>
+            <p>Evet. İşletme panelindeki Ajanda’da şubeyi, kuaförü ve saati seçip müşterin adına randevu oluşturabilirsin.</p>
+          </details>
+          <details name="landing-faq">
+            <summary>İki şubeyi tek panelden yönetebilir miyim?</summary>
+            <p>Evet. Çok Şubeli paketle şubelerini aynı işletme panelinden yönetip her şubenin ajandasını ayrı görüntüleyebilirsin.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap landing-cta" id="kurulum" aria-labelledby="landing-cta-title">
+      <div class="landing-cta-card loading-sheen" data-landing-placeholder="signup-cta" aria-hidden="true">
+        <div class="landing-cta-copy"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+        <span class="booking-sheen landing-cta-button-placeholder"></span>
+      </div>
+      <div class="landing-cta-card" data-landing-content>
+        <div class="landing-cta-copy">
+          <h2 id="landing-cta-title">İlk şubeni Hallet’e ekle</h2>
+          <p>Başlangıç paketiyle işletme hesabını oluşturup randevu sayfanı kur.</p>
+        </div>
+        <a class="button button-primary" href="/isletme-kayit">İşletmeni oluştur <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer wrap landing-opening-footer loading-sheen" data-landing-placeholder="footer" aria-hidden="true">
+    <span class="booking-sheen landing-opening-logo"></span>
+    <div class="landing-opening-nav">
+      <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+    </div>
+  </div>
+  <footer class="footer wrap" data-landing-content>
+    <a class="wordmark" href="/" aria-label="Hallet ana sayfa"><img src="/brand/hallet-wordmark.png" alt="" width="108" height="30"></a>
+    <nav aria-label="Alt menü">
+      <a href="/salonlar">Randevu al</a>
+      <a href="/hesabim">Müşteri hesabı</a>
+      <a href="/panel">Personel girişi</a>
+      <a href="/isletme">İşletme girişi</a>
+      <!-- platform-contact -->
+    </nav>
+  </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      if (!root.hasAttribute('data-landing-opening')) return;
+      const minimumVisibleMs = matchMedia('(prefers-reduced-motion: reduce)').matches ? 180 : 420;
+      let paintedAt, revealTimer;
+      let ready = false;
+
+      function reveal() {
+        clearTimeout(revealTimer);
+        document.removeEventListener('visibilitychange', revealWhenReady);
+        const section = document.hidden ? null : document.getElementById(location.hash.slice(1));
+        const headerHeight = document.querySelector('.site-header').offsetHeight;
+        const openingTop = section?.getBoundingClientRect().top;
+        root.removeAttribute('data-landing-opening');
+        if (section && Math.abs(openingTop) <= headerHeight * 2 && section.getBoundingClientRect().top < headerHeight) {
+          section.scrollIntoView({block:'start', behavior:'instant'});
+        }
+      }
+
+      function revealWhenReady() {
+        if (!ready) return;
+        if (document.hidden) {
+          reveal();
+        } else if (paintedAt !== undefined) {
+          clearTimeout(revealTimer);
+          revealTimer = setTimeout(reveal, Math.max(0, minimumVisibleMs - (performance.now() - paintedAt)));
+        }
+      }
+
+      // Let the skeleton paint before measuring how long it has been visible.
+      requestAnimationFrame(() => requestAnimationFrame(stamp => {
+        paintedAt = stamp;
+        revealWhenReady();
+      }));
+      document.addEventListener('visibilitychange', revealWhenReady);
+      document.addEventListener('DOMContentLoaded', () => {
+        const pricing = document.getElementById('pricing-load');
+        if (!pricing.hasAttribute('data-pricing-started')) {
+          pricing.hidden = true;
+          document.getElementById('pricing-error').hidden = false;
+          document.getElementById('pricing-retry').hidden = true;
+        }
+        ready = true;
+        revealWhenReady();
+      }, {once:true});
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+.market-themed-card[data-market-theme='ember'] {
+  --market-frame: #ffb278;
+  --market-canvas: #372016;
+  --market-glow: #fc8b5270;
+  --market-rim: #ffe7c48c;
+  --market-tone: radial-gradient(ellipse at 82% 14%, #813e24, transparent 69%), linear-gradient(135deg, #201511, #422117 75%, #7f3626);
+  --market-overlay: linear-gradient(165deg, #a9482b24 0%, transparent 30%, #26161275 56%, #160d0af2 100%);
+}
+.market-themed-card[data-market-theme='plum'] {
+  --market-frame: #ebc0ff;
+  --market-canvas: #302044;
+  --market-glow: #cb84f381;
+  --market-rim: #f2d0ffa6;
+  --market-tone: radial-gradient(ellipse at 83% 15%, #7a467f, transparent 66%), linear-gradient(140deg, #21162c, #352144 70%, #633867);
+  --market-overlay: linear-gradient(165deg, #8650be38 0%, transparent 30%, #2e164780 56%, #170e21f2 100%);
+}
+.market-themed-card[data-market-theme='forest'] {
+  --market-frame: #b0e8c8;
+  --market-canvas: #17372d;
+  --market-glow: #8bdbac66;
+  --market-rim: #d8f0c887;
+  --market-tone: radial-gradient(ellipse at 80% 16%, #597b43, transparent 68%), linear-gradient(145deg, #101e17, #244638 70%, #53683b);
+  --market-overlay: linear-gradient(165deg, #529c6a2b 0%, transparent 30%, #18352980 56%, #101a14f2 100%);
+}
+.market-themed-card[data-market-theme]::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid var(--market-frame);
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px #1d141880, inset 0 0 0 4px var(--market-rim), inset 0 0 24px var(--market-glow);
+  pointer-events: none;
+  content: '';
+}
+.market-collectible {
+  --collectible-metal: #e4a475;
+  --collectible-light: #ffe8c8;
+  --collectible-halo: #ea9b6558;
+  --collectible-base: #483025;
+  --collectible-ink: #ffe8d7;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 3px 9px 3px 4px;
+  border: 1px solid var(--collectible-metal);
+  border-radius: 22px;
+  background: var(--collectible-base);
+  color: var(--collectible-ink);
+  line-height: 1.15;
+  text-align: start;
+}
+.market-collectible[hidden] { display: none; }
+.market-collectible[data-market-badge='amethyst'] {
+  --collectible-metal: #c594e6;
+  --collectible-light: #f0d6ff;
+  --collectible-halo: #c58ef074;
+  --collectible-base: #3c294c;
+  --collectible-ink: #f6e3ff;
+}
+.market-collectible[data-market-badge='crown'] {
+  --collectible-metal: #e2c273;
+  --collectible-light: #fff2bd;
+  --collectible-halo: #dcc17480;
+  --collectible-base: #3f351d;
+  --collectible-ink: #fff2cd;
+}
+.market-collectible-mark {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  isolation: isolate;
+  filter: drop-shadow(0 1px 4px var(--collectible-halo));
+}
+.market-collectible-mark::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, var(--collectible-light), var(--collectible-metal), #6c4739, var(--collectible-metal), var(--collectible-light));
+  content: '';
+}
+.market-collectible-mark::after {
+  width: 66%;
+  height: 66%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--collectible-base);
+  color: var(--collectible-light);
+  font: 500 15px/1 system-ui, sans-serif;
+  content: '✦';
+}
+.market-collectible[data-market-badge='amethyst'] .market-collectible-mark::before { border-radius: 8px; transform: rotate(13deg) scale(.88); }
+.market-collectible[data-market-badge='amethyst'] .market-collectible-mark::after { border-radius: 5px; content: '◆'; }
+.market-collectible[data-market-badge='crown'] .market-collectible-mark::before { clip-path: polygon(50% 0, 92% 24%, 92% 76%, 50% 100%, 8% 76%, 8% 24%); }
+.market-collectible[data-market-badge='crown'] .market-collectible-mark::after { content: '♛'; }
+.market-collectible-copy { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+.market-collectible-copy small { color: var(--collectible-light); font-size: 9px; font-weight: 500; }
+.market-collectible-copy strong { color: inherit; font-size: 11px; font-weight: 650; }
+.market-collectible[data-market-badge] .market-collectible-mark {
+  animation: hallet-collectible-glow 2.4s ease-in-out infinite alternate !important;
+}
+@keyframes hallet-collectible-glow {
+  from { filter: drop-shadow(0 1px 2px var(--collectible-halo)); }
+  to { filter: drop-shadow(0 1px 9px var(--collectible-halo)); }
+}

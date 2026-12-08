@@ -1,0 +1,19 @@
+:root {
+  --hallet-orange: #ea4220;
+  --hallet-scroll-track: #f8efea;
+}
+
+@media (forced-colors: none) {
+  :root { scrollbar-color: var(--hallet-orange) var(--hallet-scroll-track); }
+  ::selection { color: #180e0a; background: var(--hallet-orange); }
+
+  @supports not (scrollbar-color: auto) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--hallet-scroll-track); }
+    ::-webkit-scrollbar-thumb {
+      background: var(--hallet-orange);
+      border: 2px solid var(--hallet-scroll-track);
+      border-radius: 999px;
+    }
+  }
+}

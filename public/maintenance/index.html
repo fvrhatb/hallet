@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f1ee">
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/maintenance/style.css">
+  <title>{{name}} · Bakım</title>
+</head>
+<body>
+  <main aria-labelledby="maintenance-title">
+    <img class="wordmark" src="/brand/hallet-wordmark.png" alt="{{name}}" width="108" height="30">
+    <article>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 1.5"/></svg>
+      </span>
+      <h1 id="maintenance-title">Kısa bir bakım arası<span>.</span></h1>
+      <p>{{message}}</p>
+      <div class="actions">
+        <a class="retry" href="">Tekrar dene</a>
+        {{contact}}
+      </div>
+    </article>
+  </main>
+</body>
+</html>

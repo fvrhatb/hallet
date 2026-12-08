@@ -1,0 +1,50 @@
+.staff-level-content { display: grid; gap: 22px; margin-top: 18px; }
+.staff-level-summary {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 25px);
+  border: 1px solid #eac6b7;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 100% 0%, #ffe4d2 0, transparent 68%), #fff9f4;
+}
+.staff-level-summary-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.staff-level-summary-head .level-emblem { --level-size: 58px; }
+.staff-level-summary-head h3 { overflow-wrap: anywhere; }
+.staff-level-kicker, .staff-level-target { color: #773421; font-size: 13px; font-weight: 600; }
+.staff-level-points { margin-inline-start: auto; color: #82351e; font-size: clamp(17px, 3vw, 28px); }
+.staff-level-progress { display: block; width: 100%; height: 12px; margin: 16px 0 6px; accent-color: #a83017; }
+.staff-level-metrics { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 15px 0 0; }
+.staff-level-metrics dt { color: #664f45; font-size: 12px; }
+.staff-level-metrics dd { margin: 0; font-weight: 600; }
+.staff-level-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr));
+  gap: 9px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+}
+.staff-level-badge {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid #e8d8ce;
+  border-radius: 12px;
+  background: #fffaf6;
+}
+.staff-level-badge[data-earned='false'] { background: #f6f1ed; }
+.staff-level-badge[data-current='true'] { border-color: #c7826d; background: #fff0e6; }
+.staff-level-badge-text { display: grid; gap: 1px; min-width: 0; overflow-wrap: anywhere; }
+.staff-level-badge-text span { color: #604d45; font-size: 12px; }
+.staff-level-badge-text .staff-level-badge-state { margin-top: 2px; font-weight: 600; }
+.staff-level-badge[data-earned='true'] .staff-level-badge-state { color: #2e5a43; }
+.staff-level-loading { display: grid; justify-items: start; gap: 9px; padding: 14px; border: 1px solid #e8d8ce; border-radius: 12px; }
+.staff-level-skeleton { display: grid; gap: 16px; padding: clamp(14px, 3vw, 22px); border: 1px solid #e8d8ce; border-radius: 16px; }
+.staff-level-skeleton-head { display: grid; grid-template-columns: clamp(42px, 8vw, 64px) minmax(0, 1fr) minmax(42px, 20%); align-items: center; gap: 12px; }
+.staff-level-skeleton-head .booking-sheen:first-child { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+.staff-level-skeleton-head .booking-sheen:nth-child(2) { width: min(85%, 164px); height: 18px; }
+.staff-level-skeleton-head .booking-sheen:last-child { width: 100%; height: 22px; }
+.staff-level-skeleton-progress { height: 10px; }
+.staff-level-skeleton-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.staff-level-skeleton-metrics .booking-sheen { height: 48px; border-radius: 10px; }

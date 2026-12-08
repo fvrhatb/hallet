@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    const signupRoot = document.documentElement;
+    signupRoot.setAttribute('data-landing-opening', '');
+    document.addEventListener('DOMContentLoaded', () => {
+      signupRoot.removeAttribute('data-landing-opening');
+      const workspace = document.getElementById('signup-workspace');
+      if (workspace.hasAttribute('data-signup-started')) return;
+      workspace.removeAttribute('aria-busy');
+      for (const loader of document.querySelectorAll('[data-signup-loader]')) loader.hidden = true;
+      document.getElementById('signup-loading-status').textContent = '';
+      document.getElementById('signup-plan-content').hidden = false;
+      const unavailable = document.getElementById('signup-unavailable');
+      unavailable.textContent = 'Kayıt formu yüklenemedi. Sayfayı yenileyip tekrar deneyin.';
+      unavailable.hidden = false;
+    }, {once:true});
+  </script>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf8f4">
+  <title>İşletme hesabı oluştur · Hallet</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/landing/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/booking/account-menu.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/owner/onboarding.css">
+  <link rel="stylesheet" href="/landing/signup.css">
+  <script defer src="/landing/plans.js"></script>
+  <script defer src="/ui/motion.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/login-loading.js"></script>
+  <script defer src="/landing/signup.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/booking/account-menu.js"></script>
+</head>
+<body class="signup-body">
+  <a class="skip" href="#icerik">İçeriğe geç</a>
+  <header class="site-header">
+    <div class="wrap header-inner signup-header loading-sheen" data-landing-placeholder="signup-header" aria-hidden="true">
+      <span class="booking-sheen landing-opening-logo"></span>
+      <span class="booking-sheen landing-opening-login"></span>
+    </div>
+    <div class="wrap header-inner signup-header" data-landing-content>
+      <a class="wordmark" href="/" aria-label="Hallet ana sayfa"><img src="/brand/hallet-wordmark.png" alt="" width="108" height="30"></a>
+      <div class="landing-header-actions">
+        <a class="button button-outline header-login" href="/isletme">İşletme girişi <span aria-hidden="true">↗</span></a>
+        <nav class="customer-menu landing-panel-menu" data-landing-panel-menu aria-label="Hesap" hidden></nav>
+      </div>
+    </div>
+  </header>
+  <main id="icerik" class="wrap signup-page" tabindex="-1" data-motion-page>
+    <p class="sr-only" id="signup-loading-status" role="status">Paket ve kayıt formu yükleniyor.</p>
+    <div class="signup-intro">
+      <div class="signup-intro-loading loading-sheen" data-landing-placeholder="signup-intro" aria-hidden="true">
+        <div class="signup-intro-loading-title">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+        <div class="signup-intro-loading-copy">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+      </div>
+      <h1 data-landing-content>İşletme hesabını oluştur<span aria-hidden="true">.</span></h1>
+      <p data-landing-content>İşletmeni ekle, e-postanı doğrula ve Hallet panelini kullanmaya başla.</p>
+      <aside class="signup-plan" aria-label="Seçilen paket">
+        <div id="signup-plan-loading" class="signup-plan-loading loading-sheen" data-signup-loader aria-hidden="true">
+          <div class="signup-plan-top"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="signup-plan-main"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <span class="booking-sheen signup-plan-loading-limits"></span>
+        </div>
+        <div id="signup-plan-content" hidden>
+          <div class="signup-plan-top">
+            <p>Seçtiğin paket</p>
+            <a href="/#fiyatlar">Paketleri gör <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="signup-plan-main" id="signup-plan-main" aria-live="polite">
+            <strong id="signup-plan-name"></strong>
+            <p id="signup-plan-price"></p>
+          </div>
+          <p id="signup-plan-limits"></p>
+          <details class="signup-plan-features" id="signup-plan-features" hidden>
+            <summary>Paket özellikleri</summary>
+            <ul id="signup-plan-feature-list"></ul>
+          </details>
+          <p class="signup-error" id="signup-plan-error" role="alert" hidden>Paket bilgileri alınamadı.</p>
+          <button type="button" class="signup-link" id="signup-plan-retry" hidden>Paket bilgilerini yeniden yükle</button>
+        </div>
+        <noscript><a href="/#fiyatlar">Paketleri gör</a></noscript>
+      </aside>
+    </div>
+    <section class="signup-workspace" aria-label="İşletme kaydı" id="signup-workspace">
+      <script>document.currentScript.parentElement.setAttribute('aria-busy', 'true');</script>
+      <ol class="signup-progress loading-sheen" id="signup-progress-loading" data-signup-loader aria-hidden="true">
+        <li><span class="signup-step-number booking-sheen"></span><span class="booking-sheen"></span></li>
+        <li><span class="signup-step-number booking-sheen"></span><span class="booking-sheen"></span></li>
+        <li><span class="signup-step-number booking-sheen"></span><span class="booking-sheen"></span></li>
+      </ol>
+      <ol class="signup-progress" id="signup-progress" aria-label="Kayıt adımları" hidden>
+        <li aria-current="step"><span class="signup-step-number" aria-hidden="true">1</span><span>İşletme</span></li>
+        <li><span class="signup-step-number" aria-hidden="true">2</span><span>Hesap</span></li>
+        <li><span class="signup-step-number" aria-hidden="true">3</span><span>Doğrulama</span></li>
+      </ol>
+      <noscript><p class="signup-unavailable">Kayıt formunu kullanmak için JavaScript’i etkinleştir.</p></noscript>
+      <div id="signup-form-loading" class="signup-form signup-form-loading loading-sheen" data-signup-loader aria-hidden="true">
+        <div class="signup-step-heading"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+        <div class="signup-fields">
+          <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+        </div>
+        <div class="signup-actions"><span class="booking-sheen signup-loading-action"></span></div>
+      </div>
+      <p id="signup-unavailable" class="signup-unavailable" role="status" hidden></p>
+      <form id="signup-form" class="signup-form" method="post" novalidate hidden>
+        <section class="signup-step" data-signup-step aria-labelledby="signup-business-title">
+          <div class="signup-step-heading">
+            <h2 id="signup-business-title" tabindex="-1">İşletme ve ilk şube</h2>
+            <p>Müşterilerin randevu sayfanda bu bilgileri görecek.</p>
+          </div>
+          <div class="signup-fields">
+            <label>İşletme adı <input name="name" required maxlength="160" autocomplete="organization" placeholder="Örn. Mimoza Stüdyo"></label>
+            <label>
+              Randevu bağlantısı
+              <span class="signup-input-addon"><span aria-hidden="true">/s/</span><input name="slug" required maxlength="100" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="slug-hint" placeholder="mimoza-studyo"></span>
+              <span class="field-hint" id="slug-hint">Küçük harf, sayı ve kısa çizgi kullan.</span>
+            </label>
+            <label>İlk şube adı <input name="branch" required maxlength="160" placeholder="Örn. Merkez şube"></label>
+            <label>Şube adresi <input name="address" required maxlength="500" autocomplete="street-address" placeholder="Mahalle, cadde, ilçe ve il"></label>
+          </div>
+          <fieldset id="extra-branches" hidden>
+            <legend>Ek şubeler <small>(isteğe bağlı)</small></legend>
+            <div id="extra-branch-list"></div>
+            <button type="button" class="signup-link signup-add" id="add-branch"><span aria-hidden="true">+</span> Şube ekle</button>
+            <p class="field-hint" id="signup-branch-limit" hidden></p>
+          </fieldset>
+        </section>
+        <section class="signup-step" data-signup-step aria-labelledby="signup-account-title" hidden>
+          <div class="signup-step-heading">
+            <h2 id="signup-account-title" tabindex="-1">Hesabını oluştur</h2>
+            <p>İşletme paneline bu e-posta adresi ve parolayla gireceksin.</p>
+          </div>
+          <div class="signup-fields">
+            <label>Ad soyad <input name="owner" required maxlength="160" autocomplete="name" placeholder="Adın ve soyadın"></label>
+            <label>E-posta <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="sen@isletmen.com"></label>
+            <div class="signup-field signup-field-wide">
+              <label for="signup-password">Parola</label>
+              <div class="signup-input-addon signup-password">
+                <input id="signup-password" name="password" type="password" required minlength="12" maxlength="256" autocomplete="new-password" aria-describedby="signup-password-hint" placeholder="Güçlü bir parola yaz">
+                <button class="signup-password-toggle" id="signup-password-toggle" type="button" aria-label="Parolayı göster" aria-controls="signup-password">Göster</button>
+              </div>
+              <p class="field-hint" id="signup-password-hint">En az 12 karakter kullan.</p>
+            </div>
+          </div>
+        </section>
+        <section class="signup-step" id="signup-code-fields" data-signup-step aria-labelledby="signup-code-title" hidden>
+          <div class="signup-step-heading">
+            <h2 id="signup-code-title" tabindex="-1">E-postanı doğrula</h2>
+            <p><strong id="signup-email-target"></strong> adresine gönderdiğimiz 6 haneli kodu gir.</p>
+          </div>
+          <div class="signup-code-input">
+            <label>Doğrulama kodu <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="000000"></label>
+            <div class="signup-code-actions">
+              <button id="resend-code" class="signup-link" type="button">Kodu yeniden gönder</button>
+              <span id="signup-resend-time" class="field-hint" aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+        <p class="signup-feedback" id="signup-status" role="status"></p>
+        <p class="signup-error" id="signup-error" role="alert"></p>
+        <div class="signup-actions">
+          <button class="button button-outline" id="signup-back" type="button" hidden><span aria-hidden="true">‹</span> Geri</button>
+          <button class="button button-primary" id="signup-submit" type="submit"><span class="signup-submit-text">Devam et</span><span aria-hidden="true">›</span></button>
+        </div>
+      </form>
+      <section class="signup-success" id="signup-success" aria-labelledby="signup-success-title" hidden>
+        <span class="signup-success-icon" aria-hidden="true">✓</span>
+        <h2 id="signup-success-title" tabindex="-1">İşletmen hazır<span aria-hidden="true">.</span></h2>
+        <p role="status">İşletme kurulumu hazırlanıyor…</p>
+        <div class="owner-setup-placeholder loading-sheen" id="signup-setup-loading" aria-hidden="true">
+          <span class="booking-sheen owner-setup-progress"></span>
+          <div class="owner-onboarding-steps">
+            <span class="booking-sheen owner-setup-tile"></span><span class="booking-sheen owner-setup-tile"></span>
+            <span class="booking-sheen owner-setup-tile"></span><span class="booking-sheen owner-setup-tile"></span>
+          </div>
+        </div>
+        <a class="button button-primary" id="signup-login" href="/isletme">İşletme paneline git <span aria-hidden="true">↗</span></a>
+      </section>
+    </section>
+    <template id="branch-fields">
+      <div class="signup-extra-branch">
+        <label>Şube adı <input required maxlength="160" data-branch-name placeholder="Örn. Kadıköy şubesi"></label>
+        <label>Şube adresi <input required maxlength="500" data-branch-address placeholder="Mahalle, cadde, numara, ilçe ve il"></label>
+        <button type="button" class="signup-link" data-remove-branch>Bu şubeyi kaldır</button>
+      </div>
+    </template>
+  </main>
+</body>
+</html>

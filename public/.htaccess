@@ -1,0 +1,64 @@
+Options -Indexes -MultiViews
+
+# Bu blok cPanel'in oluşturduğu Passenger ayarlarının yanına eklenir.
+RewriteEngine On
+RewriteRule "^(?:app\.js|database|frontend|node_modules)(?:/|$)" - [F,NC]
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule "^api(?:$|/(?!v1(?:/|$)))" - [F,NC]
+RewriteRule "(^|/)(?:package(?:-lock)?\.json|[^/]+(?:~|\.(?:cjs|mjs|sql|log|bak|orig|old|save)))(?:/|$)" - [F,NC]
+
+# AutoSSL doğrulama dosyalarını ve Hallet'in alan adı doğrulama rotasını koru.
+RewriteRule "^\.well-known/(?:(?:acme-challenge|pki-validation|cpanel-dcv)/(?!\.)[^/]+|hallet-domain)$" - [L]
+RewriteRule "(^|/)\." - [F]
+
+ErrorDocument 400 /_hallet-errors/400.html
+ErrorDocument 401 /_hallet-errors/401.html
+ErrorDocument 402 /_hallet-errors/402.html
+ErrorDocument 403 /_hallet-errors/403.html
+ErrorDocument 404 /_hallet-errors/404.html
+ErrorDocument 405 /_hallet-errors/405.html
+ErrorDocument 406 /_hallet-errors/406.html
+ErrorDocument 407 /_hallet-errors/407.html
+ErrorDocument 408 /_hallet-errors/408.html
+ErrorDocument 409 /_hallet-errors/409.html
+ErrorDocument 410 /_hallet-errors/410.html
+ErrorDocument 411 /_hallet-errors/411.html
+ErrorDocument 412 /_hallet-errors/412.html
+ErrorDocument 413 /_hallet-errors/413.html
+ErrorDocument 414 /_hallet-errors/414.html
+ErrorDocument 415 /_hallet-errors/415.html
+ErrorDocument 416 /_hallet-errors/416.html
+ErrorDocument 417 /_hallet-errors/417.html
+ErrorDocument 421 /_hallet-errors/421.html
+ErrorDocument 422 /_hallet-errors/422.html
+ErrorDocument 423 /_hallet-errors/423.html
+ErrorDocument 424 /_hallet-errors/424.html
+ErrorDocument 426 /_hallet-errors/426.html
+ErrorDocument 428 /_hallet-errors/428.html
+ErrorDocument 429 /_hallet-errors/429.html
+ErrorDocument 431 /_hallet-errors/431.html
+ErrorDocument 451 /_hallet-errors/451.html
+ErrorDocument 500 /_hallet-errors/500.html
+ErrorDocument 501 /_hallet-errors/501.html
+ErrorDocument 502 /_hallet-errors/502.html
+ErrorDocument 503 /_hallet-errors/503.html
+ErrorDocument 504 /_hallet-errors/504.html
+ErrorDocument 505 /_hallet-errors/505.html
+ErrorDocument 506 /_hallet-errors/506.html
+ErrorDocument 507 /_hallet-errors/507.html
+ErrorDocument 508 /_hallet-errors/508.html
+ErrorDocument 510 /_hallet-errors/510.html
+ErrorDocument 511 /_hallet-errors/511.html
+
+<IfModule mod_headers.c>
+    Header setifempty X-Content-Type-Options "nosniff" "expr=-z resp('X-Content-Type-Options')"
+    Header setifempty Referrer-Policy "no-referrer" "expr=-z resp('Referrer-Policy')"
+    Header always setifempty Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on' && req('Host') =~ m#^hallet\.ferhatb\.com(?::443)?$#i && -z resp('Strict-Transport-Security')"
+</IfModule>
+
+<IfModule mod_filter.c>
+    <IfModule mod_deflate.c>
+        AddOutputFilterByType DEFLATE text/css text/javascript application/javascript image/svg+xml
+    </IfModule>
+</IfModule>

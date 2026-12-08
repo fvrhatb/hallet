@@ -1,0 +1,183 @@
+.owner-domains-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.owner-domains a.button {
+  text-decoration: none;
+}
+
+.owner-domains-form,
+.owner-domains-availability,
+.owner-domains-list:not(:empty) {
+  margin-top: 16px;
+}
+
+.owner-domains-availability {
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fcf8f4;
+}
+
+.owner-domains-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fcf8f4;
+}
+
+.owner-domains-form .button {
+  margin-top: 26px;
+}
+
+.owner-domains-status:not(:empty) {
+  margin-top: 12px;
+}
+
+.owner-domains-status:not(.error) {
+  color: var(--muted);
+}
+
+.owner-domains-list {
+  display: grid;
+  gap: 12px;
+}
+
+.owner-domains-skeleton {
+  min-height: 130px;
+}
+
+.owner-domains-card {
+  padding: clamp(14px, 3vw, 23px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.owner-domains-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.owner-domains-stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.owner-domains-stages > div {
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8f3ee;
+}
+
+.owner-domains-stages dt,
+.owner-domains-records dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.owner-domains-stages dd {
+  margin: 5px 0 0;
+}
+
+.owner-domains-dns {
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.owner-domains-dns h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.owner-domains-records {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owner-domains-records > li {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fcf8f4;
+}
+
+.owner-domains-records dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.owner-domains-records dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin: 1px 0 0;
+}
+
+.owner-domains-records code {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.owner-domains-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.owner-domains .button[aria-disabled='true'] {
+  color: var(--muted);
+  background: #ede7e1;
+  border-color: var(--line);
+  cursor: default;
+}
+
+.owner-domains-dialog {
+  width: min(470px, calc(100% - 24px));
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.owner-domains-dialog::backdrop {
+  background: #2c1c1866;
+}
+
+.owner-domains-dialog .owner-domains-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 550px) {
+  .owner-domains-form,
+  .owner-domains-stages,
+  .owner-domains-records > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .owner-domains-form .button {
+    justify-self: start;
+    margin-top: 0;
+  }
+}

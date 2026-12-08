@@ -1,0 +1,12 @@
+{
+  "name": "hallet-database",
+  "private": true,
+  "scripts": {
+    "status": "node migrate.cjs",
+    "migrate": "node migrate.cjs --apply",
+    "verify": "node verify.cjs"
+  },
+  "dependencies": {
+    "mariadb": "3.5.5"
+  }
+}

@@ -1,0 +1,134 @@
+.domains-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.domains-notice {
+  margin: 16px 20px 0;
+  padding: 10px 14px;
+  border-inline-start: 3px solid #9c6418;
+  border-radius: 6px;
+  background: #fff3d9;
+  color: #644510;
+}
+
+.domains-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.domains-record {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.domains-record + .domains-record,
+.domains-error {
+  border-top: 1px solid var(--line);
+}
+
+.domains-record-heading,
+.domains-record-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.domains-identity {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.domains-host {
+  font-size: 17px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+
+.domains-host:focus-visible { outline: 2px solid var(--accent); }
+.domains-host-link {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.domains-host-link:hover { color: var(--accent-hover); }
+.domains-business { font-size: 12px; }
+
+.domains-states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.domains-states dt,
+.domains-times dt {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.domains-states dd { margin-top: 3px; }
+
+.domains-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: #eee9e6;
+  color: #594941;
+  font-size: 11px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.domains-badge[data-tone="ready"] { background: #e3f2e9; color: #1c563b; }
+.domains-badge[data-tone="pending"] { background: #fff0d1; color: #694713; }
+.domains-badge[data-tone="failed"] { background: #ffe9e4; color: #882c24; }
+.domains-stage .domains-badge { padding: 4px 9px; }
+
+.domains-times {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.domains-check { flex: none; }
+.domains-check-error {
+  grid-column: 1 / -1;
+  font-size: 12px;
+}
+.domains-check-error:empty { display: none; }
+.domains-loading { justify-items: stretch; }
+.domains-loading .row-placeholder { height: 85px; width: 100%; }
+
+@media (min-width: 1200px) {
+  .domains-record {
+    grid-template-columns: minmax(0, 1fr) minmax(245px, .95fr) minmax(0, .9fr);
+    align-items: center;
+  }
+  .domains-record-heading { justify-content: start; }
+  .domains-record-footer { justify-content: space-between; align-items: center; }
+}
+
+@media (max-width: 440px) {
+  .domains-toolbar,
+  .domains-record { padding-inline: 13px; }
+  .domains-notice { margin-inline: 13px; }
+}

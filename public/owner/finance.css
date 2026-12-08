@@ -1,0 +1,49 @@
+.cash-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.cash-period-label { color: var(--muted); font-size: 13px; margin: 8px 0; }
+.cash-empty { padding: 18px; border: 1px dashed var(--line); border-radius: 13px; color: var(--muted); background: #fcf7f2; }
+.cash-entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cash-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 14px;
+  border: 1px solid var(--line); border-radius: 13px; background: #fffcf9; }
+.cash-row-name,.cash-row-value { min-width: 0; overflow-wrap: anywhere; }
+.cash-row-name p { margin: 3px 0 0; font-size: 12px; }
+.cash-row-value { display: grid; justify-items: end; gap: 5px; text-align: end; }
+.cash-row-value .button { min-height: 36px; padding: 6px 9px; font-size: 11px; }
+.cash-amount { font-variant-numeric: tabular-nums; }
+.cash-in { color: #2b6849; }
+.cash-out,.cash-void-reason,.cash-negative { color: #a73520; }
+.cash-voided .cash-amount { text-decoration: line-through; color: var(--muted); }
+.cash-more { margin-top: 12px; }
+.cash-form-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.cash-form-grid .field:last-child { grid-column: 1 / -1; }
+.cash-form-grid .field textarea { resize: vertical; min-height: 64px; }
+.cash-appointment .appointment-actions { margin-top: 12px; }
+.cash-appointment-skeleton .cash-row { flex-wrap: nowrap; align-items: center; }
+.cash-appointment-skeleton .cash-row-name { flex: 1; display: grid; gap: 7px; }
+.cash-appointment-skeleton .cash-row-name .booking-sheen:first-child { width: min(75%, 166px); height: 15px; }
+.cash-appointment-skeleton .cash-row-name .booking-sheen:last-child { width: min(90%, 216px); height: 11px; }
+.cash-appointment-placeholder-amount { flex: 0 0 54px; height: 14px; }
+.cash-appointment-skeleton .appointment-actions .booking-sheen { width: min(42%, 114px); height: 44px; border-radius: 11px; }
+.cash-picker-skeleton .record > div { display: grid; gap: 7px; }
+.cash-picker-skeleton .record > div .booking-sheen:first-child { width: min(70%, 168px); height: 15px; }
+.cash-picker-skeleton .record > div .booking-sheen:last-child { width: min(88%, 215px); height: 11px; }
+.cash-picker-skeleton-action { flex: 0 0 58px; height: 44px; border-radius: 10px; }
+.cash-report .report-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.cash-report .report-metric dd { font-size: clamp(16px,2.7vw,28px); }
+.cash-report .cash-profit { background: #edf5ec; }
+.cash-report .cash-profit.cash-negative { background: #fcece8; }
+.cash-currency { margin: 16px 0 0; font-size: 13px; }
+.cash-report .report-table { min-width: 530px; }
+#workspace .owner-views { flex-wrap: wrap; }
+@media (max-width: 595px) {
+  .cash-report .report-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cash-row { align-items: flex-start; gap: 8px; padding: 10px; }
+}
+@media (max-width: 375px) {
+  .cash-row { flex-wrap: wrap; }
+  .cash-row-value { justify-items: start; text-align: start; }
+  .cash-form-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media print {
+  .cash-report .report-table { min-width: 0; }
+  .cash-report .cash-profit { print-color-adjust: exact; }
+}

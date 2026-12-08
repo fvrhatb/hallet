@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(location.search);
+      const requested = query.get('return') ?? '';
+      const checkout = requested.split('?')[0].length <= 104 &&
+        /^\/s\/[a-z0-9]+(?:-[a-z0-9]+)*\/?(?:\?repeat=[1-9]\d{0,19})?$/.test(requested);
+      const accountTab = ['#randevularim', '#profilim', '#iletisim'].includes(location.hash);
+      let accountHint = false;
+      try { accountHint = sessionStorage.getItem('hallet.customer.account-hint') === '1'; } catch {}
+      root.toggleAttribute('data-customer-checkout', checkout);
+      root.dataset.customerOpening = ['ready', 'linked-ready'].includes(query.get('google')) ? 'login'
+        : query.get('mod') === 'kayit' ? 'register' : checkout || accountTab || accountHint ? 'account' : 'login';
+
+      document.addEventListener('DOMContentLoaded', () => {
+        if (root.hasAttribute('data-customer-started')) return;
+        delete root.dataset.customerOpening;
+        document.getElementById('account-loading').hidden = true;
+        document.getElementById('session-status').textContent = '';
+        document.getElementById('page-error').textContent = 'Hesap ekranı yüklenemedi. Sayfayı yenileyip tekrar deneyin.';
+      }, {once:true});
+    })();
+  </script>
+  <meta name="theme-color" content="#f2f2f2">
+  <meta name="referrer" content="no-referrer">
+  <title>Hesabım | hallet</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/brand/hallet-apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/customer/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/booking/account-menu.css">
+  <link rel="stylesheet" href="/booking/phone-field.css">
+  <link rel="stylesheet" href="/booking/phone-verify.css">
+  <link rel="stylesheet" href="/ui/transitions.css">
+  <link rel="stylesheet" href="/ui/announcement-feed.css">
+  <link rel="stylesheet" href="/reset/style.css">
+  <script defer src="/ui/motion.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/booking/client.js"></script>
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/booking/account-menu.js"></script>
+  <script defer src="/booking/phone-field.js"></script>
+  <script defer src="/booking/phone-verify.js"></script>
+  <script defer src="/ui/announcement-feed.js"></script>
+  <script defer src="/ui/login-loading.js"></script>
+  <script defer src="/customer/screen.js"></script>
+  <script defer src="/reset/link.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ana içeriğe geç</a>
+  <header class="site-header" data-motion-page>
+    <div class="wrap topbar loading-sheen" id="customer-header-opening" aria-hidden="true">
+      <span class="booking-sheen customer-opening-logo"></span>
+      <div class="top-actions">
+        <span class="booking-sheen customer-opening-booking"></span>
+        <span class="booking-sheen customer-opening-avatar"></span>
+      </div>
+    </div>
+    <div class="wrap topbar" id="customer-header-content">
+      <a class="brand" href="/" aria-label="Hallet ana sayfası"><img src="/brand/hallet-wordmark.png" width="104" height="29" alt=""></a>
+      <div class="top-actions">
+        <a class="button quiet" id="salon-link" href="/">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 6-6 6 6 6M7 12h13"/></svg>
+          Randevu sayfası
+        </a>
+        <nav class="customer-menu" id="customer-menu" aria-label="Hesap"></nav>
+      </div>
+    </div>
+  </header>
+  <p class="sr-only" id="session-status" role="status">Hesabınız kontrol ediliyor.</p>
+  <main class="wrap" id="main" tabindex="-1">
+    <p class="notice error" id="page-error" role="alert"></p>
+    <noscript><p>Hesabınıza erişmek için JavaScript’i etkinleştirin.</p></noscript>
+    <div id="account-loading" aria-hidden="true">
+      <div class="account-intro profile-loading-intro loading-sheen">
+        <span class="profile-placeholder profile-loading-title"></span>
+      </div>
+      <div class="account-layout" id="account-loading-layout">
+        <script>
+          (() => {
+            const layout = document.currentScript.parentElement;
+            const checkout = document.documentElement.hasAttribute('data-customer-checkout');
+            layout.classList.toggle('checkout-profile', checkout);
+            layout.parentElement.dataset.view = checkout || location.hash === '#profilim' ? 'profile-panel'
+              : location.hash === '#iletisim' ? 'communication-panel' : 'appointments';
+            document.querySelector('.skip').addEventListener('click', event => {
+              event.preventDefault();
+              layout.closest('main').focus();
+            });
+          })();
+        </script>
+        <div class="surface account-nav profile-loading-nav loading-sheen">
+          <span class="profile-placeholder"></span><span class="profile-placeholder"></span><span class="profile-placeholder"></span>
+        </div>
+        <div class="surface panel appointments" data-loading-view>
+          <div class="appointments-heading loading-sheen">
+            <span class="profile-placeholder bookings-loading-title"></span>
+            <span class="profile-placeholder bookings-loading-segments"></span>
+          </div>
+          <ul class="booking-list booking-loading loading-sheen" aria-hidden="true">
+            <li class="booking">
+              <div class="booking-date"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+              <div class="booking-details"><span class="profile-placeholder"></span><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+              <span class="button profile-placeholder"></span>
+            </li>
+            <li class="booking">
+              <div class="booking-date"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+              <div class="booking-details"><span class="profile-placeholder"></span><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+              <span class="button profile-placeholder"></span>
+            </li>
+          </ul>
+        </div>
+        <div class="surface panel profile loading-sheen" data-loading-view>
+          <div class="profile-heading">
+            <span class="profile-placeholder profile-loading-avatar"></span>
+            <div class="profile-loading-identity"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+          </div>
+          <div class="fields">
+            <div class="profile-loading-field"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+            <div class="profile-loading-field"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+            <div class="profile-loading-field"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></div>
+          </div>
+          <span class="profile-placeholder profile-loading-save"></span>
+        </div>
+        <div class="surface panel communication loading-sheen" data-loading-view>
+          <header class="communication-loading-heading"><span class="profile-placeholder"></span><span class="profile-placeholder"></span></header>
+          <div class="communication-placeholder">
+            <div class="communication-address"><span class="profile-placeholder communication-icon"></span><span class="profile-placeholder"></span></div>
+            <div class="communication-option"><span class="profile-placeholder"></span><span class="profile-placeholder communication-toggle-placeholder"></span></div>
+            <span class="profile-placeholder profile-loading-save"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-layout" id="customer-auth-opening">
+      <div class="intro customer-opening-intro loading-sheen" aria-hidden="true">
+        <span class="booking-sheen"></span>
+        <span class="booking-sheen"></span>
+        <span class="booking-sheen"></span>
+      </div>
+      <div class="surface auth-card customer-opening-card loading-sheen" aria-hidden="true">
+        <span class="section-icon booking-sheen"></span>
+        <span class="booking-sheen customer-opening-title"></span>
+        <span class="booking-sheen customer-opening-caption" data-auth-opening-register></span>
+        <div class="login-loading-fields">
+          <div class="login-loading-field" data-auth-opening-field><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="login-loading-field" data-auth-opening-field data-auth-opening-login><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+        </div>
+        <span class="booking-sheen customer-opening-help" data-auth-opening-login></span>
+        <span class="booking-sheen customer-opening-action"></span>
+        <div class="customer-opening-divider"><span class="booking-sheen"></span></div>
+        <span class="booking-sheen customer-opening-google"></span>
+        <span class="booking-sheen customer-opening-switch"></span>
+      </div>
+    </div>
+    <section class="auth-layout" id="auth" aria-labelledby="page-title" data-motion-page hidden>
+      <div class="intro">
+        <h1 id="page-title">Hesabım<span aria-hidden="true">.</span></h1>
+        <p>Yaklaşan randevularınızı yönetin ve önceki ziyaretlerinizi görün.</p>
+      </div>
+      <div class="surface auth-card">
+        <div id="session-failure" hidden>
+          <h2>Hesabınıza erişilemedi</h2>
+          <p class="muted">Bağlantınızı kontrol edip yeniden deneyin.</p>
+          <button class="button quiet" id="session-retry" type="button">Tekrar dene</button>
+        </div>
+        <div id="auth-content" hidden>
+          <span class="section-icon" aria-hidden="true">
+            <svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+          </span>
+          <form id="login-form" aria-labelledby="login-title">
+            <h2 id="login-title" tabindex="-1">Giriş yap</h2>
+            <div class="fields">
+              <label class="field" for="login-email">E-posta
+                <input id="login-email" type="email" name="email" autocomplete="username" maxlength="254" placeholder="ornek@eposta.com" required>
+              </label>
+              <label class="field" for="login-password">Parola
+                <input id="login-password" type="password" name="password" autocomplete="current-password" maxlength="256" placeholder="Parolanızı girin" required>
+              </label>
+            </div>
+            <a class="reset-login-link" href="/sifre-sifirla?panel=customer" data-reset-panel="customer">Şifreni mi unuttun?</a>
+            <p class="notice error" id="login-error" role="alert"></p>
+            <button class="button primary full" type="submit">Giriş yap</button>
+          </form>
+          <form id="register-form" aria-labelledby="register-title" hidden>
+            <h2 id="register-title" tabindex="-1">Hesap oluştur</h2>
+            <p class="muted">E-posta adresinize bir doğrulama kodu gönderelim.</p>
+            <div class="fields">
+              <label class="field" for="register-email">E-posta
+                <input id="register-email" type="email" name="email" autocomplete="username" maxlength="254" placeholder="ornek@eposta.com" required>
+              </label>
+            </div>
+            <p class="notice error" id="register-error" role="alert"></p>
+            <button class="button primary full" type="submit">Doğrulama kodu gönder</button>
+          </form>
+          <form id="verify-form" aria-labelledby="verify-title" hidden>
+            <h2 id="verify-title" tabindex="-1">E-postanızı doğrulayın</h2>
+            <p class="muted" id="verify-recipient"></p>
+            <div class="fields">
+              <label class="field" for="verify-code">Doğrulama kodu
+                <input id="verify-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="6 haneli kod" required>
+              </label>
+              <label class="field" for="verify-password">Parola
+                <input id="verify-password" type="password" name="password" autocomplete="new-password" minlength="12" maxlength="256" placeholder="En az 12 karakter" required>
+              </label>
+            </div>
+            <p class="notice error" id="verify-error" role="alert"></p>
+            <button class="button primary full" type="submit">Hesabı oluştur</button>
+            <div class="auth-links">
+              <button class="text-button" id="resend" type="button">Yeni kod gönder</button>
+              <button class="text-button" id="edit-email" type="button">E-postayı değiştir</button>
+            </div>
+            <p class="notice muted" id="verify-status" role="status"></p>
+          </form>
+          <div id="google-option" hidden>
+            <div class="divider" aria-hidden="true">veya</div>
+            <a class="button quiet full" id="google-link" href="/api/v1/staff/google/start?panel=customer">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path fill="#4285f4" d="M43.6 24.5c0-1.5-.2-2.9-.4-4.3H24v8.2h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15.2z"/>
+                <path fill="#34a853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.5-11.4-8.2H5.8v5.3A20 20 0 0 0 24 44z"/>
+                <path fill="#fbbc05" d="M12.6 27.8a12 12 0 0 1 0-7.6v-5.3H5.8a20 20 0 0 0 0 18.2z"/>
+                <path fill="#ea4335" d="M24 12c3 0 5.6 1 7.7 3l5.8-5.8A19.5 19.5 0 0 0 24 4 20 20 0 0 0 5.8 14.9l6.8 5.3C14.2 15.5 18.7 12 24 12z"/>
+              </svg>
+              Google ile devam et
+            </a>
+          </div>
+          <div class="auth-links auth-switch">
+            <button class="text-button" id="open-register" type="button">Hesap oluştur</button>
+            <button class="text-button" id="open-login" type="button" hidden>Girişe dön</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="account" hidden>
+      <section class="account-intro" aria-labelledby="account-title">
+        <p id="greeting" hidden></p>
+        <h1 id="account-title" tabindex="-1"><span id="account-label">Hesabım</span><span aria-hidden="true">.</span></h1>
+        <p id="checkout-help" hidden>Bilgilerinizi kaydedince randevu sayfasına dönersiniz. Hallet, randevu formunu bu bilgilerle doldurur.</p>
+      </section>
+      <div class="account-layout" id="account-layout">
+        <nav class="surface account-nav" id="account-nav" aria-label="Hesabım bölümleri">
+          <a id="show-bookings" href="#randevularim">
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg>
+            Randevularım
+          </a>
+          <a id="show-profile" href="#profilim">
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a7 7 0 0 1 14 0v1"/></svg>
+            Profilim
+          </a>
+          <a id="show-communication" href="#iletisim">
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5 8-5"/></svg>
+            İletişim
+          </a>
+        </nav>
+        <section class="surface panel appointments" id="appointments" aria-labelledby="appointment-title">
+          <header class="appointments-heading">
+            <h2 id="appointment-title" tabindex="-1">Randevularım</h2>
+            <div class="segments" role="group" aria-label="Randevu dönemi">
+              <button id="upcoming" type="button" aria-pressed="true">Yaklaşan</button>
+              <button id="past" type="button" aria-pressed="false">Geçmiş</button>
+            </div>
+          </header>
+          <p class="sr-only" id="booking-status" role="status"></p>
+          <div id="booking-results"></div>
+        </section>
+        <section class="surface panel profile" id="profile-panel" aria-labelledby="profile-title" hidden>
+          <header class="profile-heading">
+            <img id="profile-avatar" src="/booking/customer-avatar.jpg" width="56" height="56" alt="">
+            <div>
+              <h2 id="profile-title" tabindex="-1">Profilim</h2>
+              <p class="muted" id="profile-email"></p>
+            </div>
+          </header>
+          <form id="profile-form">
+            <div class="fields">
+              <label class="field" for="first-name">Ad
+                <input id="first-name" name="firstName" autocomplete="given-name" maxlength="158" placeholder="Adınızı girin" required>
+              </label>
+              <label class="field" for="last-name">Soyad
+                <input id="last-name" name="lastName" autocomplete="family-name" maxlength="158" placeholder="Soyadınızı girin" required>
+              </label>
+              <label class="field" for="phone"><span>Telefon</span>
+                <input id="phone" type="tel" name="phone" autocomplete="tel-national" placeholder="5xx xxx xx xx" required>
+              </label>
+            </div>
+            <div id="profile-verification"></div>
+            <p class="notice error" id="profile-error" role="alert"></p>
+            <p class="notice muted" id="profile-status" role="status"></p>
+            <button class="button primary" type="submit">Değişiklikleri kaydet</button>
+          </form>
+        </section>
+        <section class="surface panel communication" id="communication-panel" aria-labelledby="communication-title" hidden>
+          <header>
+            <h2 id="communication-title" tabindex="-1">İletişim tercihleri</h2>
+            <p class="muted">Hallet’ten hangi bildirimleri almak istediğinizi seçin.</p>
+          </header>
+          <div id="communication-loading" class="loading-sheen" aria-hidden="true" hidden></div>
+          <p class="notice muted" id="communication-status" role="status"></p>
+          <p class="notice error" id="communication-error" role="alert"></p>
+          <button class="button quiet" type="button" id="communication-retry" hidden>Tekrar dene</button>
+          <form id="communication-form" hidden>
+            <div class="communication-address">
+              <span class="communication-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 5 8-5"/></svg></span>
+              <div><h3>E-posta adresiniz</h3><p class="muted" id="communication-email"></p></div>
+            </div>
+            <label class="communication-option" for="return-reminder-email">
+              <span><strong id="return-reminder-label">Yeniden randevu hatırlatması</strong><span id="return-reminder-description" class="muted">Tamamlanan randevunuzdan üç hafta sonra, aynı hizmeti yeniden almak için e-posta hatırlatması alın.</span></span>
+              <input type="checkbox" role="switch" id="return-reminder-email" aria-describedby="return-reminder-description" aria-labelledby="return-reminder-label">
+              <span class="communication-switch" aria-hidden="true"></span>
+            </label>
+            <p class="communication-note muted">Doğrulama ve parola sıfırlama e-postaları ihtiyaç duyduğunuzda gönderilir. WhatsApp randevu bildirim tercihinizi randevu sırasında seçebilirsiniz.</p>
+            <button class="button primary" type="submit">Tercihlerimi kaydet</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

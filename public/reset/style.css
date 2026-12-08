@@ -1,0 +1,331 @@
+@font-face {
+  font-family: 'Hallet Reset';
+  src: url('/booking/fonts/poppins-latin-ext-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA;
+}
+
+@font-face {
+  font-family: 'Hallet Reset';
+  src: url('/booking/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+2000-206F;
+}
+
+@font-face {
+  font-family: 'Hallet Reset';
+  src: url('/booking/fonts/poppins-latin-ext-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0100-02BA;
+}
+
+@font-face {
+  font-family: 'Hallet Reset';
+  src: url('/booking/fonts/poppins-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+2000-206F;
+}
+
+.reset-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  width: fit-content;
+  color: #92311e;
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.reset-login-link:hover { color: #4b251c; }
+.reset-login-link:focus-visible { outline: 2px solid #a3321a; outline-offset: 3px; }
+#login-form .fields:has(+ .reset-login-link) { margin-block-end: 0; }
+
+.reset-page {
+  --reset-ink: #29221e;
+  --reset-muted: #64534a;
+  --reset-accent: #922d1b;
+  --reset-focus: #ad3920;
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  padding: clamp(16px, 5vw, 64px);
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 85% 6%, #f8dac9, transparent 34rem),
+    radial-gradient(ellipse at 6% 93%, #f4d8ca, transparent 30rem),
+    #f4f1ee;
+  color: var(--reset-ink);
+  font-family: 'Hallet Reset', system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.reset-page *,
+.reset-page *::before,
+.reset-page *::after { box-sizing: border-box; }
+.reset-page [hidden] { display: none !important; }
+.reset-shell:not([data-reset-opening]) #reset-intro-loading,
+.reset-shell:has(noscript p) #reset-intro-loading,
+.reset-shell[data-reset-opening]:not(:has(noscript p)) #reset-intro { display: none; }
+.reset-page :is(h1, h2, p) { margin: 0; }
+.reset-page :is(input, button) { font: inherit; }
+.reset-page :focus-visible { outline: 2px solid var(--reset-focus); outline-offset: 3px; }
+
+.reset-shell {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  width: min(100%, 930px);
+  min-height: 470px;
+  margin-inline: auto;
+  padding: 10px;
+  border: 1px solid #fff;
+  border-radius: 34px;
+  background:
+    radial-gradient(ellipse at 11% 105%, #f6b49780, transparent 62%),
+    linear-gradient(150deg, #fff5edbd, #ffefe68f);
+  box-shadow: 0 32px 70px -37px #62321c49, inset 0 1px #ffffffb0;
+  backdrop-filter: blur(16px);
+}
+
+.reset-intro {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 50px);
+}
+
+.reset-logo { display: block; width: 104px; height: auto; }
+.reset-intro-copy { align-self: center; }
+.reset-intro .reset-panel {
+  margin-bottom: 10px;
+  color: var(--reset-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.reset-intro h1 {
+  max-width: 8.5ch;
+  font-size: clamp(2.55rem, 5.2vw, 4.15rem);
+  font-weight: 600;
+  letter-spacing: -.075em;
+  line-height: 1.02;
+}
+#reset-intro-loading .reset-logo { height: 29px; border-radius: 8px; }
+.reset-opening-panel { width: min(56%, 108px); height: 14px; margin-bottom: 12px; }
+#reset-intro-loading .reset-opening-heading {
+  width: min(96%, 268px);
+  height: clamp(36px, 4.6vw, 56px);
+  border-radius: 11px;
+}
+#reset-intro-loading .reset-opening-heading + .reset-opening-heading {
+  width: min(74%, 195px);
+  margin-top: 9px;
+  background-color: #ecd5c8;
+}
+
+.reset-steps {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  color: var(--reset-muted);
+  font-size: .8rem;
+  list-style: none;
+}
+.reset-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reset-steps li::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #956e5d;
+  border-radius: 50%;
+}
+.reset-steps [aria-current="step"] {
+  color: var(--reset-ink);
+  font-weight: 600;
+}
+.reset-steps [aria-current="step"]::before {
+  border-color: var(--reset-accent);
+  background: var(--reset-accent);
+}
+.reset-steps-loading .booking-sheen { width: 70px; height: 12px; }
+.reset-steps-loading li:first-child::before { background: #e9c5b4; }
+.reset-steps-loading li::before { border-color: #d8c0b3; }
+
+.reset-card {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(24px, 4vw, 49px);
+  border: 1px solid #fff;
+  border-radius: 25px;
+  background: linear-gradient(150deg, #fff, #fffaf6ed);
+  box-shadow: 0 11px 35px -27px #67433391;
+}
+.reset-card h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.7rem, 3.1vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: 1.16;
+}
+.reset-card section > p { color: var(--reset-muted); font-size: .875rem; overflow-wrap: anywhere; }
+.reset-card noscript:has(p) + .reset-loading { display: none; }
+#reset-loading-status { font-size: clamp(1.25rem, 2.6vw, 1.75rem); font-weight: 600; letter-spacing: -.035em; }
+.reset-loading:not([data-stage]) #reset-loading-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.reset-loading[data-stage] #reset-loading-status { font-size: .875rem; letter-spacing: normal; }
+.reset-loading-fields { display: grid; gap: 15px; margin-top: 8px; }
+.reset-loading:not([data-stage]) .reset-loading-fields { margin-top: 0; }
+.reset-loading-fields .reset-loading-title { width: min(87%, 282px); height: clamp(28px, 3.2vw, 40px); border-radius: 10px; }
+.reset-loading-copy { width: min(76%, 250px); height: 12px; margin-bottom: 7px; }
+.reset-loading[data-stage] :is(.reset-loading-title, .reset-loading-copy) { display: none; }
+.reset-loading-field { display: grid; gap: 5px; }
+.reset-loading-field .booking-sheen:first-child { width: min(42%, 121px); height: 14px; }
+.reset-loading-field .booking-sheen:last-child { height: 49px; border-radius: 12px; }
+.reset-loading:not([data-business], [data-stage="confirm"]) .reset-loading-extra,
+.reset-loading:not([data-stage="confirm"]) .reset-loading-confirm { display: none; }
+.reset-loading-fields .reset-loading-submit { height: 50px; border-radius: 12px; background-color: #efdbcf; }
+:is(.reset-form, .reset-loading[data-stage]) { margin-top: 22px; }
+.reset-form { display: grid; gap: 14px; }
+.reset-field { display: grid; gap: 5px; min-width: 0; }
+.reset-field label { font-size: .85rem; font-weight: 600; }
+.reset-optional { color: var(--reset-muted); font-size: .75rem; font-weight: 400; }
+.reset-field input {
+  width: 100%;
+  min-height: 49px;
+  padding: 9px 13px;
+  border: 1px solid #99877b;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--reset-ink);
+  font-size: 1rem;
+}
+.reset-field input:focus { border-color: var(--reset-focus); }
+.reset-field input[aria-invalid="true"] { border-color: #9b2416; }
+.reset-field input::placeholder { color: #706157; opacity: 1; }
+.reset-page .reset-hint { color: var(--reset-muted); font-size: .75rem; }
+.reset-field .reset-code { font-variant-numeric: tabular-nums; letter-spacing: .23em; }
+.reset-password { display: grid; position: relative; align-items: center; }
+.reset-password input { padding-inline-end: 84px; }
+.reset-password .reset-toggle {
+  position: absolute;
+  inset-inline-end: 3px;
+  min-inline-size: 64px;
+  min-block-size: 44px;
+  padding-inline: 6px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--reset-accent);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reset-toggle:hover { background: #f8ebe3; }
+.reset-toggle:focus-visible { outline-offset: -3px; }
+
+.reset-page .reset-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #bd3217, #9e2713);
+  box-shadow: 0 9px 19px -13px #96240c;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.reset-primary:hover:not(:disabled) { background: #8c2b18; }
+.reset-primary:disabled {
+  border-color: #d9c9bf;
+  background: #efe8e2;
+  box-shadow: none;
+  color: #594c44;
+  cursor: default;
+}
+.reset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-top: 6px;
+}
+.reset-page .reset-secondary {
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--reset-accent);
+  font-size: .77rem;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.reset-secondary:hover:not(:disabled) { color: var(--reset-ink); }
+.reset-secondary:disabled { color: var(--reset-muted); text-decoration: none; cursor: default; }
+.reset-page .reset-error:not(:empty) {
+  padding: 8px 12px;
+  border-inline-start: 2px solid #b23c23;
+  border-radius: 8px;
+  background: #ffebe4;
+  color: #812417;
+  font-size: .8rem;
+}
+.reset-page :is(.reset-error, #status):empty { position: absolute; }
+.reset-check {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border: 1px solid #a2c6a7;
+  border-radius: 13px;
+  background: #ecf6ed;
+  color: #28633a;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.reset-return { width: 100%; margin-top: 22px; }
+
+@media (max-width: 720px) {
+  .reset-page { align-items: start; }
+  .reset-shell { grid-template-columns: minmax(0, 1fr); max-width: 510px; min-height: unset; border-radius: 27px; }
+  .reset-intro { gap: 15px; padding: 17px 15px 19px; }
+  .reset-intro .reset-panel { margin-bottom: 5px; font-size: .8rem; }
+  .reset-intro h1 { max-width: none; font-size: clamp(2.05rem, 7.2vw, 3rem); }
+  #reset-intro-loading .reset-opening-heading { height: clamp(29px, 5.5vw, 41px); }
+  #reset-intro-loading .reset-opening-heading + .reset-opening-heading { display: none; }
+  .reset-steps-loading .booking-sheen { width: clamp(35px, 14vw, 63px); }
+  .reset-steps { display: flex; flex-wrap: wrap; gap: 6px 15px; font-size: .72rem; }
+  .reset-steps li { gap: 5px; }
+  .reset-steps li::before { width: 7px; height: 7px; }
+  .reset-card { padding: 23px 17px; border-radius: 19px; }
+  .reset-actions { column-gap: 8px; }
+}

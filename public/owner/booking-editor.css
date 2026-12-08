@@ -1,0 +1,73 @@
+.booking-editor {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.booking-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.booking-editor-scheduling { display: grid; gap: 6px; }
+.booking-editor :is(input, select, button) { scroll-margin-block: 80px; }
+.booking-editor .button { justify-self: start; }
+.booking-editor select:disabled { color: var(--muted); background: #f7f2ed; }
+.booking-slot-status { min-height: 1.45em; color: var(--muted); }
+.booking-editor-summary {
+  border-inline-start: 3px solid var(--accent);
+  background: #fcf8f4;
+  padding: 10px 12px;
+  border-radius: 0 10px 10px 0;
+  overflow-wrap: anywhere;
+}
+.booking-editor-summary p { color: var(--muted); }
+
+.booking-price-status {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fcf8f4;
+  overflow-wrap: anywhere;
+}
+.booking-price-status[data-changed="true"] { border-color: #bb755b; background: #fff3e8; }
+.booking-price-status dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 3px 12px; margin: 0; }
+.booking-price-status dt { color: var(--muted); }
+.booking-price-status dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; font-weight: 650; }
+.booking-price-conditions { border-top: 1px solid var(--line); padding-top: 5px; font-size: 13px; color: var(--muted); }
+
+.agenda-move-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.agenda-move-summary {
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f7f2ed;
+  overflow-wrap: anywhere;
+}
+
+.agenda-move-summary-target { border-color: #d6c7e1; background: #f6effa; }
+.agenda-move-summary h3 { margin: 0 0 8px; font-size: 15px; }
+.agenda-move-summary dl { margin: 0; }
+.agenda-move-summary dt { color: var(--muted); font-size: 12px; }
+.agenda-move-summary dd { margin: 0 0 6px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.agenda-move-summary dd:last-child { margin-bottom: 0; }
+
+@media (max-width: 470px) {
+  .booking-editor-grid { grid-template-columns: minmax(0, 1fr); }
+  .agenda-move-comparison { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+@media (min-width: 351px) and (max-width: 470px) {
+  .booking-editor-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking-editor-wide-field { grid-column: 1 / -1; }
+}

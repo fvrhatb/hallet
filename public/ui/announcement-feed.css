@@ -1,0 +1,138 @@
+.announcement-dialog {
+  width: min(580px, calc(100% - 28px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #f2c8b6;
+  border-radius: 25px;
+  background: #fffaf7;
+  color: #251d1a;
+  box-shadow: 0 22px 72px #38201745;
+}
+
+.announcement-dialog::backdrop {
+  background: #2c201d70;
+  backdrop-filter: blur(6px);
+}
+
+.announcement-sheet {
+  display: flex;
+  flex-direction: column;
+  max-height: min(680px, calc(100dvh - 28px));
+}
+
+.announcement-heading,
+.announcement-actions {
+  padding: 18px clamp(16px, 4vw, 28px);
+}
+
+.announcement-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid #f1dcd2;
+  background: linear-gradient(115deg, #ffede2, #fff8f3);
+}
+
+.announcement-heading .announcement-title {
+  margin: 0;
+  color: #251d1a;
+  font-size: clamp(23px, 4vw, 29px);
+  line-height: 1.2;
+}
+
+.announcement-heading .announcement-title:focus { outline: none; }
+
+.announcement-mark {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #f2c4af;
+  border-radius: 14px;
+  background: #fffaf6;
+  color: #ad2c14;
+}
+
+.announcement-mark svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.announcement-cards {
+  display: grid;
+  gap: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 18px clamp(16px, 4vw, 28px);
+}
+
+.announcement-card {
+  min-width: 0;
+  padding: 15px 17px;
+  border: 1px solid #f0dbcf;
+  border-radius: 16px;
+  background: #fffdfb;
+  overflow-wrap: anywhere;
+}
+
+.announcement-date {
+  display: block;
+  margin-bottom: 6px;
+  color: #95321e;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.announcement-card .announcement-card-title {
+  margin: 0 0 5px;
+  color: #251d1a;
+  font-size: clamp(17px, 2.8vw, 21px);
+  line-height: 1.35;
+}
+
+.announcement-card .announcement-body {
+  margin: 0;
+  color: #53443e;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.announcement-actions {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #f1dcd2;
+}
+
+.announcement-dialog .announcement-dismiss {
+  min-width: 96px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #ad2c14;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.announcement-dialog .announcement-dismiss:hover { background: #92230e; }
+.announcement-dialog :is(.announcement-dismiss, .announcement-cards):focus-visible {
+  outline: 2px solid #ad2c14;
+  outline-offset: 3px;
+}
+.announcement-dialog .announcement-cards:focus-visible { outline-offset: -4px; }
+
+@media (max-width: 520px) {
+  .announcement-dialog .announcement-dismiss { width: 100%; }
+}

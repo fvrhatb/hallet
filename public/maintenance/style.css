@@ -1,0 +1,57 @@
+@font-face {
+  font-family: Poppins;
+  src: url('/booking/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Poppins;
+  src: url('/booking/fonts/poppins-latin-ext-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF;
+}
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  padding: 28px 16px;
+  background: radial-gradient(ellipse at 82% 13%, #ffdbca, transparent 49%),
+    radial-gradient(ellipse at 6% 85%, #f8e4d6, transparent 43%), #f2f2f2;
+  color: #2d201c;
+  font: 400 15px/1.6 Poppins, 'Segoe UI', sans-serif;
+}
+main { display: grid; justify-items: center; gap: 20px; inline-size: min(100%, 530px); }
+.wordmark { display: block; object-fit: contain; }
+article {
+  width: 100%;
+  padding: clamp(26px, 7vw, 48px);
+  border: 1px solid #fff;
+  border-radius: 28px;
+  background: #fffbf8ee;
+  box-shadow: 0 18px 60px #62341f14;
+}
+.mark {
+  display: inline-grid;
+  width: 47px;
+  height: 47px;
+  place-items: center;
+  border: 1px solid #ffccb9;
+  border-radius: 15px;
+  background: #ffebe2;
+  color: #ad3519;
+}
+h1 { margin: 14px 0 12px; font-size: clamp(31px, 7vw, 47px); line-height: 1.1; letter-spacing: -.045em; }
+h1 span { color: #ca3d1b; }
+p { margin: 0; color: #5e4c44; line-height: 1.65; overflow-wrap: anywhere; white-space: pre-line; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 26px; }
+.actions a { font-size: 14px; font-weight: 600; }
+.retry { padding: 10px 17px; border-radius: 12px; background: #ad3519; color: #fff; text-decoration: none; }
+.retry:hover { background: #862610; }
+.platform-contact { color: #96341e; text-decoration: underline; text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid #96341e; outline-offset: 4px; }

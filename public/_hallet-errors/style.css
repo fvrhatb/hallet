@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light;
+  --ink: #282019;
+  --muted: #5d4f47;
+  --accent: #a9341a;
+  --accent-hover: #872712;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse at 82% 10%, #fbd9c9, transparent 49%),
+    radial-gradient(ellipse at 12% 98%, #ede2d9, transparent 48%),
+    #f5f2ee;
+  color: var(--ink);
+  font: 1rem/1.6 system-ui, "Segoe UI", sans-serif;
+}
+
+.error-card {
+  display: grid;
+  grid-template-areas: "brand status" "copy status";
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.25rem, 4vw, 3.75rem);
+  width: min(100%, 63rem);
+  min-height: 29rem;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 1px solid #fffaf6;
+  border-radius: 2rem;
+  background: #fffaf6ec;
+  box-shadow: 0 26px 70px -35px #74361769, inset 0 1px 0 #fff;
+}
+
+.brand,
+.error-copy { padding-inline: clamp(.5rem, 2vw, 1.75rem) 0; }
+
+.brand {
+  grid-area: brand;
+  align-self: start;
+  padding-block-start: clamp(.25rem, 1.6vw, 1rem);
+}
+
+.brand img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.error-copy {
+  grid-area: copy;
+  align-self: center;
+  padding-block: 2rem clamp(2rem, 4vw, 4rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.125rem, 4.4vw, 3.625rem);
+  font-weight: 700;
+  letter-spacing: -.058em;
+  line-height: 1.055;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.error-copy p {
+  max-width: 41ch;
+  margin: 1.1rem 0 1.5rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 100%;
+  min-height: 3rem;
+  padding: .65rem 1rem .65rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 100vmax;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color .18s ease;
+}
+
+.home span { font-size: 1.25em; line-height: 1; }
+.home:hover { background: var(--accent-hover); }
+.home:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+.status {
+  grid-area: status;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto auto;
+  place-content: center;
+  justify-items: center;
+  gap: .35rem;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #f1c9b5;
+  border-radius: 1.375rem;
+  background:
+    radial-gradient(ellipse at 25% 14%, #fff2e8, transparent 70%),
+    linear-gradient(140deg, #ffe5d2 24%, #ffc8ad 100%);
+  color: #922e18;
+  text-align: center;
+}
+
+.status::before,
+.status::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid #fff9f4b8;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.status::before {
+  inset: -14% 5% 19% -24%;
+  box-shadow: 0 0 0 1rem #fff9f430, inset 0 0 2.75rem #fff9f450;
+}
+
+.status::after {
+  inset: 29% -34% -24% 12%;
+  background: linear-gradient(130deg, #fff9f435, transparent 60%);
+  box-shadow: 0 0 0 1.3rem #fff9f42b;
+}
+
+.status-label {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.status strong {
+  font-size: clamp(5rem, 11vw, 9rem);
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.085em;
+  line-height: .92;
+  margin-inline-end: .075em;
+}
+
+@media (max-width: 44rem) {
+  .error-card {
+    grid-template-areas: "brand status" "copy copy";
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 1.75rem 1rem;
+    width: min(100%, 31rem);
+    min-height: 0;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border-radius: 1.5rem;
+  }
+
+  .brand, .error-copy { padding: 0; }
+  .brand { align-self: center; }
+
+  .status {
+    gap: .125rem;
+    padding: .55rem .8rem .65rem;
+    border-radius: 1rem;
+  }
+
+  .status-label { font-size: .625rem; letter-spacing: .08em; }
+  .status strong { font-size: clamp(2rem, 10vw, 2.75rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home { transition: none; }
+}

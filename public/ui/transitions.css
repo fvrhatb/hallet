@@ -1,0 +1,41 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hallet-dialog-in { from { opacity: 0; translate: 0 6px; } }
+  @keyframes hallet-backdrop-in { from { opacity: 0; } }
+
+  dialog[data-motion-dialog][open] {
+    animation: hallet-dialog-in 200ms cubic-bezier(.2, .7, .25, 1);
+  }
+  dialog[data-motion-dialog][open]::backdrop {
+    animation: hallet-backdrop-in 180ms ease-out;
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    dialog[data-motion-dialog] {
+      opacity: 0;
+      translate: 0 6px;
+      transition: opacity 180ms ease, translate 200ms cubic-bezier(.2, .7, .25, 1),
+        display 200ms allow-discrete, overlay 200ms allow-discrete;
+    }
+    dialog[data-motion-dialog][open] { opacity: 1; translate: none; animation: none; }
+    dialog[data-motion-dialog]:not([open]) { pointer-events: none; }
+    dialog[data-motion-dialog]::backdrop {
+      opacity: 0;
+      transition: opacity 180ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete;
+    }
+    dialog[data-motion-dialog][open]::backdrop { opacity: 1; animation: none; }
+
+    @starting-style {
+      dialog[data-motion-dialog][open] { opacity: 0; translate: 0 6px; }
+      dialog[data-motion-dialog][open]::backdrop { opacity: 0; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes hallet-dialog-fade { from { opacity: .5; } }
+
+  dialog[data-motion-dialog][open],
+  dialog[data-motion-dialog][open]::backdrop {
+    animation: hallet-dialog-fade 200ms ease-out !important;
+  }
+}

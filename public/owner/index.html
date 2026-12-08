@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ef">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>İşletme paneli | Hallet</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/staff/style.css">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/staff/account.css">
+  <link rel="stylesheet" href="/owner/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/booking/membership-badge.css">
+  <link rel="stylesheet" href="/owner/image-crop.css">
+  <link rel="stylesheet" href="/owner/services.css">
+  <link rel="stylesheet" href="/owner/campaigns.css">
+  <link rel="stylesheet" href="/owner/booking-editor.css">
+  <link rel="stylesheet" href="/owner/agenda-calendar.css">
+  <link rel="stylesheet" href="/owner/reports.css">
+  <link rel="stylesheet" href="/owner/finance.css">
+  <link rel="stylesheet" href="/staff/login.css">
+  <link rel="stylesheet" href="/ui/transitions.css">
+  <link rel="stylesheet" href="/booking/phone-field.css">
+  <link rel="stylesheet" href="/ui/announcement-feed.css">
+  <link rel="stylesheet" href="/owner/support.css">
+  <link rel="stylesheet" href="/ui/level-badges.css">
+  <link rel="stylesheet" href="/owner/levels.css">
+  <link rel="stylesheet" href="/ui/market.css">
+  <link rel="stylesheet" href="/owner/market.css">
+  <link rel="stylesheet" href="/owner/domains.css">
+  <link rel="stylesheet" href="/owner/onboarding.css">
+  <link rel="stylesheet" href="/ui/telegram.css">
+  <link rel="stylesheet" href="/reset/style.css">
+  <script defer src="/ui/motion.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/booking/client.js"></script>
+  <script defer src="/booking/phone-field.js"></script>
+  <script defer src="/owner/shifts.js"></script>
+  <script defer src="/owner/image-crop.js"></script>
+  <script defer src="/booking/service-art.js"></script>
+  <script defer src="/owner/booking-editor.js"></script>
+  <script defer src="/owner/agenda-calendar.js"></script>
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/staff/account.js"></script>
+  <script defer src="/booking/membership-art.js"></script>
+  <script defer src="/booking/special-badges.js"></script>
+  <script defer src="/owner/finance.js"></script>
+  <script defer src="/owner/reports.js"></script>
+  <script defer src="/ui/announcement-feed.js"></script>
+  <script defer src="/owner/support.js"></script>
+  <script defer src="/ui/level-badges.js"></script>
+  <script defer src="/owner/levels.js"></script>
+  <script defer src="/booking/action-deadlines.js"></script>
+  <script defer src="/ui/market-rental-clock.js"></script>
+  <script defer src="/owner/market.js"></script>
+  <script defer src="/owner/domains.js"></script>
+  <script defer src="/owner/campaigns.js"></script>
+  <script defer src="/owner/onboarding.js"></script>
+  <script defer src="/ui/telegram.js"></script>
+  <script defer src="/ui/login-loading.js"></script>
+  <script defer src="/owner/screen.js"></script>
+  <script defer src="/reset/link.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ana içeriğe geç</a>
+  <header class="site-bar wrap account-topbar">
+    <img class="logo" src="/brand/hallet-wordmark.png" width="104" height="29" alt="Hallet">
+    <a class="login-booking-link" data-login-route="booking" href="/"><span data-icon="calendar"></span>Randevu sayfası</a>
+    <div id="account-navigation" class="account-navigation" hidden></div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <div id="owner-opening">
+      <p class="sr-only" role="status">İşletme oturumu kontrol ediliyor.</p>
+      <div class="intro staff-session-intro loading-sheen" aria-hidden="true">
+        <div><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+      </div>
+      <section class="surface panel owner-skeleton loading-sheen" data-owner-skeleton="agenda" aria-hidden="true">
+        <div class="owner-skeleton-heading"><h2>Ajanda</h2><span class="owner-skeleton-bar"></span></div>
+        <div class="owner-skeleton-filters">
+          <span class="owner-skeleton-bar"></span><span class="owner-skeleton-bar"></span>
+          <span class="owner-skeleton-bar"></span><span class="owner-skeleton-bar"></span>
+        </div>
+        <div class="owner-skeleton-calendar"></div>
+      </section>
+    </div>
+    <section class="login-layout" id="login" aria-labelledby="login-title" data-motion-page hidden>
+        <form id="login-form" class="login-card">
+          <header class="login-heading">
+            <span class="login-icon" data-icon="profile"></span>
+            <h1 id="login-title" tabindex="-1">İşletme girişi<span aria-hidden="true">.</span></h1>
+            <p>İşletmenizin yönetim paneline giriş yapın.</p>
+          </header>
+          <label class="field" id="slug-field" for="slug">
+            <span>İşletme adresi</span>
+            <input id="slug" name="slug" placeholder="ornek-salon" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" pattern="[a-z0-9]+(?:\-[a-z0-9]+)*" required>
+          </label>
+          <label class="field" for="email">
+            <span>E-posta</span>
+            <input id="email" name="email" type="email" autocomplete="username" maxlength="254" placeholder="ornek@eposta.com" required>
+          </label>
+          <div class="field">
+            <label for="password">Parola</label>
+            <div class="login-password">
+              <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Parolanızı girin" required>
+              <button id="password-toggle" type="button" aria-controls="password" aria-label="Parolayı göster" hidden></button>
+            </div>
+          </div>
+          <a class="reset-login-link" href="/sifre-sifirla?panel=owner" data-reset-panel="owner">Şifreni mi unuttun?</a>
+          <p class="notice error" id="login-message" role="alert"></p>
+          <button class="button primary login-submit" id="login-submit" type="submit">Giriş yap <span data-icon="next"></span></button>
+          <span class="login-divider">veya</span>
+          <div class="google-entry" id="google-entry"></div>
+          <a class="login-counterpart" data-login-route="counterpart" href="/panel">Personel girişine geç <span data-icon="next"></span></a>
+        </form>
+        <div class="login-scene">
+          <div class="login-scene-caption">
+            <p class="login-scene-title">Randevular ve ekip<span aria-hidden="true">.</span></p>
+            <p>Şubelerinizi, hizmetleri ve takvimi yönetin.</p>
+          </div>
+        </div>
+    </section>
+
+    <div id="workspace" hidden>
+        <section class="intro" aria-labelledby="workspace-title">
+          <div>
+            <p id="business-name" class="business-name"></p>
+            <h1 id="workspace-title" tabindex="-1">İşletme paneli</h1>
+          </div>
+          <span class="intro-art" data-icon="profile" aria-hidden="true"></span>
+        </section>
+        <button class="owner-menu-trigger" id="owner-menu-trigger" type="button" aria-haspopup="dialog" aria-controls="owner-menu-sheet" aria-expanded="false" disabled hidden>
+          <span class="owner-menu-icon" id="owner-menu-icon" aria-hidden="true"><span data-icon="calendar"></span></span>
+          <span class="owner-menu-active" id="owner-menu-active">Ajanda</span>
+          <span class="owner-menu-action">Bölümler <span data-icon="down"></span></span>
+        </button>
+        <nav class="views owner-views" id="owner-views" aria-label="İşletme görünümleri" hidden>
+          <button class="view-button" data-view="agenda" type="button" aria-controls="agenda" aria-current="page"><span data-icon="calendar"></span>Ajanda</button>
+          <button class="view-button" data-view="reports" type="button" aria-controls="reports" hidden><span data-icon="chart"></span>Raporlar</button>
+          <button class="view-button" data-view="cash" type="button" aria-controls="cash" hidden><span data-icon="wallet"></span>Kasa</button>
+          <button class="view-button" data-view="team" type="button" aria-controls="team"><span data-icon="team"></span>Ekip</button>
+          <button class="view-button" data-view="services" type="button" aria-controls="services"><span data-icon="services"></span>Hizmetler</button>
+          <button class="view-button" data-view="campaigns" type="button" aria-controls="campaigns" hidden><span data-icon="campaigns"></span>Kampanyalar</button>
+          <button class="view-button" data-view="hours" type="button" aria-controls="hours"><span data-icon="clock"></span>Şube saatleri</button>
+          <button class="view-button" data-view="shifts" type="button" aria-controls="shifts"><span data-icon="calendar"></span>Vardiyalar</button>
+          <button class="view-button" data-view="profile" type="button" aria-controls="profile"><span data-icon="profile"></span>İşletme bilgileri</button>
+          <button class="view-button" data-view="telegram" type="button" aria-controls="telegram"><span data-icon="telegram"></span>Telegram</button>
+          <button class="view-button" data-view="domains" type="button" aria-controls="domains"><span data-icon="globe"></span>Özel alan adı</button>
+          <button class="view-button" data-view="membership" type="button" aria-controls="membership"><span data-icon="medal"></span>Abonelik ve bayilik</button>
+          <button class="view-button" data-view="levels" type="button" aria-controls="levels"><span data-icon="chart"></span>Seviyeler</button>
+          <button class="view-button" data-view="market" type="button" aria-controls="market"><span data-icon="market"></span>Market</button>
+          <button class="view-button" data-view="support" type="button" aria-controls="support"><span data-icon="support"></span>Destek</button>
+        </nav>
+        <!-- panel-loading-script -->
+        <dialog class="owner-menu-sheet" id="owner-menu-sheet" aria-labelledby="owner-menu-title">
+          <header class="owner-menu-header">
+            <h2 id="owner-menu-title">Panel bölümleri</h2>
+            <button class="button icon-button owner-menu-close" id="owner-menu-close" type="button" aria-label="Menüyü kapat"><span data-icon="close"></span></button>
+          </header>
+        </dialog>
+        <p id="workspace-status" class="sr-only" role="status"></p>
+        <p id="owner-loading-status" class="sr-only" role="status"></p>
+        <section id="owner-setup-loading" hidden class="surface owner-onboarding owner-setup-placeholder loading-sheen" aria-labelledby="owner-setup-loading-title">
+          <h2 id="owner-setup-loading-title">İşletme kurulumu hazırlanıyor…</h2>
+          <div aria-hidden="true">
+            <span class="booking-sheen owner-setup-progress"></span>
+            <div class="owner-onboarding-steps">
+              <span class="booking-sheen owner-setup-tile"></span><span class="booking-sheen owner-setup-tile"></span>
+              <span class="booking-sheen owner-setup-tile"></span><span class="booking-sheen owner-setup-tile"></span>
+            </div>
+          </div>
+        </section>
+        <section class="surface owner-onboarding" id="owner-onboarding" aria-labelledby="owner-onboarding-title" hidden>
+          <header class="owner-onboarding-head">
+            <div class="owner-onboarding-name">
+              <span class="owner-onboarding-icon" data-icon="profile"></span>
+              <div>
+                <h2 id="owner-onboarding-title" tabindex="-1">İşletme kurulumu</h2>
+                <p id="owner-onboarding-branch"></p>
+              </div>
+            </div>
+            <div class="owner-onboarding-progress">
+              <p id="owner-onboarding-count" role="status"></p>
+              <div class="owner-onboarding-track" aria-hidden="true"><span id="owner-onboarding-fill"></span></div>
+            </div>
+            <button class="button secondary" id="owner-onboarding-resume" type="button" aria-controls="owner-onboarding-details" hidden>Kuruluma devam et</button>
+          </header>
+          <div id="owner-onboarding-details">
+            <ol class="owner-onboarding-steps" id="owner-onboarding-steps" role="list"></ol>
+            <footer class="owner-onboarding-footer">
+              <p id="owner-onboarding-hint"></p>
+              <div class="owner-onboarding-controls">
+                <button class="button secondary" id="owner-onboarding-later" type="button" aria-controls="owner-onboarding-details">Daha sonra</button>
+                <button class="button primary" id="owner-onboarding-complete" type="button" hidden>Kurulumu tamamla</button>
+              </div>
+            </footer>
+            <p class="notice error" id="owner-onboarding-error" role="alert"></p>
+            <button class="button secondary" id="owner-onboarding-retry" type="button" hidden>İlerlemeyi yenile</button>
+          </div>
+        </section>
+        <p id="owner-onboarding-completion-status" class="sr-only" role="status"></p>
+        <section class="surface owner-onboarding owner-booking-share owner-booking-share-loading loading-sheen" id="owner-booking-share-loading" aria-hidden="true" hidden>
+          <div class="owner-onboarding-name">
+            <span class="owner-onboarding-icon" data-icon="globe"></span>
+            <div>
+              <h2>Randevu bağlantısı hazırlanıyor…</h2>
+              <span class="booking-sheen owner-booking-share-loading-note"></span>
+            </div>
+          </div>
+          <div class="owner-booking-share-tools">
+            <span class="booking-sheen owner-booking-share-loading-url"></span>
+            <div class="owner-booking-share-actions">
+              <span class="booking-sheen"></span>
+              <span class="booking-sheen"></span>
+            </div>
+          </div>
+        </section>
+        <section class="surface owner-onboarding owner-booking-share" id="owner-booking-share" aria-labelledby="owner-booking-share-title" hidden>
+          <div class="owner-onboarding-name">
+            <span class="owner-onboarding-icon" data-icon="globe" aria-hidden="true"></span>
+            <div>
+              <h2 id="owner-booking-share-title" tabindex="-1">Kurulum tamamlandı</h2>
+              <p class="owner-booking-share-description">Müşterinin göreceği sayfayı açabilir veya bağlantıyı paylaşabilirsiniz.</p>
+            </div>
+          </div>
+          <div class="owner-booking-share-tools">
+            <label class="sr-only" for="owner-booking-share-url">Randevu bağlantısı</label>
+            <input id="owner-booking-share-url" type="url" readonly placeholder="Randevu bağlantısı">
+            <div class="owner-booking-share-actions">
+              <a class="button secondary" id="owner-booking-preview" target="_blank" rel="noopener">Sayfayı önizle <span aria-hidden="true">↗</span><span class="sr-only">(yeni sekmede)</span></a>
+              <button class="button primary" id="owner-booking-copy" type="button">Bağlantıyı kopyala</button>
+            </div>
+            <p class="owner-booking-share-note" id="owner-booking-share-local" hidden>Yerel bağlantı yalnızca bu bilgisayarda açılır.</p>
+            <p class="owner-booking-share-note" id="owner-booking-copy-status" role="status"></p>
+          </div>
+        </section>
+        <div id="overview-state"></div>
+        <section class="surface panel owner-levels" id="levels" aria-labelledby="levels-title" hidden>
+          <header class="owner-levels-heading">
+            <span class="owner-levels-icon" data-icon="chart"></span>
+            <h2 id="levels-title" tabindex="-1">Seviyeler</h2>
+            <p>İşletmenizin ilerlemesini ve ekibin tamamladığı randevuları takip edin.</p>
+          </header>
+          <p class="owner-levels-feedback" id="levels-feedback" role="status" hidden></p>
+          <div id="levels-body"></div>
+          <dialog class="owner-levels-dialog" id="levels-confirm" aria-labelledby="levels-confirm-title" aria-describedby="levels-confirm-copy">
+            <h3 id="levels-confirm-title"></h3>
+            <p id="levels-confirm-copy" class="muted"></p>
+            <form method="dialog" class="owner-levels-dialog-actions">
+              <button class="button secondary" type="submit" value="cancel" autofocus>Vazgeç</button>
+              <button class="button primary" type="submit" value="save" id="levels-confirm-save">Onayla</button>
+            </form>
+          </dialog>
+        </section>
+        <section class="surface panel owner-market" id="market" aria-labelledby="market-title" hidden>
+          <header class="owner-market-heading">
+            <div>
+              <h2 id="market-title" tabindex="-1">Hallet Market</h2>
+              <p>İşletme kartınız için rozet ve temaları önizleyin.</p>
+            </div>
+            <div class="owner-market-wallet" id="market-wallet" hidden>
+              <span data-icon="wallet"></span>
+              <div><small>Market kredisi</small><strong id="market-balance"></strong></div>
+            </div>
+          </header>
+          <p class="owner-market-feedback" id="market-feedback" role="status" hidden></p>
+          <p class="sr-only" id="market-loading-status" role="status"></p>
+          <div id="market-body"></div>
+          <dialog id="market-preview" class="owner-market-dialog" aria-labelledby="market-preview-title" aria-describedby="market-preview-description">
+            <div class="owner-market-dialog-inner">
+              <h3 id="market-preview-title"></h3>
+              <p class="muted" id="market-preview-description"></p>
+              <div id="market-preview-card"></div>
+              <div id="market-preview-loading" class="owner-market-preview-loading loading-sheen" aria-hidden="true" hidden>
+                <span class="booking-sheen owner-market-preview-loading-mark"></span>
+                <div class="owner-market-preview-loading-copy">
+                  <span class="booking-sheen"></span><span class="booking-sheen"></span>
+                </div>
+              </div>
+              <p class="owner-market-checkout" id="market-preview-status" role="status" tabindex="-1"></p>
+              <p class="owner-market-feedback" id="market-preview-error" role="alert" hidden></p>
+              <div class="owner-market-dialog-actions">
+                <button class="button secondary" type="button" id="market-preview-close" autofocus>Kapat</button>
+                <button class="button primary" type="button" id="market-preview-buy"></button>
+              </div>
+            </div>
+          </dialog>
+        </section>
+        <section class="surface panel owner-support" id="support" aria-labelledby="support-title" hidden>
+          <header class="owner-support-hero">
+            <div>
+              <span class="owner-support-hero-icon" data-icon="support"></span>
+              <h2 id="support-title" tabindex="-1">Destek talepleri</h2>
+              <p class="muted">Hallet ekibine ulaşın ve işletmenizin taleplerini takip edin.</p>
+            </div>
+            <button class="button primary" id="support-new" type="button" aria-controls="support-compose" aria-expanded="false">
+              <span data-icon="plus"></span>Yeni talep
+            </button>
+          </header>
+          <p class="owner-support-notice" id="support-notice" role="status"></p>
+          <div class="owner-support-grid" id="support-grid" data-view-mode="list">
+            <section class="owner-support-inbox" id="support-inbox" aria-labelledby="support-inbox-title">
+              <div class="owner-support-inbox-head">
+                <h3 id="support-inbox-title" tabindex="-1">Taleplerim</h3>
+                <button class="button secondary" id="support-refresh" type="button">Yenile</button>
+              </div>
+              <dl class="owner-support-stats" id="support-counts" aria-label="Talep sayıları">
+                <div><dt>Açık</dt><dd data-support-count="open">—</dd></div>
+                <div><dt>Yanıtlandı</dt><dd data-support-count="answered">—</dd></div>
+                <div><dt>Çözüldü</dt><dd data-support-count="resolved">—</dd></div>
+              </dl>
+              <label class="field" for="support-filter">
+                <span>Talep durumu</span>
+                <select id="support-filter">
+                  <option value="all">Tüm talepler</option>
+                  <option value="open">Açık</option>
+                  <option value="answered">Yanıtlandı</option>
+                  <option value="resolved">Çözüldü</option>
+                </select>
+              </label>
+              <div class="owner-support-list-region" id="support-list-region" aria-busy="false">
+                <div id="support-list-state"></div>
+                <ul class="owner-support-tickets" id="support-tickets" role="list"></ul>
+                <button class="button secondary owner-support-more" id="support-more" type="button" hidden>Daha fazla talep</button>
+              </div>
+            </section>
+            <div class="owner-support-main">
+              <div class="owner-support-placeholder" id="support-placeholder">
+                <span class="owner-support-placeholder-icon" data-icon="support"></span>
+                <h3>Talep ayrıntıları</h3>
+                <p class="muted">Konuşmayı açmak için listeden bir talep seçin.</p>
+              </div>
+              <section class="owner-support-pane" id="support-compose" aria-labelledby="support-compose-title" hidden>
+                <div class="owner-support-pane-head">
+                  <h3 id="support-compose-title" tabindex="-1">Yeni destek talebi</h3>
+                  <button class="button secondary" id="support-compose-close" type="button">Vazgeç</button>
+                </div>
+                <form class="owner-support-form" id="support-create-form">
+                  <label class="field"><span>Kategori</span>
+                    <select name="category" required>
+                      <option value="">Bir kategori seçin</option>
+                      <option value="booking">Randevular</option>
+                      <option value="billing">Abonelik ve ödeme</option>
+                      <option value="technical">Teknik sorun</option>
+                      <option value="account">Hesap ve erişim</option>
+                      <option value="other">Diğer</option>
+                    </select>
+                  </label>
+                  <label class="field"><span>Konu</span><input name="subject" required maxlength="140" placeholder="Örn. Şube çalışma saatlerini kaydedemiyorum"></label>
+                  <label class="field"><span>Mesaj</span><textarea name="message" required maxlength="4000" rows="5" placeholder="Ne yapmak istediğinizi ve nerede takıldığınızı yazın."></textarea></label>
+                  <p class="owner-support-error" id="support-create-error" role="alert"></p>
+                  <div class="owner-support-form-actions">
+                    <button class="button primary" type="submit">Talebi gönder</button>
+                  </div>
+                </form>
+              </section>
+              <section class="owner-support-pane" id="support-detail" aria-labelledby="support-detail-title" hidden>
+                <div class="owner-support-detail-bar">
+                  <button class="button secondary" id="support-back" type="button"><span data-icon="back"></span>Taleplere dön</button>
+                  <p id="support-detail-status"></p>
+                </div>
+                <h3 id="support-detail-title" tabindex="-1">Talep ayrıntıları</h3>
+                <p class="muted owner-support-detail-meta" id="support-detail-meta"></p>
+                <div class="owner-support-thread" id="support-thread" aria-busy="false">
+                  <div id="support-detail-state"></div>
+                  <button class="button secondary" id="support-older" type="button" hidden>Önceki mesajları yükle</button>
+                  <ol class="owner-support-messages" id="support-messages" role="list" aria-label="Talep konuşması"></ol>
+                </div>
+                <p class="owner-support-resolved" id="support-resolved" hidden>Talep çözüldü. Yeni bir konu için destek talebi açabilirsiniz.</p>
+                <form class="owner-support-form owner-support-reply" id="support-reply-form" hidden>
+                  <label class="field"><span>Yanıtınız</span><textarea name="message" required maxlength="4000" rows="3" placeholder="Konuşmaya bir mesaj ekleyin."></textarea></label>
+                  <p class="owner-support-error" id="support-reply-error" role="alert"></p>
+                  <div class="owner-support-form-actions"><button class="button primary" type="submit">Yanıtı gönder</button></div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section class="surface panel" id="reports" aria-labelledby="reports-title" hidden>
+          <header class="panel-header">
+            <h2 id="reports-title" tabindex="-1">İşletme raporları</h2>
+            <button class="button secondary report-print" id="report-print" type="button" disabled>Yazdır / PDF</button>
+          </header>
+          <div class="report-filters">
+            <label class="field"><span>Dönem</span>
+              <select id="report-period">
+                <option value="day">Günlük</option>
+                <option value="week">Haftalık</option>
+                <option value="month">Aylık</option>
+                <option value="year">Takvim yılı</option>
+                <option value="last12" selected>Son 12 ay</option>
+              </select>
+            </label>
+            <label class="field"><span>Referans tarihi</span><input id="report-date" type="date" min="1001-01-01" max="9998-12-31"></label>
+            <label class="field"><span>Rapor şubesi</span><select id="report-branch"></select></label>
+          </div>
+          <div id="report-body"></div>
+        </section>
+        <section class="surface panel" id="cash" aria-labelledby="cash-title" hidden>
+          <header class="panel-header">
+            <div><h2 id="cash-title" tabindex="-1">Kasa hareketleri</h2><p class="muted">Tahsilatları, iadeleri ve giderleri takip edin.</p></div>
+            <div class="cash-links">
+              <button class="button secondary" id="cash-agenda" type="button">Ajandaya git</button>
+              <button class="button secondary" id="cash-appointments" type="button">Randevu tahsilatı ve iadeler</button>
+              <button class="button primary" id="add-expense" type="button"><span data-icon="plus"></span>Gider ekle</button>
+            </div>
+          </header>
+          <div class="report-filters">
+            <label class="field"><span>Kasa dönemi</span><select id="cash-period">
+              <option value="day">Günlük</option><option value="week">Haftalık</option><option value="month" selected>Aylık</option><option value="year">Takvim yılı</option>
+            </select></label>
+            <label class="field"><span>Referans tarihi</span><input id="cash-date" type="date" min="1001-01-01" max="9998-12-31"></label>
+            <label class="field"><span>Kasa şubesi</span><select id="cash-branch"></select></label>
+          </div>
+          <p id="cash-status" class="muted" role="status"></p>
+          <div id="cash-body"></div>
+          <button class="button secondary cash-more" id="cash-more" type="button" hidden>Daha fazla göster</button>
+        </section>
+        <section class="surface panel owner-shifts-panel" id="shifts" aria-labelledby="shifts-title" hidden>
+          <header class="owner-shifts-heading">
+            <h2 id="shifts-title" tabindex="-1">Vardiyalar ve izinler</h2>
+            <p class="muted">Şube ve personel seçerek çalışma düzenini yönetin.</p>
+          </header>
+          <div id="shift-body"></div>
+        </section>
+        <section class="surface panel" id="profile" aria-labelledby="profile-title" hidden>
+          <h2 id="profile-title" tabindex="-1">İşletme bilgileri</h2>
+          <div id="profile-body"></div>
+        </section>
+
+        <section class="surface panel telegram-panel" id="telegram" aria-labelledby="telegram-title" hidden>
+          <header class="telegram-heading">
+            <span class="telegram-icon" data-icon="telegram"></span>
+            <div><h2 id="telegram-title" tabindex="-1">Telegram</h2><p>İşletme bildirimlerinizi seçin ve kendi Telegram hesabınızı bağlayın.</p></div>
+          </header>
+          <div id="telegram-body"></div>
+        </section>
+        <section class="surface panel owner-domains" id="domains" aria-labelledby="domains-title" hidden>
+          <header class="owner-domains-heading">
+            <div>
+              <h2 id="domains-title" tabindex="-1">Özel alan adı</h2>
+              <p class="muted">Müşterileriniz randevu sayfanızı işletmenizin kendi adresinden açabilsin.</p>
+            </div>
+            <a class="button secondary" id="domains-hallet-link" hidden>Hallet randevu bağlantısı</a>
+          </header>
+          <p class="notice owner-domains-availability" id="domains-availability" hidden>Alan adınızı ekleyip TXT kaydıyla sahipliğini doğrulayabilirsiniz. Yönlendirme ve HTTPS, Hallet’in yayın altyapısı hazır olduğunda etkinleşir.</p>
+          <form class="owner-domains-form" id="domains-form" hidden>
+            <div>
+              <label class="field" for="domains-hostname">
+                <span>Alan adı</span>
+                <input id="domains-hostname" name="hostname" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="254" aria-describedby="domains-hostname-help" placeholder="randevu.ornek.com" required>
+              </label>
+              <p class="muted" id="domains-hostname-help">ornek.com veya randevu.ornek.com gibi bir adres girin. https:// ve sayfa yolunu yazmayın.</p>
+            </div>
+            <button class="button primary" type="submit"><span data-icon="plus"></span>Alan adı ekle</button>
+          </form>
+          <p class="notice owner-domains-status" id="domains-status" role="status"></p>
+          <p class="notice error owner-domains-status" id="domains-error" role="alert"></p>
+          <div class="owner-domains-list" id="domains-list"></div>
+          <dialog class="owner-domains-dialog" id="domains-unlink" aria-labelledby="domains-unlink-title" aria-describedby="domains-unlink-copy">
+            <h3 id="domains-unlink-title">Alan adı bağlantısı kaldırılsın mı?</h3>
+            <p class="muted" id="domains-unlink-copy"></p>
+            <form method="dialog" class="owner-domains-actions">
+              <button class="button secondary" type="submit" value="cancel" autofocus>Vazgeç</button>
+              <button class="button primary" type="submit" value="unlink">Bağlantıyı kaldır</button>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="surface panel" id="membership" aria-labelledby="membership-title" hidden>
+          <h2 id="membership-title" tabindex="-1">Abonelik ve bayilik</h2>
+          <div id="membership-body"></div>
+        </section>
+
+        <section class="surface panel" id="agenda" aria-labelledby="agenda-title" hidden>
+          <header class="panel-header">
+            <div>
+              <h2 id="agenda-title" tabindex="-1">Randevu takvimi</h2>
+              <p class="muted week-label" id="week-label"></p>
+            </div>
+            <div class="agenda-navigation">
+              <div class="agenda-modes" role="group" aria-label="Takvim görünümü">
+                <button class="button" id="agenda-day-view" type="button" aria-pressed="false">Gün</button>
+                <button class="button" id="agenda-week-view" type="button" aria-pressed="true">Hafta</button>
+              </div>
+              <div class="week-nav" aria-label="Takvim tarihi">
+                <button class="button secondary icon-button" id="previous-week" type="button" aria-label="Önceki hafta"><span data-icon="back"></span></button>
+                <button class="button secondary" id="current-week" type="button">Bugün</button>
+                <button class="button secondary icon-button" id="next-week" type="button" aria-label="Sonraki hafta"><span data-icon="next"></span></button>
+              </div>
+            </div>
+          </header>
+          <div class="agenda-toolbar">
+            <label class="field selector" for="agenda-branch">
+              <span>Ajanda şubesi</span>
+              <select id="agenda-branch"></select>
+            </label>
+            <label class="field selector" for="agenda-staff">
+              <span>Kuaför</span><select id="agenda-staff"></select>
+            </label>
+            <label class="field selector" for="agenda-date">
+              <span>Takvim tarihi</span><input id="agenda-date" type="date" required>
+            </label>
+            <button class="button primary" id="add-appointment" type="button"><span data-icon="plus"></span>Randevu ekle</button>
+          </div>
+          <div class="agenda-outcome-filters" role="group" aria-label="Randevu durumuna göre filtrele">
+            <button type="button" class="button secondary" data-outcome="all" aria-pressed="true">Tümü <span data-outcome-count aria-hidden="true"></span></button>
+            <button type="button" class="button secondary" data-outcome="completed" aria-pressed="false">Tamamlanan <span data-outcome-count aria-hidden="true"></span></button>
+            <button type="button" class="button secondary" data-outcome="no_show" aria-pressed="false">Gelmedi <span data-outcome-count aria-hidden="true"></span></button>
+          </div>
+          <div class="agenda-availability">
+            <label class="field selector" id="agenda-service-field" for="agenda-service" hidden>
+              <span>Müsaitlik için hizmet</span><select id="agenda-service"></select>
+            </label>
+            <p id="agenda-availability-note" class="muted" role="status"></p>
+          </div>
+          <div id="agenda-result"></div>
+          <p id="agenda-status" class="sr-only" role="status"></p>
+          <div id="agenda-body"></div>
+        </section>
+
+        <section class="surface panel" id="team" aria-labelledby="team-title" hidden>
+          <header class="panel-header">
+            <h2 id="team-title" tabindex="-1">Personel</h2>
+            <div class="team-actions">
+              <button class="button secondary" id="show-grants" type="button" aria-controls="grants-title" hidden>Yönetim yetkileri</button>
+              <button class="button primary" id="add-staff" type="button"><span data-icon="plus"></span>Personel ekle</button>
+            </div>
+          </header>
+          <div id="team-body"></div>
+        </section>
+
+        <section class="surface panel services-panel" id="services" aria-labelledby="services-title" hidden>
+          <header class="panel-header">
+            <div class="services-heading">
+              <h2 id="services-title" tabindex="-1">Hizmetler</h2>
+              <p>Randevu sayfanızdaki hizmetleri, fotoğrafları ve şube fiyatlarını yönetin.</p>
+            </div>
+            <button class="button primary" id="add-service" type="button"><span data-icon="plus"></span>Hizmet ekle</button>
+          </header>
+          <div class="service-filters" id="service-filters" hidden>
+            <label class="field" for="service-search">
+              <span>Hizmet ara</span>
+              <input id="service-search" type="search" placeholder="Ad veya açıklama" autocomplete="off">
+            </label>
+            <label class="field" for="service-branch">
+              <span>Şube</span>
+              <select id="service-branch"><option value="">Tümü</option></select>
+            </label>
+            <label class="field" for="service-status">
+              <span>Durum</span>
+              <select id="service-status">
+                <option value="">Tümü</option>
+                <option value="active">Aktif</option>
+                <option value="inactive">Pasif</option>
+              </select>
+            </label>
+          </div>
+          <p class="service-results" id="service-results" role="status"></p>
+          <div id="services-body"></div>
+        </section>
+
+        <section class="surface panel campaign-panel" id="campaigns" aria-labelledby="campaigns-title" hidden>
+          <header class="panel-header">
+            <div class="campaign-heading">
+              <h2 id="campaigns-title" tabindex="-1">Kampanyalar</h2>
+              <p>Şube ve hizmetleriniz için indirim oluşturun. İndirim, uygun online ve manuel randevulara otomatik uygulanır.</p>
+            </div>
+            <button type="button" class="button primary" id="add-campaign" disabled><span data-icon="plus"></span>Kampanya ekle</button>
+          </header>
+          <p id="campaigns-status" class="sr-only" role="status" aria-live="polite"></p>
+          <p id="campaigns-conflict" class="notice error" role="alert" hidden></p>
+          <div id="campaigns-body"></div>
+        </section>
+
+        <section class="surface panel branch-hours-panel" id="hours" aria-labelledby="hours-title" hidden>
+          <header class="panel-header branch-hours-heading">
+            <div>
+              <h2 id="hours-title" tabindex="-1">Şube saatleri</h2>
+              <p class="muted">Şubenizin haftalık açılış ve kapanış saatlerini düzenleyin.</p>
+            </div>
+            <label class="field branch-hours-branch" for="hours-branch">
+              <span>Şube</span>
+              <select id="hours-branch"></select>
+            </label>
+          </header>
+          <p id="hours-status" class="sr-only" role="status"></p>
+          <div id="hours-state"></div>
+          <form id="hours-form" hidden>
+            <fieldset class="bare-fieldset" id="hours-fields">
+              <legend class="sr-only">Haftalık çalışma saatleri</legend>
+              <section class="branch-hours-overview" id="hours-overview" aria-labelledby="hours-week-title">
+                <div class="branch-hours-overview-heading">
+                  <h3 id="hours-week-title">Haftalık düzen</h3>
+                  <p id="hours-week-count" role="status"></p>
+                </div>
+                <ul id="hours-week-days" role="list"></ul>
+              </section>
+              <div id="hours-list"></div>
+              <details class="branch-hours-help">
+                <summary>Saatleri düzenlerken</summary>
+                <p>Mola ayırmak için aynı güne birden fazla aralık ekleyin. Gece yarısında biten aralık için 24:00 yazın. Tarihe özel saatler ve personel vardiyaları geçerliliğini korur. Saat değişiklikleri mevcut randevuları iptal etmez.</p>
+              </details>
+            </fieldset>
+            <p class="notice error" id="hours-error" role="alert"></p>
+            <footer class="branch-hours-actions">
+              <p class="notice success" id="hours-note" role="status"></p>
+              <button class="button primary" id="save-hours" type="submit"><span data-icon="calendar"></span> Saatleri kaydet</button>
+            </footer>
+          </form>
+        </section>
+    </div>
+
+    <dialog class="editor" id="editor" aria-labelledby="editor-title" data-motion-dialog>
+      <form id="editor-form">
+        <header class="editor-header">
+          <h2 id="editor-title"></h2>
+          <button class="button quiet icon-button" id="close-editor" type="button" aria-label="Pencereyi kapat"><span data-icon="close"></span></button>
+        </header>
+        <div class="editor-body">
+          <p class="sr-only" id="setup-editor-status" role="status"></p>
+          <fieldset class="bare-fieldset editor-fields" id="editor-fields">
+            <legend class="sr-only">Kayıt bilgileri</legend>
+            <div id="editor-inputs"></div>
+          </fieldset>
+          <p class="notice error" id="editor-error" role="alert"></p>
+        </div>
+        <footer class="form-actions editor-footer">
+          <button class="button secondary" id="cancel-editor" type="button">Vazgeç</button>
+          <button class="button primary" id="save-editor" type="submit">Kaydet</button>
+        </footer>
+      </form>
+    </dialog>
+    <noscript>İşletme panelini kullanmak için JavaScript’i etkinleştirin.</noscript>
+  </main>
+  <div id="agenda-move-feedback" class="agenda-move-feedback">
+    <p id="agenda-move-message" role="status"></p>
+    <button id="agenda-move-dismiss" class="button secondary" type="button" hidden>Kapat</button>
+  </div>
+</body>
+</html>

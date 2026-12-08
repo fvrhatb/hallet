@@ -1,0 +1,2203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f2f2">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Hallet Yönetim</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/booking/account-menu.css">
+  <link rel="stylesheet" href="/booking/phone-field.css">
+  <link rel="stylesheet" href="/booking/membership-badge.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/platform/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/platform/business-detail.css">
+  <link rel="stylesheet" href="/platform/domains.css">
+  <link rel="stylesheet" href="/platform/subscriptions.css">
+  <link rel="stylesheet" href="/platform/plans.css">
+  <link rel="stylesheet" href="/platform/traffic.css">
+  <link rel="stylesheet" href="/platform/users.css">
+  <link rel="stylesheet" href="/platform/billing.css">
+  <link rel="stylesheet" href="/platform/notifications.css">
+  <link rel="stylesheet" href="/platform/announcements.css">
+  <link rel="stylesheet" href="/platform/support.css">
+  <link rel="stylesheet" href="/platform/integrations.css">
+  <link rel="stylesheet" href="/platform/system-status.css">
+  <link rel="stylesheet" href="/platform/badges.css">
+  <link rel="stylesheet" href="/platform/permissions.css">
+  <link rel="stylesheet" href="/platform/audit.css">
+  <link rel="stylesheet" href="/platform/settings.css">
+  <link rel="stylesheet" href="/ui/level-badges.css">
+  <link rel="stylesheet" href="/platform/levels.css">
+  <link rel="stylesheet" href="/platform/service-gallery.css">
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/booking/phone-field.js"></script>
+  <script defer src="/booking/membership-levels.js"></script>
+  <script defer src="/booking/special-badges.js"></script>
+  <script defer src="/booking/membership-art.js"></script>
+  <script defer src="/platform/business-detail.js"></script>
+  <script defer src="/platform/domains.js"></script>
+  <script defer src="/platform/subscriptions.js"></script>
+  <script defer src="/platform/plans.js"></script>
+  <script defer src="/platform/traffic.js"></script>
+  <script defer src="/platform/users.js"></script>
+  <script defer src="/platform/billing.js"></script>
+  <script defer src="/platform/notifications.js"></script>
+  <script defer src="/platform/announcements.js"></script>
+  <script defer src="/platform/support.js"></script>
+  <script defer src="/platform/integrations.js"></script>
+  <script defer src="/platform/system-status.js"></script>
+  <script defer src="/platform/badges.js"></script>
+  <script defer src="/platform/permissions.js"></script>
+  <script defer src="/platform/audit.js"></script>
+  <script defer src="/platform/settings.js"></script>
+  <script defer src="/ui/level-badges.js"></script>
+  <script defer src="/platform/levels.js"></script>
+  <link rel="stylesheet" href="/ui/market.css">
+  <link rel="stylesheet" href="/platform/market.css">
+  <link rel="stylesheet" href="/reset/style.css">
+  <script defer src="/reset/link.js"></script>
+  <script defer src="/booking/action-deadlines.js"></script>
+  <script defer src="/ui/market-rental-clock.js"></script>
+  <script defer src="/platform/market.js"></script>
+  <script defer src="/owner/image-crop.js"></script>
+  <script defer src="/platform/service-gallery.js"></script>
+  <script defer src="/ui/login-loading.js"></script>
+  <script defer src="/platform/screen.js?v=google-retry"></script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+    <symbol id="icon-business" viewBox="0 0 24 24"><path d="M3 21h18M6 21V8l6-5 6 5v13M10 21v-4h4v4M10 10h.01M14 10h.01M10 13h.01M14 13h.01"/></symbol>
+    <symbol id="icon-domain" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="icon-domain-refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4l-3 3m0-5v5h5M4 14a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9h18M7 15h4"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4"/></symbol>
+    <symbol id="icon-market" viewBox="0 0 24 24"><path d="M5 8h14l2 13H3L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="icon-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-5 5 5"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><path d="M4 6h16a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM8 3v6m8-6v6M3 11h18m-13 4h2m4 0h2"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-3-11a4 4 0 0 1 0 8M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></symbol>
+    <symbol id="icon-receipt" viewBox="0 0 24 24"><path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6m-6 5h6"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-2 7-3 9h18c-1-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5H4l1.7-3.4A7.5 7.5 0 0 1 11.5 4h2a7.5 7.5 0 0 1 7.5 7.5Z M9 11.5h.01m3.5 0h.01m3.49 0h.01"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><path d="M3.5 6.5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1zM4 7l8 6 8-6"/></symbol>
+    <symbol id="icon-announce" viewBox="0 0 24 24"><path d="M4 9h6l9-5v15l-9-5H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2zm2 5 2 6h3l-2-6m12-4h1"/></symbol>
+    <symbol id="icon-support" viewBox="0 0 24 24"><path d="M3 13v-1a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-3M3 13h3a1 1 0 0 1 1 1v4H5a2 2 0 0 1-2-2zm18 0h-3a1 1 0 0 0-1 1v4h2"/></symbol>
+    <symbol id="icon-plug" viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-12 0zm6 9v4"/></symbol>
+    <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+    <symbol id="icon-medal" viewBox="0 0 24 24"><path d="M8 14l-2 7 6-3 6 3-2-7M18 9a6 6 0 1 1-12 0 6 6 0 0 1 12 0z"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22S4 18 4 11V5l8-3 8 3v6c0 7-8 11-8 11zm-3-10 2 2 4-4"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 1 4m-1-9v5h5m4-5v5l3 2"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3M18 12a6 6 0 1 1-12 0 6 6 0 0 1 12 0zm-4 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V7m5 9V4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><path d="M15.5 15.5 21 21M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10 5.7a12.7 12.7 0 0 1 2-.2c6.5 0 10 6.5 10 6.5a15.7 15.7 0 0 1-3 3.8M6.1 7.3A15.7 15.7 0 0 0 2 12s3.5 6.5 10 6.5a10.2 10.2 0 0 0 4.4-1M10.3 10.3a2.5 2.5 0 0 0 3.4 3.4"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Ana içeriğe geç</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <button class="icon-button menu-toggle" id="menu-open" type="button" aria-label="Yönetim menüsünü aç" aria-haspopup="dialog" aria-controls="mobile-menu" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-menu"></use></svg></button>
+        <a href="/" aria-label="Hallet ana sayfası"><img src="/brand/hallet-wordmark.png" alt="" width="104" height="29"></a>
+        <span class="brand-context">Hallet Yönetim</span>
+      </div>
+      <details class="profile" id="profile" hidden>
+        <summary class="profile-trigger customer-menu-trigger" id="profile-trigger">
+          <span class="sr-only">Hesabım</span>
+          <img id="operator-avatar" src="/booking/customer-avatar.jpg" alt="" width="42" height="42">
+          <span class="customer-menu-chevron"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-chevron"></use></svg></span>
+        </summary>
+        <div class="profile-panel customer-menu-panel">
+          <div class="profile-identity">
+            <strong>Hallet yöneticisi</strong>
+            <p class="profile-email muted" id="operator-email"></p>
+          </div>
+          <nav id="profile-panels" aria-label="Diğer paneller"></nav>
+          <button class="customer-menu-item customer-menu-danger" id="logout" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-logout"></use></svg> Çıkış yap</button>
+          <p class="error-text" id="logout-error" role="alert" hidden></p>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="entry" id="entry-view" aria-label="Platform oturumu" hidden>
+      <div class="entry-visual" aria-hidden="true">
+        <div class="entry-art">
+          <span class="entry-orbits"></span>
+          <div class="entry-emblem"><span></span></div>
+          <span class="entry-orb entry-orb-plum"></span>
+          <span class="entry-orb entry-orb-amber"></span>
+        </div>
+      </div>
+      <div class="entry-card">
+        <span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></span>
+        <section id="session-view" aria-labelledby="session-title">
+          <h1 id="session-title" tabindex="-1">Oturum kontrolü</h1>
+          <div class="entry-state" id="session-error" hidden>
+            <p class="error-text" role="alert">Yönetim sunucusundan oturum bilgisi alınamadı.</p>
+            <button class="button" id="session-retry" type="button">Tekrar dene <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-domain-refresh"></use></svg></button>
+          </div>
+        </section>
+
+        <section id="setup-view" aria-labelledby="setup-title" hidden>
+          <h1 id="setup-title" tabindex="-1">Kurulum bekleniyor</h1>
+          <div class="entry-state">
+            <p class="muted" id="setup-message">İlk Hallet yönetici hesabı oluşturulduğunda bu panelden giriş yapabilirsiniz.</p>
+            <button class="button" id="setup-retry" type="button">Durumu kontrol et <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-domain-refresh"></use></svg></button>
+          </div>
+        </section>
+
+        <section id="login-view" aria-labelledby="login-title" hidden>
+          <h1 id="login-title" tabindex="-1">Yönetici girişi</h1>
+          <p class="muted entry-intro">İşletmeleri, kullanıcıları ve platform ayarlarını yönetmek için giriş yapın.</p>
+          <p class="error-text form-error" id="login-error" role="alert" hidden></p>
+          <div class="google-entry" id="google-entry" hidden>
+            <a class="button google-button" id="google-login" href="/api/v1/staff/google/start?panel=platform">
+              <svg class="google-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11c-.47 2.53-1.89 4.67-4.04 6.12v5.1h6.55c3.83-3.53 6.1-8.73 6.1-14.72Z"/>
+                <path fill="#34A853" d="M24 44c5.51 0 10.13-1.83 13.51-4.82l-6.55-5.1c-1.83 1.22-4.17 1.95-6.96 1.95-5.32 0-9.84-3.59-11.45-8.42H5.8v5.26A20 20 0 0 0 24 44Z"/>
+                <path fill="#FBBC05" d="M12.55 27.61a12.04 12.04 0 0 1 0-7.22v-5.26H5.8a20 20 0 0 0 0 17.74l6.75-5.26Z"/>
+                <path fill="#EA4335" d="M24 11.97c3 0 5.69 1.03 7.81 3.04l5.86-5.86C34.12 5.82 29.51 4 24 4A20 20 0 0 0 5.8 15.13l6.75 5.26C14.16 15.56 18.68 11.97 24 11.97Z"/>
+              </svg>
+              <span>Google ile giriş yap</span>
+            </a>
+            <span class="login-divider" id="login-divider">veya e-postayla devam edin</span>
+          </div>
+          <form id="login-form" method="post">
+            <div class="entry-field">
+              <label for="login-email">E-posta</label>
+              <input id="login-email" name="email" type="email" autocomplete="username" placeholder="ornek@eposta.com" maxlength="254" required>
+            </div>
+            <div class="entry-field">
+              <label for="login-password">Parola</label>
+              <div class="entry-password">
+                <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Parolanızı girin" maxlength="256" required>
+                <button class="entry-password-toggle" id="login-password-toggle" type="button" aria-label="Parolayı göster" aria-controls="login-password">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use id="login-password-icon" href="#icon-eye"></use></svg>
+                </button>
+              </div>
+            </div>
+            <a class="reset-login-link" href="/sifre-sifirla?panel=platform" data-reset-panel="platform">Şifreni mi unuttun?</a>
+            <button class="button primary" id="login-submit" type="submit"><span id="login-submit-label">Giriş yap</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <p id="platform-route-status" class="sr-only" role="status">Hallet Yönetim yükleniyor.</p>
+    <div class="dashboard" id="platform-opening" data-session-pending aria-hidden="true">
+      <div class="sidebar"></div>
+      <div class="workspace" id="platform-opening-content" data-loading-route="genel-bakis">
+        <div class="platform-route-skeleton loading-sheen">
+          <h2 class="platform-placeholder-title">Genel bakış</h2>
+          <div class="platform-placeholder-pack platform-placeholder-hero">
+            <span class="platform-placeholder-bar"></span>
+            <span class="platform-placeholder-bar"></span>
+            <span class="platform-placeholder-bar"></span>
+          </div>
+          <div class="platform-placeholder-pack platform-placeholder-table">
+            <div class="platform-placeholder-row">
+              <span class="platform-placeholder-bar"></span><span class="platform-placeholder-bar"></span><span class="platform-placeholder-bar"></span>
+            </div>
+            <div class="platform-placeholder-row">
+              <span class="platform-placeholder-bar"></span><span class="platform-placeholder-bar"></span><span class="platform-placeholder-bar"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dashboard" id="dashboard-view" hidden>
+      <aside class="sidebar" aria-label="Platform bölümleri">
+        <nav class="module-nav" id="module-nav" aria-label="Hallet yönetim menüsü">
+          <div class="nav-group">
+            <p class="nav-label">Platform</p>
+            <a class="nav-item" href="#genel-bakis"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-grid"></use></svg><span>Genel bakış</span></a>
+            <a class="nav-item" href="#isletmeler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-business"></use></svg><span>İşletmeler</span></a>
+            <a class="nav-item" href="#alan-adlari"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-domain"></use></svg><span>Özel alan adları</span></a>
+            <a class="nav-item" href="#abonelikler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-card"></use></svg><span>Abonelikler</span></a>
+            <a class="nav-item" href="#paketler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-box"></use></svg><span>Paketler</span></a>
+            <a class="nav-item" href="#randevu-trafigi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg><span>Randevu trafiği</span></a>
+            <a class="nav-item" href="#kullanicilar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-users"></use></svg><span>Kullanıcılar</span></a>
+            <a class="nav-item" href="#faturalandirma"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg><span>Faturalandırma</span></a>
+          </div>
+          <div class="nav-group">
+            <p class="nav-label">Operasyon</p>
+            <a class="nav-item" href="#bildirimler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-bell"></use></svg><span>Bildirimler</span></a>
+            <a class="nav-item" href="#duyurular"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-announce"></use></svg><span>Duyurular</span></a>
+            <a class="nav-item" href="#destek"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-support"></use></svg><span>Destek talepleri</span></a>
+            <a class="nav-item" href="#entegrasyonlar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-plug"></use></svg><span>Entegrasyonlar</span></a>
+            <a class="nav-item" href="#sistem-durumu"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"></use></svg><span>Sistem durumu</span></a>
+          </div>
+          <div class="nav-group">
+            <p class="nav-label">Yönetim</p>
+            <a class="nav-item" href="#rozetler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-medal"></use></svg><span>Rozetler</span></a>
+            <a class="nav-item" href="#seviyeler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"></use></svg><span>Seviyeler</span></a>
+            <a class="nav-item" href="#market"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-market"></use></svg><span>Market</span></a>
+            <a class="nav-item" href="#fotograf-galerisi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-gallery"></use></svg><span>Fotoğraf galerisi</span></a>
+            <a class="nav-item" href="#yetkiler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg><span>Yönetici yetkileri</span></a>
+            <a class="nav-item" href="#islem-gecmisi"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-history"></use></svg><span>İşlem geçmişi</span></a>
+            <a class="nav-item" href="#ayarlar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-settings"></use></svg><span>Genel Ayarlar</span></a>
+          </div>
+        </nav>
+      </aside>
+      <!-- panel-loading-script -->
+      <div class="workspace">
+        <div id="platform-route-loading" aria-hidden="true" hidden></div>
+        <section class="overview workspace-view" id="overview-view" aria-labelledby="dashboard-title" hidden>
+          <div class="overview-heading">
+            <div class="overview-copy">
+              <p class="section-kicker">Hallet Yönetim</p>
+              <h1 id="dashboard-title" tabindex="-1">Genel bakış<span>.</span></h1>
+              <p class="muted">İşletmeleri, abonelikleri ve yaklaşan yenilemeleri takip et.</p>
+              <a class="button primary" id="overview-business-link" href="#isletmeler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-business"></use></svg> İşletmeleri aç <svg class="button-arrow" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg></a>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <i class="hero-orbit"></i><i class="hero-orbit hero-orbit-inner"></i>
+              <span class="hero-satellite satellite-one"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-business"></use></svg></span>
+              <span class="hero-satellite satellite-two"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></span>
+              <span class="hero-emblem"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></span>
+            </div>
+          </div>
+          <div class="metrics-heading">
+            <h2>Platform özeti</h2>
+            <p class="report-date" id="overview-date" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg> <span>Rapor tarihi <time id="report-date"></time></span></p>
+          </div>
+          <p class="sr-only" id="overview-status" role="status"></p>
+          <div class="section-state overview-state" id="overview-error" hidden>
+            <p class="error-text" role="alert">Platform özeti yüklenemedi.</p>
+            <button class="button" id="overview-retry" type="button">Tekrar dene</button>
+          </div>
+          <dl class="metrics" id="metrics" aria-busy="true">
+            <div class="metric metric-business">
+              <dt><svg class="metric-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-business"></use></svg> Toplam işletme</dt>
+              <dd id="metric-businesses"></dd>
+            </div>
+            <div class="metric metric-active">
+              <dt><svg class="metric-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"></use></svg> Aktif işletme</dt>
+              <dd id="metric-active-businesses"></dd>
+            </div>
+            <div class="metric metric-subscription">
+              <dt><svg class="metric-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-card"></use></svg> Aktif abonelik</dt>
+              <dd id="metric-active-subscriptions"></dd>
+            </div>
+            <div class="metric metric-renewal">
+              <dt><svg class="metric-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg> Yaklaşan yenileme</dt>
+              <dd id="metric-renewals-due"></dd>
+              <dd class="metric-note">Önümüzdeki 14 gün</dd>
+              <dd class="metric-note"><a class="text-link renewal-metric-link" href="/hallet-admin?abonelik=due#abonelikler">Yaklaşanları gör <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg></a></dd>
+            </div>
+          </dl>
+          <section class="recent-businesses" aria-labelledby="recent-title" aria-busy="true">
+            <header class="recent-heading">
+              <h2 id="recent-title" tabindex="-1">Son eklenen işletmeler</h2>
+              <a class="text-link" href="#isletmeler">Tüm işletmeler <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg></a>
+            </header>
+            <div id="recent-loading" class="section-state" aria-hidden="true"><div class="row-placeholder"></div><div class="row-placeholder"></div></div>
+            <p class="recent-message muted" id="recent-empty" hidden>Henüz kayıtlı işletme yok.</p>
+            <div class="section-state" id="recent-error" hidden>
+              <p class="error-text" role="alert">Son eklenen işletmeler yüklenemedi.</p>
+              <button class="button" id="recent-retry" type="button">Tekrar dene</button>
+            </div>
+            <ul id="recent-list" class="recent-list" hidden></ul>
+          </section>
+        </section>
+
+        <section class="business-view workspace-view" id="businesses-view" aria-labelledby="business-title" hidden>
+          <div class="view-heading">
+            <p class="section-kicker">Platform</p>
+            <h1 id="business-title" tabindex="-1">İşletmeler<span>.</span></h1>
+            <p class="muted">Kayıtlı işletmeleri ve şube sayılarını incele.<span id="business-subscription-copy"> Abonelik durumları da bu listede yer alır.</span></p>
+          </div>
+          <div class="businesses">
+            <div class="business-heading">
+              <h2 id="business-list-title">İşletme dizini</h2>
+              <form class="search" id="business-search-form" role="search" aria-label="İşletme arama">
+                <label class="sr-only" for="business-search">İşletme adı veya adresi</label>
+                <div class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg><input id="business-search" type="search" name="q" placeholder="Ad veya adres" autocomplete="off" maxlength="100"></div>
+                <button class="button" type="submit">Ara</button>
+              </form>
+            </div>
+            <div id="business-results" aria-busy="true">
+              <div class="section-state" id="business-loading" aria-hidden="true" hidden>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+              </div>
+              <div class="section-state" id="business-empty" hidden>
+                <p class="muted" id="business-empty-text"></p>
+                <button class="button" id="business-clear" type="button" hidden>Aramayı temizle</button>
+              </div>
+              <table id="business-table" role="table" aria-labelledby="business-list-title" hidden>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">İşletme</th>
+                    <th scope="col" role="columnheader">İşletme durumu</th>
+                    <th scope="col" role="columnheader">Şube</th>
+                    <th scope="col" role="columnheader">Plan</th>
+                    <th scope="col" role="columnheader">Abonelik durumu</th>
+                    <th scope="col" role="columnheader">Bitiş tarihi</th>
+                  </tr>
+                </thead>
+                <tbody id="business-rows" role="rowgroup"></tbody>
+              </table>
+              <div class="section-state" id="business-error" hidden>
+                <p class="error-text" id="business-error-text" role="alert"></p>
+                <button class="button" id="business-retry" type="button">Tekrar dene</button>
+              </div>
+            </div>
+            <div class="business-footer" id="business-footer" hidden>
+              <button class="button" id="business-more" type="button" hidden>Daha fazla göster</button>
+            </div>
+            <p class="sr-only" id="business-status" role="status" tabindex="-1"></p>
+          </div>
+        </section>
+
+        <section class="workspace-view" id="domains-view" aria-labelledby="domains-title" hidden>
+          <header class="view-heading">
+            <p class="section-kicker">Platform</p>
+            <h1 id="domains-title" tabindex="-1">Özel alan adları<span>.</span></h1>
+            <p class="muted">İşletmelerin rezervasyon adreslerinin DNS, yönlendirme ve HTTPS durumunu izle.</p>
+          </header>
+          <div class="businesses domains-panel">
+            <div class="domains-toolbar">
+              <form class="search" id="domains-search-form" role="search" aria-label="Özel alan adı arama">
+                <label class="sr-only" for="domains-search">Alan adı veya işletme</label>
+                <div class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg><input id="domains-search" type="search" name="q" placeholder="Alan adı veya işletme" autocomplete="off" maxlength="160"></div>
+                <button class="button" type="submit">Ara</button>
+              </form>
+              <button class="button" id="domains-refresh" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-domain-refresh"></use></svg> Listeyi yenile</button>
+            </div>
+            <p class="domains-notice" id="domains-configuration" hidden>DNS sahipliği kontrol edilebilir. Yönlendirme ve HTTPS kontrolleri için yayın altyapısı bekleniyor.</p>
+            <div class="domains-results" id="domains-results" aria-busy="false">
+              <div class="section-state domains-loading" id="domains-loading" aria-hidden="true" hidden>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+              </div>
+              <ul class="domains-rows" id="domains-rows" role="list" aria-label="Özel alan adları"></ul>
+              <div class="section-state" id="domains-empty" hidden>
+                <p class="muted" id="domains-empty-text"></p>
+                <button class="button" id="domains-clear-search" type="button" hidden>Aramayı temizle</button>
+              </div>
+            </div>
+            <div class="section-state domains-error" id="domains-error" hidden>
+              <p class="error-text" id="domains-error-text" role="alert"></p>
+              <button class="button" id="domains-retry" type="button">Tekrar dene</button>
+            </div>
+            <div class="business-footer" id="domains-footer" hidden>
+              <button class="button" id="domains-more" type="button">Daha fazla göster</button>
+            </div>
+            <p class="sr-only" id="domains-announcer" role="status"></p>
+          </div>
+        </section>
+
+        <section class="subscriptions workspace-view" id="subscriptions-view" aria-labelledby="subscriptions-title" hidden>
+          <header class="subscriptions-header">
+            <div>
+              <p class="section-kicker">Platform</p>
+              <h1 id="subscriptions-title" tabindex="-1">Abonelikler<span>.</span></h1>
+              <p class="muted">İşletmelerin abonelik dönemlerini takip et ve sürelerini uzat.</p>
+            </div>
+            <svg class="subscriptions-header-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg>
+          </header>
+
+          <div class="subscription-controls">
+            <div class="subscription-summary-heading">
+              <h2 id="subscription-summary-title">Abonelik durumu</h2>
+              <p class="report-date" id="subscription-date" hidden>Rapor tarihi (İstanbul) <time id="subscription-as-of"></time></p>
+            </div>
+            <div class="subscription-filters" role="group" aria-labelledby="subscription-summary-title">
+              <button type="button" data-status="all" aria-pressed="true"><span>Tümü</span><strong data-count="total"></strong></button>
+              <button type="button" data-status="due" aria-pressed="false"><span>Yakında biten</span><strong data-count="due"></strong></button>
+              <button type="button" data-status="active" aria-pressed="false"><span>Aktif</span><strong data-count="active"></strong></button>
+              <button type="button" data-status="scheduled" aria-pressed="false"><span>Planlandı</span><strong data-count="scheduled"></strong></button>
+              <button type="button" data-status="ended" aria-pressed="false"><span>Sona erdi</span><strong data-count="ended"></strong></button>
+              <button type="button" data-status="none" aria-pressed="false"><span>Abonelik yok</span><strong data-count="none"></strong></button>
+            </div>
+          </div>
+
+          <section class="subscription-directory" aria-labelledby="subscription-list-title">
+            <header class="subscription-directory-header">
+              <div class="subscription-directory-title">
+                <h2 id="subscription-list-title" tabindex="-1">İşletme abonelikleri</h2>
+                <p class="muted" id="subscription-count" aria-hidden="true" hidden></p>
+              </div>
+              <div class="subscription-toolbar">
+                <label class="subscription-window" for="subscription-days">Yenileme aralığı
+                  <select id="subscription-days" name="days">
+                    <option value="7">7 gün</option>
+                    <option value="14" selected>14 gün</option>
+                    <option value="30">30 gün</option>
+                  </select>
+                </label>
+                <form class="search" id="subscription-search-form" role="search" aria-label="Aboneliklerde işletme arama">
+                  <label class="sr-only" for="subscription-search">İşletme adı veya adresi</label>
+                  <div class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg><input id="subscription-search" type="search" name="q" placeholder="İşletme adı veya adresi" autocomplete="off" maxlength="100"></div>
+                  <button class="button" id="subscription-search-submit" type="submit">Ara</button>
+                </form>
+              </div>
+            </header>
+            <p class="sr-only" id="subscription-status" role="status"></p>
+            <p class="subscription-notice" id="subscription-notice" role="status"></p>
+            <div id="subscription-results" aria-busy="false">
+              <ul class="subscription-list" id="subscription-rows" role="list" hidden></ul>
+              <div class="section-state subscription-state" id="subscription-loading" aria-hidden="true" hidden>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+              </div>
+              <div class="section-state subscription-state" id="subscription-empty" hidden>
+                <p class="muted" id="subscription-empty-text"></p>
+                <button class="button" id="subscription-reset" type="button" hidden>Filtreleri temizle</button>
+              </div>
+              <div class="section-state subscription-state" id="subscription-error" hidden>
+                <p class="error-text" id="subscription-error-text" role="alert"></p>
+                <button class="button" id="subscription-retry" type="button">Tekrar dene</button>
+              </div>
+            </div>
+            <footer class="subscription-footer" id="subscription-footer" hidden>
+              <button class="button" id="subscription-more" type="button">Daha fazla göster</button>
+            </footer>
+          </section>
+        </section>
+
+        <section class="plans workspace-view" id="plans-view" aria-labelledby="plans-title" hidden>
+          <header class="plans-header">
+            <h1 id="plans-title" tabindex="-1">Paketler<span>.</span></h1>
+            <span class="plans-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-box"></use></svg></span>
+          </header>
+          <p class="plans-impact"><strong>Değişiklikler kimleri etkiler?</strong> Yeni fiyatlar yeni kayıtlarda geçerli olur. Özellikler ve kapasite limitleri pakete bağlı tüm işletmelere uygulanır. Limit düşerse mevcut kayıtlar korunur, yeni eklemeler limite tabi olur. Önceki abonelik fiyatları korunur.</p>
+          <p class="sr-only" id="plans-status" role="status"></p>
+          <div class="plans-grid" id="plans-loading" aria-hidden="true" hidden>
+            <div class="plan-card plan-placeholder"><div class="row-placeholder"></div><div class="row-placeholder"></div><div class="row-placeholder"></div></div>
+            <div class="plan-card plan-placeholder"><div class="row-placeholder"></div><div class="row-placeholder"></div><div class="row-placeholder"></div></div>
+          </div>
+          <div id="plans-error" class="plan-card section-state" hidden>
+            <p class="error-text" id="plans-error-message" role="alert"></p>
+            <button class="button" id="plans-retry" type="button">Tekrar dene</button>
+          </div>
+          <p id="plans-empty" class="plan-card section-state muted" hidden>Gösterilecek paket yok.</p>
+          <div class="plans-grid" id="plans-list" aria-busy="false"></div>
+          <template id="plan-template">
+            <form class="plan-card" novalidate>
+              <header class="plan-heading">
+                <h2 tabindex="-1"></h2>
+                <p class="muted plan-updated" hidden>Son güncelleme <time></time></p>
+              </header>
+              <fieldset class="plan-edit">
+                <legend class="sr-only">Paket ayarları</legend>
+                <div class="plan-group">
+                  <h3>Fiyatlar</h3>
+                  <div class="plan-fields">
+                    <label class="plan-field">Aylık fiyat
+                      <span class="plan-price"><input name="monthlyMinor" inputmode="decimal" autocomplete="off" required><span aria-hidden="true">TL</span></span>
+                    </label>
+                    <label class="plan-field">Yıllık fiyat
+                      <span class="plan-price"><input name="yearlyMinor" inputmode="decimal" autocomplete="off" required><span aria-hidden="true">TL</span></span>
+                    </label>
+                  </div>
+                  <p class="plan-field-hint">Binlik ayırıcı kullanmadan girin. Örnek 1499,90 TL.</p>
+                </div>
+                <div class="plan-group">
+                  <h3>Kapasite</h3>
+                  <div class="plan-fields">
+                    <label class="plan-field">Şube limiti
+                      <input name="branchLimit" type="number" min="1" max="100" step="1" required>
+                    </label>
+                    <label class="plan-field">Personel limiti
+                      <input name="staffLimit" type="number" min="1" max="10000" step="1" required>
+                    </label>
+                  </div>
+                  <label class="plan-switch-row">
+                    <span>Personel sınırı yok</span>
+                    <input name="unlimitedStaff" type="checkbox" role="switch">
+                  </label>
+                </div>
+                <div class="plan-group">
+                  <h3>Özellikler</h3>
+                  <div class="plan-features"></div>
+                </div>
+              </fieldset>
+              <div class="plan-conflict" hidden>
+                <button class="button plan-review" type="button">Güncel değerleri gör</button>
+                <div class="plan-latest" hidden>
+                  <h3 tabindex="-1">Sunucudaki güncel değerler</h3>
+                  <dl></dl>
+                  <p>Taslağınızı birleştirirseniz, düzenlediğiniz alanlarda taslak değerleri, diğer alanlarda güncel değerler kullanılır.</p>
+                  <div class="plan-conflict-actions">
+                    <button class="button plan-merge" type="button">Taslağı birleştir</button>
+                    <button class="button plan-replace" type="button">Güncel değerleri al</button>
+                  </div>
+                </div>
+              </div>
+              <footer class="plan-footer">
+                <p class="plan-status" role="status" aria-atomic="true"></p>
+                <button class="button primary plan-save" type="submit" aria-disabled="true">Kaydet</button>
+              </footer>
+            </form>
+          </template>
+        </section>
+
+        <section class="traffic workspace-view" id="traffic-view" aria-labelledby="traffic-title" hidden>
+          <header class="traffic-header">
+            <div>
+              <h1 id="traffic-title" tabindex="-1">Randevu trafiği<span>.</span></h1>
+              <p class="muted">Randevuları başlangıç tarihine, işletmeye ve duruma göre incele.</p>
+            </div>
+            <span class="traffic-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-chart"></use></svg></span>
+          </header>
+
+          <div class="traffic-card traffic-filters">
+            <div class="traffic-presets" role="group" aria-label="Hazır tarih aralıkları">
+              <button class="button" type="button" data-traffic-days="7" aria-pressed="false">Son 7 gün</button>
+              <button class="button" type="button" data-traffic-days="30" aria-pressed="false">Son 30 gün</button>
+              <button class="button" type="button" data-traffic-days="90" aria-pressed="false">Son 90 gün</button>
+            </div>
+            <form id="traffic-filter-form" aria-label="Randevu filtreleri" novalidate>
+              <label class="traffic-field" for="traffic-from">Başlangıç tarihi<input id="traffic-from" type="date" min="1000-01-01" max="9999-12-31" required></label>
+              <label class="traffic-field" for="traffic-to">Bitiş tarihi<input id="traffic-to" type="date" min="1000-01-01" max="9999-12-31" required></label>
+              <label class="traffic-field" for="traffic-filter-status">Randevu durumu
+                <select id="traffic-filter-status">
+                  <option value="all">Tüm durumlar</option>
+                  <option value="completed">Tamamlandı</option>
+                  <option value="cancelled">İptal edildi</option>
+                  <option value="no_show">Gelmedi</option>
+                </select>
+              </label>
+              <button class="button primary" id="traffic-apply" type="submit">Filtrele</button>
+              <p class="error-text" id="traffic-filter-error" role="alert" hidden></p>
+            </form>
+            <details class="traffic-business-picker" id="traffic-business-picker">
+              <summary>
+                <span><b>İşletme</b> <span id="traffic-business-selection">Tüm işletmeler</span></span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-chevron"></use></svg>
+              </summary>
+              <div class="traffic-chooser">
+                <form class="traffic-search" id="traffic-business-form" aria-label="İşletme arama">
+                  <label class="traffic-field" for="traffic-business-query">İşletme adı veya kısa adı
+                    <input id="traffic-business-query" type="search" maxlength="100" placeholder="İşletme ara" autocomplete="off">
+                  </label>
+                  <button class="button" type="submit" id="traffic-business-submit">Ara</button>
+                </form>
+                <button class="button" type="button" id="traffic-business-reset" hidden>Tüm işletmeleri göster</button>
+                <p class="muted traffic-picker-status" id="traffic-business-status" role="status" aria-atomic="true"></p>
+                <ul class="traffic-business-results" id="traffic-business-results" aria-label="Arama sonuçları" aria-busy="false"></ul>
+                <div class="traffic-picker-error" id="traffic-business-error" hidden>
+                  <p class="error-text" id="traffic-business-error-text" role="alert"></p>
+                  <button class="button" type="button" id="traffic-business-retry">Tekrar dene</button>
+                </div>
+                <button class="button" type="button" id="traffic-business-more" hidden>Daha fazla işletme</button>
+              </div>
+            </details>
+          </div>
+
+          <p class="sr-only" id="traffic-announcement" role="status" aria-atomic="true"></p>
+          <div class="traffic-card section-state" id="traffic-error" hidden>
+            <p class="error-text" id="traffic-error-text" role="alert"></p>
+            <button class="button" id="traffic-retry" type="button">Tekrar dene</button>
+          </div>
+          <div class="traffic-loading" id="traffic-loading" aria-hidden="true" hidden>
+            <div class="traffic-metrics"><div></div><div></div><div></div><div></div><div></div></div>
+            <div class="traffic-card traffic-chart-placeholder"><div class="row-placeholder"></div><div class="row-placeholder"></div></div>
+          </div>
+
+          <div class="traffic-results" id="traffic-results" aria-busy="false" hidden>
+            <section class="traffic-summary" aria-labelledby="traffic-summary-title">
+              <div class="traffic-section-header">
+                <h2 id="traffic-summary-title">Dönem özeti</h2>
+                <p class="muted" id="traffic-scope"></p>
+              </div>
+              <dl class="traffic-metrics">
+                <div class="traffic-metric traffic-metric-total"><dt>Toplam randevu</dt><dd id="traffic-total"></dd></div>
+                <div class="traffic-metric"><dt><i class="traffic-swatch traffic-completed" aria-hidden="true"></i>Tamamlandı</dt><dd id="traffic-completed"></dd><dd class="traffic-rate" id="traffic-rate" hidden></dd></div>
+                <div class="traffic-metric"><dt><i class="traffic-swatch traffic-cancelled" aria-hidden="true"></i>İptal edildi</dt><dd id="traffic-cancelled"></dd></div>
+                <div class="traffic-metric"><dt><i class="traffic-swatch traffic-no_show" aria-hidden="true"></i>Gelmedi</dt><dd id="traffic-no_show"></dd></div>
+                <div class="traffic-metric"><dt><i class="traffic-swatch traffic-other" aria-hidden="true"></i>Bekliyor / onaylandı</dt><dd id="traffic-other"></dd></div>
+              </dl>
+            </section>
+
+            <section class="traffic-card traffic-panel" aria-labelledby="traffic-chart-title">
+              <div class="traffic-section-header">
+                <div>
+                  <h2 id="traffic-chart-title">Randevu hacmi</h2>
+                  <p class="muted" id="traffic-chart-meta"></p>
+                </div>
+                <ul class="traffic-legend" id="traffic-legend" aria-label="Grafik açıklaması"></ul>
+              </div>
+              <div class="traffic-empty" id="traffic-empty" hidden>
+                <p class="muted" id="traffic-empty-text"></p>
+                <button class="button" id="traffic-reset" type="button">Filtreleri sıfırla</button>
+              </div>
+              <div id="traffic-plot" hidden>
+                <canvas id="traffic-chart" class="traffic-chart" role="img" aria-label="Tarihe göre randevu sayısı. Sayısal değerlere aşağıdaki grafik verileri tablosundan ulaşabilirsiniz."></canvas>
+                <div class="traffic-point">
+                  <div class="traffic-point-controls">
+                    <button class="button traffic-point-arrow traffic-point-prev" type="button" id="traffic-point-prev" aria-label="Önceki dönemi göster"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg></button>
+                    <button class="button traffic-point-arrow" type="button" id="traffic-point-next" aria-label="Sonraki dönemi göster"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg></button>
+                  </div>
+                  <p id="traffic-point-reading" role="status" aria-atomic="true"><strong id="traffic-point-date"></strong><span id="traffic-point-counts"></span></p>
+                </div>
+                <details class="traffic-table-details" id="traffic-table-details">
+                  <summary>Grafik verilerini tablo olarak göster</summary>
+                  <p class="muted traffic-table-hint">Tüm sütunları görmek için yana kaydır.</p>
+                  <div class="traffic-table-scroll" role="region" aria-label="Randevu hacmi tablosu" tabindex="0">
+                    <table class="traffic-table">
+                      <thead><tr id="traffic-point-columns"></tr></thead>
+                      <tbody id="traffic-points"></tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            </section>
+
+            <section class="traffic-card traffic-panel" id="traffic-ranking" aria-labelledby="traffic-ranking-title" hidden>
+              <div class="traffic-section-header">
+                <h2 id="traffic-ranking-title">İşletme dağılımı</h2>
+                <p class="muted" id="traffic-ranking-meta"></p>
+              </div>
+              <p class="muted traffic-table-hint">Tüm sütunları görmek için yana kaydır.</p>
+              <div class="traffic-table-scroll" role="region" aria-label="İşletme dağılımı tablosu" tabindex="0">
+                <table class="traffic-table traffic-rank-table">
+                  <thead><tr id="traffic-ranking-columns"></tr></thead>
+                  <tbody id="traffic-ranking-rows"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace-view" id="users-view" aria-labelledby="users-title" hidden>
+          <header class="view-heading">
+            <h1 id="users-title" tabindex="-1">Kullanıcılar<span>.</span></h1>
+            <p class="muted">Müşteri, personel ve işletme sahibi hesaplarını inceleyin ve hesap erişimini yönetin.</p>
+          </header>
+
+          <div class="businesses user-directory">
+            <div class="user-filters">
+              <form class="user-filter-form" id="user-filter-form" aria-label="Kullanıcı filtreleri">
+                <div class="user-filter-field">
+                  <label for="user-search">Ad veya e-posta</label>
+                  <div class="search-field">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg>
+                    <input id="user-search" type="search" maxlength="100" autocomplete="off" placeholder="Ad veya e-posta ara">
+                  </div>
+                </div>
+                <div class="user-filter-field">
+                  <label for="user-role">Rol</label>
+                  <select id="user-role">
+                    <option value="all">Tüm roller</option>
+                    <option value="customer">Müşteri</option>
+                    <option value="staff">Personel</option>
+                    <option value="owner">İşletme sahibi</option>
+                  </select>
+                </div>
+                <div class="user-filter-field">
+                  <label for="user-status">Hesap durumu</label>
+                  <select id="user-status">
+                    <option value="all">Tüm durumlar</option>
+                    <option value="active">Aktif</option>
+                    <option value="banned">Askıda</option>
+                  </select>
+                </div>
+                <button class="sr-only" type="submit" tabindex="-1">Kullanıcı ara</button>
+              </form>
+              <details class="user-business-filter" id="user-business-filter">
+                <summary><span>İşletme filtresi</span><strong id="user-business-filter-name"></strong><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-chevron"></use></svg></summary>
+                <div class="user-business-controls">
+                  <form class="user-filter-field" id="user-business-search-form" aria-label="İşletme araması">
+                    <label for="user-business-search">İşletme ara</label>
+                    <div class="search-field">
+                      <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg>
+                      <input id="user-business-search" type="search" maxlength="100" autocomplete="off" placeholder="Ad veya kısa adres">
+                    </div>
+                    <button class="sr-only" type="submit" tabindex="-1">İşletme ara</button>
+                  </form>
+                  <div class="user-filter-field">
+                    <label for="user-business-select">İşletme seç</label>
+                    <select id="user-business-select"><option value="">Tüm işletmeler</option></select>
+                  </div>
+                  <div class="user-business-status">
+                    <p id="user-business-status" role="status" tabindex="-1"></p>
+                    <p class="error-text" id="user-business-error" role="alert" hidden>İşletmeler yüklenemedi.</p>
+                    <button class="button" id="user-business-retry" type="button" hidden>İşletmeleri tekrar yükle</button>
+                    <button class="button" id="user-business-more" type="button" hidden>Daha fazla işletme göster</button>
+                  </div>
+                </div>
+              </details>
+              <button class="button" id="users-clear" type="button" hidden>Filtreleri temizle</button>
+            </div>
+
+            <p class="sr-only" id="users-list-status" role="status"></p>
+            <div id="users-results">
+              <div class="section-state" id="users-loading" aria-hidden="true" hidden>
+                <span class="row-placeholder user-placeholder"></span>
+                <span class="row-placeholder user-placeholder"></span>
+                <span class="row-placeholder user-placeholder"></span>
+              </div>
+              <table id="users-table" role="table" aria-label="Kullanıcı hesapları" hidden>
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th scope="col" role="columnheader">Hesap</th>
+                    <th scope="col" role="columnheader">Roller</th>
+                    <th scope="col" role="columnheader">Durum</th>
+                    <th scope="col" role="columnheader">İşletme sayısı</th>
+                    <th scope="col" role="columnheader">Kayıt tarihi</th>
+                  </tr>
+                </thead>
+                <tbody id="users-rows" role="rowgroup"></tbody>
+              </table>
+              <div class="section-state" id="users-empty" hidden>
+                <h2 id="users-empty-title" tabindex="-1"></h2>
+                <p class="muted" id="users-empty-text"></p>
+                <button class="button" id="users-empty-clear" type="button" hidden>Filtreleri temizle</button>
+              </div>
+              <div class="section-state" id="users-error" hidden>
+                <p class="error-text" id="users-error-text" role="alert"></p>
+                <button class="button" id="users-retry" type="button">Tekrar dene</button>
+              </div>
+              <footer class="business-footer" id="users-footer" hidden>
+                <p class="muted" id="users-count" tabindex="-1"></p>
+                <button class="button" id="users-more" type="button" hidden>Daha fazla kullanıcı göster</button>
+              </footer>
+            </div>
+          </div>
+        </section>
+
+        <section class="business-detail user-detail workspace-view" id="user-detail-view" aria-labelledby="user-detail-title" hidden>
+          <nav class="detail-breadcrumb" aria-label="Gezinme yolu">
+            <a href="/hallet-admin#kullanicilar"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg> Kullanıcılar</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Kullanıcı detayı</span>
+          </nav>
+          <header class="detail-hero">
+            <div class="detail-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-users"></use></svg></div>
+            <div class="detail-hero-copy">
+              <h1 id="user-detail-title" tabindex="-1">Kullanıcı detayı</h1>
+              <p class="detail-hero-meta" id="user-detail-meta" hidden></p>
+            </div>
+            <div id="user-detail-badge" hidden></div>
+          </header>
+          <p class="sr-only" id="user-detail-announcement" role="status"></p>
+          <div class="detail-feedback" id="user-detail-feedback" hidden></div>
+          <div id="user-detail-content"></div>
+        </section>
+
+        <section class="business-detail workspace-view" id="business-detail-view" aria-labelledby="business-detail-title" hidden>
+          <nav class="detail-breadcrumb" aria-label="Gezinme yolu">
+            <a href="/hallet-admin#isletmeler"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg> İşletmeler</a>
+            <span aria-hidden="true">/</span>
+            <span id="business-detail-crumb" aria-current="page">İşletme detayı</span>
+          </nav>
+          <header class="detail-hero">
+            <div id="business-detail-mark" class="detail-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-business"></use></svg></div>
+            <div class="detail-hero-copy">
+              <h1 id="business-detail-title" tabindex="-1">İşletme detayı</h1>
+              <p id="business-detail-meta" class="detail-hero-meta" hidden></p>
+            </div>
+            <div id="business-detail-badge" hidden></div>
+          </header>
+          <nav id="business-detail-nav" class="detail-nav" aria-label="İşletme bölümleri" hidden></nav>
+          <p class="sr-only" id="business-detail-announcement" role="status"></p>
+          <div id="business-detail-feedback" class="detail-feedback" hidden></div>
+          <div id="business-detail-content"></div>
+        </section>
+
+        <section class="billing workspace-view" id="billing-view" aria-labelledby="billing-title" hidden>
+          <header class="billing-hero">
+            <div>
+              <h1 id="billing-title" tabindex="-1">Faturalandırma<span>.</span></h1>
+              <p class="muted">İşletme borçlarını ve alınan tahsilatları takip et.</p>
+            </div>
+            <svg class="billing-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg>
+          </header>
+          <div class="billing-summary-bar">
+            <h2 id="billing-summary-title">Platform özeti</h2>
+            <time class="muted" id="billing-date" hidden></time>
+          </div>
+          <dl class="billing-metrics" id="billing-summary" aria-labelledby="billing-summary-title" aria-busy="true">
+            <div><dt>İşletme</dt><dd id="billing-business-count"></dd></div>
+            <div><dt>Açık borç</dt><dd id="billing-debt"></dd></div>
+            <div class="billing-metric-overdue"><dt>Vadesi geçen</dt><dd id="billing-overdue"></dd></div>
+            <div><dt>Tahsil edilen</dt><dd id="billing-paid"></dd></div>
+          </dl>
+
+          <section class="billing-panel" aria-labelledby="billing-list-title">
+            <header class="billing-panel-header">
+              <h2 id="billing-list-title" tabindex="-1">İşletme hesapları</h2>
+              <form class="search billing-search" id="billing-search-form" role="search" aria-label="İşletme hesabı arama">
+                <label class="sr-only" for="billing-search">İşletme adı veya adresi</label>
+                <div class="search-field"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg><input id="billing-search" type="search" name="q" placeholder="İşletme adı veya adresi" autocomplete="off" maxlength="100"></div>
+                <button class="button" type="submit">Ara</button>
+              </form>
+            </header>
+            <div class="billing-filters" role="group" aria-label="Borç durumu">
+              <button class="button" type="button" data-billing-status="all" aria-pressed="true">Tümü</button>
+              <button class="button" type="button" data-billing-status="debt" aria-pressed="false">Borcu olan</button>
+              <button class="button" type="button" data-billing-status="overdue" aria-pressed="false">Vadesi geçen</button>
+              <button class="button" type="button" data-billing-status="settled" aria-pressed="false">Borcu kapanan</button>
+            </div>
+            <p class="sr-only" id="billing-status" role="status"></p>
+            <div id="billing-results" aria-busy="false">
+              <ul class="billing-rows" id="billing-rows" role="list" hidden></ul>
+              <div class="billing-state section-state" id="billing-loading" aria-hidden="true" hidden>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+                <div class="row-placeholder"></div>
+              </div>
+              <div class="billing-state section-state" id="billing-empty" hidden>
+                <p class="muted" id="billing-empty-text"></p>
+                <button class="button" id="billing-reset" type="button" hidden>Filtreleri temizle</button>
+              </div>
+              <div class="billing-state section-state" id="billing-error" hidden>
+                <p class="error-text" id="billing-error-text" role="alert"></p>
+                <button class="button" id="billing-retry" type="button">Tekrar dene</button>
+              </div>
+            </div>
+            <footer class="billing-footer" id="billing-footer" hidden>
+              <button class="button" id="billing-more" type="button">Daha fazla işletme göster</button>
+            </footer>
+          </section>
+        </section>
+
+        <section class="billing business-detail workspace-view" id="billing-detail-view" aria-labelledby="billing-detail-title" hidden>
+          <nav class="detail-breadcrumb" aria-label="Gezinme yolu">
+            <a href="/hallet-admin#faturalandirma"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg> Faturalandırma</a>
+            <span aria-hidden="true">/</span>
+            <span id="billing-detail-crumb" aria-current="page">İşletme hesabı</span>
+          </nav>
+          <header class="detail-hero billing-detail-hero">
+            <div class="detail-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-receipt"></use></svg></div>
+            <div class="detail-hero-copy">
+              <h1 id="billing-detail-title" tabindex="-1">İşletme hesabı</h1>
+              <p class="detail-hero-meta" id="billing-detail-meta" hidden></p>
+            </div>
+          </header>
+          <p class="sr-only" id="billing-detail-status" role="status"></p>
+          <p class="billing-notice" id="billing-detail-notice" role="status"></p>
+          <div id="billing-detail-content" aria-busy="false"></div>
+        </section>
+
+        <section class="notifications workspace-view" id="notifications-view" aria-labelledby="notifications-title" hidden>
+          <header class="billing-hero notification-hero">
+            <div>
+              <h1 id="notifications-title" tabindex="-1">Bildirimler<span>.</span></h1>
+              <p class="muted">SMS, WhatsApp ve e-posta gönderimlerini, teslim durumlarını ve hataları takip et.</p>
+            </div>
+            <svg class="billing-mark" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-bell"></use></svg>
+          </header>
+
+          <section class="billing-panel notification-panel" aria-labelledby="notifications-list-title">
+            <header class="billing-panel-header notification-panel-heading">
+              <h2 id="notifications-list-title" tabindex="-1">Gönderim geçmişi</h2>
+              <button class="button" id="notifications-refresh" type="button">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-history"></use></svg>Yenile
+              </button>
+            </header>
+            <div class="notification-channels" role="group" aria-label="Bildirim kanalı">
+              <button class="button" type="button" data-notification-channel="all" aria-pressed="true">Tüm kanallar</button>
+              <button class="button" type="button" data-notification-channel="sms" aria-pressed="false">SMS</button>
+              <button class="button" type="button" data-notification-channel="whatsapp" aria-pressed="false">WhatsApp</button>
+              <button class="button" type="button" data-notification-channel="email" aria-pressed="false">E-posta</button>
+            </div>
+            <form class="notification-filters" id="notifications-filters" aria-label="Gönderim filtreleri">
+              <div class="notification-field">
+                <label for="notifications-scope">Kapsam</label>
+                <select id="notifications-scope" name="scope">
+                  <option value="all">Tüm kayıtlar</option>
+                  <option value="business">İşletme kayıtları</option>
+                  <option value="platform">Platform geneli</option>
+                </select>
+              </div>
+              <div class="notification-field">
+                <label for="notifications-filter-status">Gönderim durumu</label>
+                <select id="notifications-filter-status" name="status">
+                  <option value="all">Tüm durumlar</option>
+                  <option value="pending">Bekleyen</option>
+                  <option value="sent">Gönderilen</option>
+                  <option value="delivered">Teslim edilen</option>
+                  <option value="failed">Başarısız</option>
+                  <option value="unknown">Sonucu belirsiz</option>
+                  <option value="cancelled">İptal edilen</option>
+                </select>
+              </div>
+              <div class="notification-field">
+                <label for="notifications-search">İşletme</label>
+                <div class="search-field">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg>
+                  <input id="notifications-search" type="search" name="q" placeholder="İşletme adı veya adresi" autocomplete="off" maxlength="100">
+                </div>
+              </div>
+              <button class="button" type="submit">Filtrele</button>
+              <button class="button" id="notifications-reset" type="button" hidden>Temizle</button>
+            </form>
+            <p class="sr-only" id="notifications-status" role="status"></p>
+            <p class="notification-notice" id="notifications-notice" role="status"></p>
+            <p class="notification-notice notification-notice-error" id="notifications-action-error" role="alert"></p>
+            <div id="notifications-results" aria-busy="false">
+              <ul class="notification-rows" id="notifications-rows" role="list" hidden></ul>
+              <div class="notification-loading loading-sheen" id="notifications-loading" aria-hidden="true" hidden>
+                <div class="notification-row notification-placeholder"><div class="notification-row-main">
+                  <span class="notification-icon"></span>
+                  <div class="notification-subject"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="notification-identity"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="notification-meta"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div></div>
+                <div class="notification-row notification-placeholder"><div class="notification-row-main">
+                  <span class="notification-icon"></span>
+                  <div class="notification-subject"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="notification-identity"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="notification-meta"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div></div>
+                <div class="notification-row notification-placeholder"><div class="notification-row-main">
+                  <span class="notification-icon"></span>
+                  <div class="notification-subject"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="notification-identity"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="notification-meta"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div></div>
+              </div>
+              <div class="notification-state section-state" id="notifications-empty" hidden>
+                <p class="muted" id="notifications-empty-text"></p>
+              </div>
+              <div class="notification-state section-state" id="notifications-error" hidden>
+                <p class="error-text" id="notifications-error-text" role="alert"></p>
+                <button class="button" id="notifications-retry-load" type="button">Tekrar dene</button>
+              </div>
+            </div>
+            <footer class="notification-footer" id="notifications-footer" hidden>
+              <button class="button" id="notifications-more" type="button">Daha fazla kayıt göster</button>
+            </footer>
+          </section>
+
+          <div class="notification-help">
+            <p>SMS ve e-posta doğrulama geçmişi bu ekran devreye alındıktan sonra oluşur.</p>
+            <details>
+              <summary>Gönderim durumları ve doğrulama kodları</summary>
+              <p><strong>Sağlayıcıya iletildi</strong> durumu, bildirim sağlayıcısının gönderimi kabul ettiğini gösterir. <strong>Teslim edildi</strong> durumu, alıcıya ulaşmanın doğrulandığı anlamına gelir.</p>
+              <p>Doğrulama kodları ilgili kayıt veya hesap ekranından yeniden istenir.</p>
+            </details>
+          </div>
+        </section>
+
+        <section class="announcements workspace-view" id="announcements-view" aria-labelledby="announcements-title" hidden>
+          <header class="billing-hero announcement-hero">
+            <div>
+              <h1 id="announcements-title" tabindex="-1">Duyurular<span>.</span></h1>
+              <p class="muted">İşletme yöneticilerine, personele ve üyelere kendi panellerinden ulaş.</p>
+            </div>
+            <button class="button primary announcement-new" id="announcements-new" type="button" aria-controls="announcements-editor" aria-expanded="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-announce"></use></svg><span>Yeni duyuru</span>
+            </button>
+          </header>
+
+          <section class="billing-panel announcement-panel announcement-editor" id="announcements-editor" aria-labelledby="announcements-editor-title" hidden>
+            <header class="billing-panel-header">
+              <h2 id="announcements-editor-title" tabindex="-1">Yeni duyuru</h2>
+              <button class="button" id="announcements-close-editor" type="button">Formu kapat</button>
+            </header>
+            <form id="announcements-form" class="announcement-form">
+              <fieldset class="announcement-fieldset">
+                <legend>Hedef kitle</legend>
+                <div class="announcement-choices">
+                  <label class="announcement-choice">
+                    <input type="radio" name="audience" value="business" checked>
+                    <span><strong>İşletme yöneticileri</strong><small>İşletme paneli</small></span>
+                  </label>
+                  <label class="announcement-choice">
+                    <input type="radio" name="audience" value="staff">
+                    <span><strong>Personel</strong><small>Personel paneli</small></span>
+                  </label>
+                  <label class="announcement-choice">
+                    <input type="radio" name="audience" value="customer">
+                    <span><strong>Üyeler</strong><small>Müşteri hesabı</small></span>
+                  </label>
+                </div>
+              </fieldset>
+              <div class="announcement-field">
+                <label for="announcements-target">Kapsam</label>
+                <select id="announcements-target" name="targetMode" aria-describedby="announcements-scope-hint">
+                  <option value="all">Tüm işletmeler</option>
+                  <option value="selected">Seçili işletmeler</option>
+                </select>
+                <p class="muted announcement-hint" id="announcements-scope-hint"></p>
+              </div>
+              <div class="announcement-picker" id="announcements-picker" hidden>
+                <div class="announcement-field">
+                  <label for="announcements-business-search">İşletme ara</label>
+                  <div class="announcement-search">
+                    <input id="announcements-business-search" type="search" autocomplete="off" maxlength="100" placeholder="İşletme adı veya adresi">
+                    <button class="button" id="announcements-search-button" type="button">Ara</button>
+                  </div>
+                </div>
+                <p class="announcement-picker-title" id="announcements-selection-title">Seçili işletmeler <span id="announcements-selection-count">0</span></p>
+                <ul class="announcement-selected" id="announcements-selected" aria-labelledby="announcements-selection-title" hidden></ul>
+                <p class="announcement-hint muted" id="announcements-picker-status" role="status"></p>
+                <ul class="announcement-businesses" id="announcements-businesses" aria-label="Seçilebilir işletmeler" aria-busy="false" hidden></ul>
+                <button class="button" id="announcements-businesses-more" type="button" hidden>Daha fazla işletme</button>
+              </div>
+              <div class="announcement-field">
+                <label for="announcements-subject">Başlık</label>
+                <input name="title" id="announcements-subject" type="text" maxlength="120" placeholder="Ör. Planlı bakım duyurusu" required>
+              </div>
+              <div class="announcement-field">
+                <label for="announcements-message">Duyuru metni</label>
+                <textarea name="body" id="announcements-message" rows="5" maxlength="3000" placeholder="Duyuruda paylaşmak istediğin bilgileri yaz." required></textarea>
+              </div>
+              <p class="announcement-form-error" id="announcements-form-error" role="alert"></p>
+              <div class="announcement-actions">
+                <button class="button primary" id="announcements-preview" type="submit">Yayınla</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="billing-panel announcement-panel" aria-labelledby="announcements-list-title">
+            <header class="billing-panel-header">
+              <h2 id="announcements-list-title" tabindex="-1">Duyuru geçmişi</h2>
+              <button class="button" id="announcements-refresh" type="button">Yenile</button>
+            </header>
+            <div class="announcement-filters" role="group" aria-label="Duyuru filtreleri">
+              <div class="announcement-field">
+                <label for="announcements-audience-filter">Hedef kitle</label>
+                <select id="announcements-audience-filter">
+                  <option value="all">Tüm kitleler</option>
+                  <option value="business">İşletme yöneticileri</option>
+                  <option value="staff">Personel</option>
+                  <option value="customer">Üyeler</option>
+                </select>
+              </div>
+              <div class="announcement-field">
+                <label for="announcements-status-filter">Yayın durumu</label>
+                <select id="announcements-status-filter">
+                  <option value="all">Tüm durumlar</option>
+                  <option value="published">Yayında</option>
+                  <option value="archived">Arşivde</option>
+                </select>
+              </div>
+            </div>
+            <p class="sr-only" id="announcements-list-status" role="status"></p>
+            <p class="announcement-notice" id="announcements-notice" role="status"></p>
+            <div id="announcements-results" aria-busy="false">
+              <ul class="announcement-rows" id="announcements-rows" aria-label="Duyurular" hidden></ul>
+              <div class="announcement-loading loading-sheen" id="announcements-loading" aria-hidden="true" hidden>
+                <div class="announcement-row announcement-placeholder">
+                  <span class="booking-sheen announcement-placeholder-title"></span>
+                  <div class="announcement-row-head"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <span class="booking-sheen announcement-placeholder-meta"></span>
+                  <div class="announcement-placeholder-copy"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div>
+                <div class="announcement-row announcement-placeholder">
+                  <span class="booking-sheen announcement-placeholder-title"></span>
+                  <div class="announcement-row-head"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <span class="booking-sheen announcement-placeholder-meta"></span>
+                  <div class="announcement-placeholder-copy"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div>
+                <div class="announcement-row announcement-placeholder">
+                  <span class="booking-sheen announcement-placeholder-title"></span>
+                  <div class="announcement-row-head"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <span class="booking-sheen announcement-placeholder-meta"></span>
+                  <div class="announcement-placeholder-copy"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div>
+              </div>
+              <div class="announcement-state section-state" id="announcements-empty" hidden>
+                <p class="muted" id="announcements-empty-text"></p>
+                <button class="button" id="announcements-empty-new" type="button">Duyuru yaz</button>
+              </div>
+              <div class="announcement-state section-state" id="announcements-error" hidden>
+                <p class="error-text" id="announcements-error-text" role="alert"></p>
+                <button class="button" id="announcements-retry" type="button">Tekrar dene</button>
+              </div>
+            </div>
+            <footer class="announcement-footer" id="announcements-footer" hidden>
+              <button class="button" id="announcements-more" type="button">Daha fazla duyuru</button>
+            </footer>
+          </section>
+
+          <dialog class="announcement-dialog" id="announcements-dialog" aria-labelledby="announcements-confirm-title" aria-describedby="announcements-confirm-target">
+            <div class="announcement-dialog-content">
+              <h2 id="announcements-confirm-title"></h2>
+              <p class="muted" id="announcements-confirm-target"></p>
+              <div class="announcement-confirm-preview" id="announcements-confirm-preview">
+                <h3 id="announcements-confirm-subject"></h3>
+                <p id="announcements-confirm-body"></p>
+              </div>
+              <p class="announcement-form-error" id="announcements-confirm-error" role="alert"></p>
+              <div class="announcement-actions" id="announcements-confirm-actions">
+                <button class="button" id="announcements-cancel" type="button" autofocus>Vazgeç</button>
+                <button class="button primary" id="announcements-confirm" type="button"></button>
+              </div>
+              <div id="announcements-confirm-loading" hidden>
+                <p class="muted announcement-confirm-progress" id="announcements-confirm-progress" role="status" tabindex="-1"></p>
+                <div class="announcement-actions announcement-confirm-sheen loading-sheen" aria-hidden="true">
+                  <span class="booking-sheen"></span><span class="booking-sheen"></span>
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="workspace-view support-workspace" id="support-view" aria-labelledby="support-title" hidden>
+          <header class="support-hero">
+            <div>
+              <h1 id="support-title" tabindex="-1">Destek talepleri<span>.</span></h1>
+              <p>İşletmelerden gelen talepleri yanıtla ve çözüm durumlarını takip et.</p>
+            </div>
+            <div class="support-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-support"></use></svg></div>
+          </header>
+
+          <dl class="support-summary" id="support-summary" aria-label="Destek talebi özeti">
+            <div><dt><span class="support-dot support-open"></span>Yanıt bekliyor</dt><dd id="support-count-open">—</dd></div>
+            <div><dt><span class="support-dot support-answered"></span>Yanıtlandı</dt><dd id="support-count-answered">—</dd></div>
+            <div><dt><span class="support-dot support-resolved"></span>Çözüldü</dt><dd id="support-count-resolved">—</dd></div>
+          </dl>
+
+          <div class="support-inbox" id="support-inbox">
+            <section class="support-panel support-list-panel" aria-labelledby="support-list-title">
+              <div class="support-list-header">
+                <div class="support-panel-heading">
+                  <h2 id="support-list-title" tabindex="-1">Gelen talepler</h2>
+                  <button type="button" class="button support-refresh" id="support-refresh" aria-label="Talepleri yenile">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-history"></use></svg>
+                  </button>
+                </div>
+                <form class="support-filters" id="support-filters">
+                  <label class="sr-only" for="support-query">İşletme adı, konu veya talep numarası</label>
+                  <div class="support-search">
+                    <input type="search" id="support-query" name="q" maxlength="100" placeholder="İşletme, konu veya talep no.">
+                    <button class="button" type="submit">Ara</button>
+                  </div>
+                  <label class="sr-only" for="support-filter">Talep durumu</label>
+                  <select id="support-filter" name="status">
+                    <option value="all">Tüm durumlar</option>
+                    <option value="open">Yanıt bekliyor</option>
+                    <option value="answered">Yanıtlandı</option>
+                    <option value="resolved">Çözüldü</option>
+                  </select>
+                </form>
+              </div>
+              <div id="support-list" aria-busy="false">
+                <ul class="support-rows" id="support-rows" role="list" hidden></ul>
+                <div class="support-ticket-placeholders loading-sheen" id="support-list-loading" aria-hidden="true" hidden>
+                  <div class="support-row support-ticket-placeholder">
+                    <span class="support-row-top"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+                    <span class="booking-sheen"></span>
+                    <span class="support-row-bottom"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+                  </div>
+                  <div class="support-row support-ticket-placeholder">
+                    <span class="support-row-top"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+                    <span class="booking-sheen"></span>
+                    <span class="support-row-bottom"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+                  </div>
+                  <div class="support-row support-ticket-placeholder">
+                    <span class="support-row-top"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+                    <span class="booking-sheen"></span>
+                    <span class="support-row-bottom"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+                  </div>
+                </div>
+                <div class="support-state" id="support-list-empty" hidden>
+                  <p class="muted" id="support-empty-text">Henüz gelen destek talebi yok.</p>
+                </div>
+                <div class="support-state" id="support-list-error" hidden>
+                  <p class="error-text" id="support-list-error-text" role="alert"></p>
+                  <button class="button" type="button" id="support-retry-list">Tekrar dene</button>
+                </div>
+              </div>
+              <div class="support-page-action" id="support-list-footer" hidden>
+                <button class="button" type="button" id="support-load-more">Daha fazla talep</button>
+              </div>
+            </section>
+
+            <section class="support-panel support-detail-panel" aria-label="Talep konuşması">
+              <div class="support-state support-prompt" id="support-prompt">
+                <div class="support-placeholder-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-support"></use></svg></div>
+                <h2>Bir talep seç</h2>
+                <p class="muted">Mesajları okumak ve yanıtlamak için listeden bir talep seç.</p>
+              </div>
+              <div id="support-detail" aria-busy="false" hidden>
+                <button class="button support-back" type="button" id="support-back">← Gelen talepler</button>
+                <div class="support-thread-placeholder loading-sheen" id="support-detail-loading" aria-hidden="true" hidden>
+                  <div class="support-thread-header">
+                    <div><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                    <span class="booking-sheen"></span>
+                  </div>
+                  <div class="support-messages">
+                    <div class="support-message support-message-placeholder"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                    <div class="support-message support-message-placeholder support-message-operator"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                    <div class="support-message support-message-placeholder"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  </div>
+                </div>
+                <div class="support-state" id="support-detail-error" hidden>
+                  <p class="error-text" id="support-detail-error-text" role="alert"></p>
+                  <button class="button" type="button" id="support-retry-detail">Tekrar dene</button>
+                </div>
+                <div id="support-detail-content" hidden>
+                  <header class="support-thread-header">
+                    <div>
+                      <p class="support-thread-ref" id="support-thread-ref"></p>
+                      <h2 id="support-thread-title" tabindex="-1"></h2>
+                      <p class="support-thread-business muted" id="support-thread-business"></p>
+                    </div>
+                    <div class="support-thread-actions">
+                      <span class="support-status" id="support-thread-status"></span>
+                      <button class="button" type="button" id="support-resolve">Çözüldü işaretle</button>
+                      <button class="button support-refresh-thread" type="button" id="support-refresh-thread">Konuşmayı yenile</button>
+                    </div>
+                  </header>
+                  <div class="support-page-action" id="support-message-footer" hidden>
+                    <button class="button" type="button" id="support-load-messages">Önceki mesajlar</button>
+                  </div>
+                  <p class="support-inline-error error-text" id="support-message-error" role="alert" hidden></p>
+                  <ol class="support-messages" id="support-messages" role="list" aria-label="Konuşma geçmişi"></ol>
+                  <p class="support-closed" id="support-closed" hidden></p>
+                  <div class="support-composer" id="support-reply-loading" hidden>
+                    <p class="support-write-progress" id="support-reply-progress" role="status" tabindex="-1"></p>
+                    <div class="support-reply-sheen loading-sheen" aria-hidden="true">
+                      <span class="booking-sheen support-write-label"></span>
+                      <span class="booking-sheen support-write-message"></span>
+                      <span class="booking-sheen support-write-button"></span>
+                    </div>
+                  </div>
+                  <form class="support-composer" id="support-reply-form">
+                    <label for="support-reply">Yanıtın</label>
+                    <textarea id="support-reply" name="message" rows="3" maxlength="4000" placeholder="İşletmeye göndereceğin yanıtı yaz…" required></textarea>
+                    <div class="support-composer-footer">
+                      <p class="muted">Yanıt konuşmaya eklenir ve işletmeye e-posta bildirimi gider.</p>
+                      <button class="button primary" type="submit" id="support-send">Yanıtı gönder</button>
+                    </div>
+                  </form>
+                </div>
+                <p class="support-inline-error error-text" id="support-action-error" role="alert" hidden></p>
+                <p class="support-notice" id="support-notice" role="status" hidden></p>
+              </div>
+            </section>
+          </div>
+          <p class="sr-only" id="support-status" role="status"></p>
+          <dialog class="support-dialog" id="support-dialog" aria-labelledby="support-dialog-title" aria-describedby="support-dialog-copy">
+            <div>
+              <h2 id="support-dialog-title">Talep çözüldü mü?</h2>
+              <p id="support-dialog-copy"></p>
+              <p class="error-text" id="support-dialog-error" role="alert" hidden></p>
+              <div class="support-dialog-actions" id="support-resolve-actions">
+                <button class="button" type="button" id="support-cancel" autofocus>Vazgeç</button>
+                <button class="button primary" type="button" id="support-confirm">Çözüldü işaretle</button>
+              </div>
+              <div id="support-resolve-loading" hidden>
+                <p class="support-write-progress" id="support-resolve-progress" role="status" tabindex="-1"></p>
+                <div class="support-dialog-actions support-resolve-sheen loading-sheen" aria-hidden="true">
+                  <span class="booking-sheen support-write-button"></span>
+                  <span class="booking-sheen support-write-button"></span>
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="integration-workspace workspace-view" id="integrations-view" aria-labelledby="integrations-title" hidden>
+          <header class="integration-hero">
+            <div>
+              <h1 id="integrations-title" tabindex="-1">Entegrasyonlar<span>.</span></h1>
+              <p>Mesaj, e-posta ve Google giriş bağlantılarını yönet.</p>
+            </div>
+            <div class="integration-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-plug"></use></svg></div>
+          </header>
+          <div class="integration-toolbar">
+            <div class="integration-summary">
+              <p id="integrations-overview" class="integration-overview" role="status">Bağlantı durumu</p>
+              <p id="integrations-scope" class="integration-scope" hidden></p>
+            </div>
+            <button id="integrations-refresh" class="button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-history"></use></svg>Yenile</button>
+          </div>
+          <p id="integrations-error" class="integration-error error-text" role="alert" hidden></p>
+          <div id="integrations-results" aria-busy="false">
+            <div id="integrations-loading" class="integration-grid" aria-hidden="true" hidden>
+              <div class="integration-placeholder"></div><div class="integration-placeholder"></div>
+              <div class="integration-placeholder"></div><div class="integration-placeholder"></div>
+              <div class="integration-placeholder integration-telegram-placeholder"></div>
+            </div>
+            <div id="integrations-grid" class="integration-grid" hidden></div>
+            <p id="integrations-empty" class="integration-error muted" hidden>Entegrasyon bilgisi bulunamadı. Durumu yeniden yükleyebilirsin.</p>
+          </div>
+          <p class="integration-footer muted"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-shield"></use></svg>Bağlantı testleri doğrulama kodu, mesaj veya e-posta göndermez.</p>
+          <dialog class="integration-dialog" id="integrations-dialog" aria-labelledby="integrations-dialog-title" aria-describedby="integrations-dialog-copy">
+            <h2 id="integrations-dialog-title"></h2>
+            <p id="integrations-dialog-copy"></p>
+            <div class="integration-dialog-actions">
+              <button type="button" class="button" id="integrations-cancel" autofocus>Vazgeç</button>
+              <button type="button" class="button primary" id="integrations-confirm">Onayla</button>
+            </div>
+          </dialog>
+          <template id="integration-card-template">
+            <article class="integration-card">
+              <header class="integration-card-head">
+                <span class="integration-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use></use></svg></span>
+                <div class="integration-identity">
+                  <h2 data-role="title"></h2>
+                  <p class="muted" data-role="description"></p>
+                </div>
+                <span class="integration-state" data-role="status"></span>
+              </header>
+              <p class="integration-hint" data-role="hint" hidden></p>
+              <dl class="integration-check">
+                <div><dt>Son bağlantı testi</dt><dd class="integration-test-result" data-role="test-result"></dd></div>
+                <div data-role="settings-audit" hidden><dt>Son durum değişikliği</dt><dd data-role="change"></dd></div>
+                <div data-role="worker-audit" hidden><dt>Son Telegram görevi</dt><dd data-role="worker-result"></dd></div>
+              </dl>
+              <div class="integration-actions">
+                <button type="button" class="button integration-probe" data-role="test"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-pulse"></use></svg><span data-role="test-label">Bağlantıyı test et</span></button>
+                <button type="button" class="button integration-toggle" data-role="toggle"></button>
+              </div>
+              <p class="integration-card-notice" data-role="notice" role="status"></p>
+              <p class="integration-card-error error-text" data-role="error" role="alert"></p>
+            </article>
+          </template>
+          <template id="telegram-preferences-template">
+            <section class="integration-preferences" aria-labelledby="telegram-preferences-title">
+              <h3 id="telegram-preferences-title">Platform genelinde Telegram bildirimleri</h3>
+              <form aria-busy="false">
+                <fieldset hidden>
+                  <legend class="sr-only">Gönderilecek Telegram bildirimleri</legend>
+                  <label><input type="checkbox" name="newBooking"> Yeni randevu</label>
+                  <label><input type="checkbox" name="hourReminder"> Randevudan bir saat önce</label>
+                  <label><input type="checkbox" name="opening"> İşletme açılış saati</label>
+                  <label><input type="checkbox" name="closing"> İşletme kapanış saati</label>
+                  <button class="button" type="submit">Bildirim tercihlerini kaydet</button>
+                </fieldset>
+              </form>
+              <p class="integration-card-notice" role="status"></p>
+              <p class="integration-card-error error-text" role="alert"></p>
+              <button class="button" type="button" data-preferences-retry hidden>Bildirim tercihlerini yeniden yükle</button>
+            </section>
+          </template>
+        </section>
+
+        <section class="system-status workspace-view" id="system-status-view" aria-labelledby="system-status-title" hidden>
+          <header class="system-status-hero">
+            <div>
+              <h1 id="system-status-title" tabindex="-1">Sistem durumu<span>.</span></h1>
+              <p>Sunucuya, veritabanına, gönderim kuyruklarına ve cron kayıtlarına göz at.</p>
+            </div>
+            <div class="system-status-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-pulse"></use></svg></div>
+          </header>
+
+          <div class="system-status-toolbar">
+            <div class="system-status-meta">
+              <span id="system-status-scope" class="system-status-scope" hidden></span>
+              <p id="system-status-checked" hidden>Son kontrol <time id="system-status-checked-at"></time></p>
+            </div>
+            <button id="system-status-refresh" type="button" class="button">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-history"></use></svg>Yenile
+            </button>
+          </div>
+          <p id="system-status-announcer" class="sr-only" role="status"></p>
+          <p id="system-status-error" class="system-status-notice" role="alert" hidden></p>
+
+          <div id="system-status-results" aria-busy="false">
+            <div id="system-status-loading" class="system-status-loading loading-sheen" aria-hidden="true" hidden>
+              <div class="system-status-group">
+                <h2>Altyapı</h2>
+                <div class="system-status-grid">
+                  <div class="system-status-placeholder">
+                    <div class="system-status-card-header">
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                    </div>
+                    <span class="booking-sheen"></span>
+                  </div>
+                  <div class="system-status-placeholder">
+                    <div class="system-status-card-header">
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                    </div>
+                    <span class="booking-sheen"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="system-status-group">
+                <h2>Mesaj kuyrukları</h2>
+                <div class="system-status-grid">
+                  <div class="system-status-placeholder">
+                    <div class="system-status-card-header">
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                    </div>
+                    <div class="system-status-placeholder-metrics">
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                    </div>
+                  </div>
+                  <div class="system-status-placeholder">
+                    <div class="system-status-card-header">
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                    </div>
+                    <div class="system-status-placeholder-metrics">
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                      <span class="booking-sheen"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="system-status-group">
+                <h2>Cron görevleri</h2>
+                <div class="system-status-cron">
+                  <div class="system-status-placeholder system-status-placeholder-task"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                  <div class="system-status-placeholder system-status-placeholder-task"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+                </div>
+              </div>
+            </div>
+
+            <section id="system-status-infrastructure" class="system-status-group" aria-labelledby="system-status-infrastructure-title" hidden>
+              <h2 id="system-status-infrastructure-title">Altyapı</h2>
+              <div id="system-status-services" class="system-status-grid"></div>
+            </section>
+
+            <section id="system-status-queue-section" class="system-status-group" aria-labelledby="system-status-queue-title" hidden>
+              <h2 id="system-status-queue-title">Mesaj kuyrukları</h2>
+              <div id="system-status-queues" class="system-status-grid"></div>
+              <p id="system-status-queues-empty" class="system-status-notice muted" hidden>Bu ortam için kuyruk bilgisi bulunamadı.</p>
+            </section>
+
+            <section id="system-status-cron-section" class="system-status-group" aria-labelledby="system-status-cron-title" hidden>
+              <div class="system-status-cron-heading">
+                <h2 id="system-status-cron-title">Cron görevleri</h2>
+                <p class="muted">Kayıtlar izleme devreye alındıktan sonraki çalıştırmaları kapsar.</p>
+              </div>
+              <p id="system-status-cron-unavailable" class="system-status-notice" hidden>Cron kayıtlarına ulaşılamadı.</p>
+              <p id="system-status-cron-empty" class="system-status-notice muted" hidden>Kayıtlı görev bilgisi bulunamadı.</p>
+              <div id="system-status-cron" class="system-status-cron"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="badge-workspace workspace-view" id="badges-view" aria-labelledby="badges-title" hidden>
+          <header class="badge-hero">
+            <div>
+              <h1 id="badges-title" tabindex="-1">Rozetler<span>.</span></h1>
+              <p>İşletmelerin kıdem ve başarı rozetlerini incele, rozet ver veya geri al.</p>
+            </div>
+            <div class="badge-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-medal"></use></svg></div>
+          </header>
+
+          <div class="badge-layout" id="badges-layout">
+            <section class="badge-panel badge-directory" aria-labelledby="badges-directory-title">
+              <div class="badge-section-heading">
+                <h2 id="badges-directory-title" tabindex="-1">İşletmeler</h2>
+                <form class="badge-search" id="badges-search-form" role="search" aria-label="İşletme ara">
+                  <label class="sr-only" for="badges-search">İşletme adı veya adresi</label>
+                  <div class="search-field">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg>
+                    <input id="badges-search" type="search" name="q" placeholder="İşletme adı veya adresi" autocomplete="off" maxlength="100">
+                  </div>
+                  <button class="button" type="submit">Ara</button>
+                </form>
+              </div>
+              <p class="sr-only" role="status" id="badges-directory-status"></p>
+              <p id="badges-list-loading" class="badge-feedback muted" hidden>İşletmeler yükleniyor…</p>
+              <p id="badges-list-empty" class="badge-feedback muted" hidden></p>
+              <div class="badge-feedback" id="badges-list-error" hidden>
+                <p id="badges-list-error-text" class="error-text" role="alert"></p>
+                <button class="button" id="badges-list-retry" type="button">Tekrar dene</button>
+              </div>
+              <ul class="badge-business-list" id="badges-businesses" aria-label="İşletme rozetleri" aria-busy="false" hidden></ul>
+              <div class="badge-section-heading" id="badges-pagination" hidden><button class="button" id="badges-more" type="button">Daha fazla işletme göster</button></div>
+            </section>
+
+            <div class="badge-main">
+              <div class="badge-mobile-nav" id="badges-back-wrap" hidden><button class="button" id="badges-back" type="button">İşletme listesine dön</button></div>
+              <section class="badge-panel badge-catalog" id="badges-guide" aria-labelledby="badges-guide-title">
+                <div class="badge-section-heading">
+                  <h2 id="badges-guide-title">Rozet kataloğu</h2>
+                  <p class="muted">Rozetlerini yönetmek için bir işletme seç.</p>
+                </div>
+                <div id="badges-catalog"></div>
+              </section>
+              <p class="sr-only" role="status" id="badges-detail-loading"></p>
+              <div class="badge-panel badge-feedback" id="badges-detail-status" hidden>
+                <p class="error-text" role="alert" id="badges-detail-error" hidden></p>
+                <button class="button" id="badges-detail-retry" type="button" hidden>Tekrar dene</button>
+              </div>
+              <p class="badge-panel badge-feedback" id="badges-notice" hidden></p>
+              <div id="badges-detail" aria-busy="false" hidden></div>
+              <p class="sr-only" id="badges-result" role="status"></p>
+            </div>
+          </div>
+
+          <dialog class="badge-dialog" id="badges-dialog" aria-labelledby="badges-dialog-title" aria-describedby="badges-dialog-copy">
+            <form id="badges-action-form">
+              <h2 id="badges-dialog-title"></h2>
+              <p id="badges-dialog-copy" class="muted"></p>
+              <label for="badges-reason">İşlem gerekçesi</label>
+              <textarea id="badges-reason" name="reason" rows="3" maxlength="160" placeholder="Örn. Pilot çalışmasına katkı sağladı" required aria-describedby="badges-private" autofocus></textarea>
+              <p id="badges-private" class="muted">Gerekçe yalnızca Hallet Yönetim’de görünür.</p>
+              <p id="badges-action-error" class="error-text" role="alert" hidden></p>
+              <div class="badge-dialog-actions">
+                <button class="button" id="badges-cancel" type="button">Vazgeç</button>
+                <button class="button primary" id="badges-submit" type="submit">Onayla</button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="permissions-workspace workspace-view" id="permissions-view" aria-labelledby="permissions-title" hidden>
+          <header class="permissions-hero">
+            <div class="permissions-hero-copy">
+              <h1 id="permissions-title" tabindex="-1">Yönetici yetkileri<span>.</span></h1>
+              <p class="muted">Hallet Yönetim ekibini oluştur. Her yöneticinin görebileceği menüleri ve yapabileceği işlemleri belirle.</p>
+            </div>
+            <div class="permissions-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></div>
+          </header>
+          <div class="permissions-layout">
+            <section class="permissions-panel permissions-directory" aria-labelledby="permissions-directory-title">
+              <div class="permissions-panel-head">
+                <h2 id="permissions-directory-title" tabindex="-1">Yöneticiler</h2>
+                <button class="button primary" id="permissions-add" type="button" disabled>Yönetici ekle</button>
+              </div>
+              <div id="permissions-directory-content" aria-busy="false">
+                <div id="permissions-primary" class="permissions-primary" hidden>
+                  <span class="permissions-owner-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></span>
+                  <div><strong>Ana yönetici</strong><p id="permissions-primary-email" class="muted"></p></div>
+                  <span class="permissions-badge" data-tone="owner">Tam erişim</span>
+                </div>
+                <ul id="permissions-operators" class="permissions-operators" role="list" hidden></ul>
+                <div class="permissions-state" id="permissions-list-loading" aria-hidden="true" hidden><div class="row-placeholder"></div><div class="row-placeholder"></div></div>
+                <p class="permissions-state muted" id="permissions-list-empty" hidden>Henüz ek yönetici yok. Yönetici ekleyerek başlayabilirsin.</p>
+                <div class="permissions-state" id="permissions-list-error" hidden>
+                  <p class="error-text" role="alert">Yöneticiler yüklenemedi.</p>
+                  <button class="button" id="permissions-list-retry" type="button">Tekrar dene</button>
+                </div>
+              </div>
+              <div class="permissions-footer" id="permissions-more-footer" hidden>
+                <button class="button" id="permissions-more" type="button">Daha fazla göster</button>
+              </div>
+            </section>
+            <section class="permissions-panel permissions-detail" aria-labelledby="permissions-detail-title">
+              <div class="permissions-panel-head permissions-detail-head">
+                <div><h2 id="permissions-detail-title" tabindex="-1">Erişim yönetimi</h2><p class="muted" id="permissions-detail-caption" hidden></p></div>
+                <button class="button permissions-back" id="permissions-back" type="button" hidden>Listeye dön</button>
+              </div>
+              <div id="permissions-detail-content" aria-busy="false">
+                <div class="permissions-state" id="permissions-detail-empty">
+                  <p class="muted">İzinlerini incelemek için listeden bir yönetici seç.</p>
+                </div>
+                <div class="permissions-state" id="permissions-detail-loading" aria-hidden="true" hidden><div class="row-placeholder"></div><div class="row-placeholder"></div></div>
+                <div class="permissions-state" id="permissions-detail-error" hidden>
+                  <p class="error-text" role="alert">Yönetici bilgileri yüklenemedi.</p>
+                  <button class="button" id="permissions-detail-retry" type="button">Tekrar dene</button>
+                </div>
+                <form class="permissions-form" id="permissions-form" hidden>
+                  <div class="permissions-fields">
+                    <label for="permissions-name">Ad soyad</label>
+                    <input id="permissions-name" type="text" required maxlength="120" autocomplete="off" placeholder="Örn. Deniz Yılmaz">
+                    <div id="permissions-email-field" class="permissions-email-field" hidden>
+                      <label for="permissions-email">Gmail adresi</label>
+                      <input id="permissions-email" type="email" maxlength="254" autocomplete="off" placeholder="ornek@gmail.com" aria-describedby="permissions-google">
+                    </div>
+                  </div>
+                  <p class="muted permissions-google" id="permissions-google">Bu yönetici Hallet Yönetim’e eklenen Gmail adresiyle Google üzerinden giriş yapar.</p>
+                  <fieldset class="permissions-matrix">
+                    <legend>Menü izinleri</legend>
+                    <div id="permissions-matrix-items"></div>
+                  </fieldset>
+                  <p class="error-text" id="permissions-form-error" role="alert" hidden></p>
+                  <p class="permissions-success" id="permissions-note" role="status" hidden></p>
+                  <div class="permissions-actions">
+                    <button class="button primary" type="submit" id="permissions-save">Yetkileri kaydet</button>
+                    <button class="button" type="button" id="permissions-access" hidden>Yetkiyi geri al</button>
+                  </div>
+                </form>
+                <section class="permissions-history" aria-labelledby="permissions-history-title" id="permissions-history" hidden>
+                  <h3 id="permissions-history-title">Yetki geçmişi</h3>
+                  <ol id="permissions-history-items" role="list"></ol>
+                  <p class="muted" id="permissions-history-empty" hidden>Henüz işlem kaydı yok.</p>
+                </section>
+              </div>
+            </section>
+          </div>
+          <p class="sr-only" id="permissions-list-status" role="status"></p>
+          <dialog class="permissions-dialog" id="permissions-dialog" aria-labelledby="permissions-dialog-title" aria-describedby="permissions-dialog-text">
+            <h2 id="permissions-dialog-title"></h2>
+            <p class="muted" id="permissions-dialog-text"></p>
+            <p class="error-text" id="permissions-dialog-error" role="alert" hidden></p>
+            <div class="permissions-actions">
+              <button type="button" class="button" id="permissions-cancel" autofocus>Vazgeç</button>
+              <button type="button" class="button primary" id="permissions-confirm">Onayla</button>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="audit-workspace workspace-view" id="audit-view" aria-labelledby="audit-title" hidden>
+          <header class="audit-hero">
+            <div>
+              <h1 id="audit-title" tabindex="-1">İşlem geçmişi<span>.</span></h1>
+              <p>Yöneticilerin yaptığı değişiklikleri ve etkilenen kayıtları takip et.</p>
+            </div>
+            <div class="audit-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-history"></use></svg></div>
+          </header>
+
+          <form class="audit-filters" id="audit-filters" aria-labelledby="audit-filters-title">
+            <div class="audit-filters-heading">
+              <h2 id="audit-filters-title">Filtreler</h2>
+              <span class="audit-timezone">İstanbul saati</span>
+            </div>
+            <div class="audit-fields">
+              <div class="audit-field">
+                <label for="audit-actor">Yönetici</label>
+                <input id="audit-actor" type="search" maxlength="254" placeholder="Ad veya e-posta" autocomplete="off">
+              </div>
+              <div class="audit-field">
+                <label for="audit-business">İşletme</label>
+                <input id="audit-business" type="search" maxlength="160" placeholder="İşletme adı veya kısa adresi" autocomplete="off">
+              </div>
+              <div class="audit-field">
+                <label for="audit-type">İşlem türü</label>
+                <select id="audit-type"><option value="all">Tüm işlemler</option></select>
+              </div>
+              <div class="audit-field">
+                <label for="audit-scope">Kapsam</label>
+                <select id="audit-scope">
+                  <option value="all">Tüm kayıtlar</option>
+                  <option value="business">İşletme işlemleri</option>
+                  <option value="platform">Platform geneli</option>
+                </select>
+              </div>
+              <div class="audit-field">
+                <label for="audit-from">Başlangıç tarihi</label>
+                <input id="audit-from" type="date" min="1001-01-01" max="9998-12-31">
+              </div>
+              <div class="audit-field">
+                <label for="audit-to">Bitiş tarihi</label>
+                <input id="audit-to" type="date" min="1001-01-01" max="9998-12-31">
+              </div>
+              <div class="audit-filter-actions">
+                <button class="button primary" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"></use></svg> Filtrele</button>
+                <button class="button" type="button" id="audit-reset">Temizle</button>
+              </div>
+            </div>
+            <p class="error-text" id="audit-form-error" role="alert" hidden></p>
+          </form>
+
+          <section class="audit-results" aria-labelledby="audit-results-title" id="audit-results" aria-busy="false">
+            <header class="audit-results-heading">
+              <div>
+                <h2 id="audit-results-title" tabindex="-1">Yönetim kayıtları</h2>
+                <p id="audit-result-count" class="muted" hidden></p>
+              </div>
+              <div class="audit-results-actions">
+                <div class="audit-field audit-page-size">
+                  <label for="audit-limit">Sayfa başına kayıt</label>
+                  <select id="audit-limit">
+                    <option value="15">15</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                  </select>
+                </div>
+                <button class="button" type="button" id="audit-refresh"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-history"></use></svg> Yenile</button>
+                <a class="button audit-download" id="audit-download" role="link" aria-disabled="true" aria-describedby="audit-export-note" title="Uygulanan filtrelerle eşleşen tüm kayıtları indir"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/></svg> CSV indir</a>
+                <span class="sr-only" id="audit-export-note">Uygulanan filtrelerle eşleşen tüm sayfalardaki kayıtları indirir.</span>
+              </div>
+            </header>
+            <p class="error-text audit-export-error" id="audit-export-error" role="alert" hidden></p>
+            <div id="audit-loading" class="audit-loading" aria-hidden="true" hidden>
+              <div class="row-placeholder"></div><div class="row-placeholder"></div><div class="row-placeholder"></div>
+            </div>
+            <div class="audit-state" id="audit-empty" hidden>
+              <h3 id="audit-empty-title">İşlem kaydı yok</h3>
+              <p class="muted" id="audit-empty-message"></p>
+              <button class="button" type="button" id="audit-empty-reset" hidden>Filtreleri temizle</button>
+            </div>
+            <ol class="audit-events" id="audit-events" role="list"></ol>
+            <div class="audit-state" id="audit-error" hidden>
+              <p class="error-text" id="audit-error-message" role="alert"></p>
+              <button class="button" type="button" id="audit-retry">Tekrar dene</button>
+            </div>
+            <nav class="audit-footer" id="audit-footer" aria-label="İşlem geçmişi sayfaları" hidden>
+              <button class="button" type="button" id="audit-previous" aria-label="Önceki sayfa" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg> Önceki</button>
+              <span id="audit-page" class="audit-page" aria-current="page">Sayfa 1</span>
+              <button class="button" type="button" id="audit-next" aria-label="Sonraki sayfa" disabled>Sonraki <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-arrow"></use></svg></button>
+            </nav>
+          </section>
+          <p class="sr-only" id="audit-status" role="status"></p>
+        </section>
+
+        <section class="settings-workspace workspace-view" id="settings-view" aria-labelledby="settings-title" hidden>
+          <header class="settings-hero">
+            <div>
+              <h1 id="settings-title" tabindex="-1">Genel Ayarlar<span>.</span></h1>
+              <p>Platform bilgilerini ve ziyaretçilerin bakım sırasında ne göreceğini yönet.</p>
+            </div>
+            <span class="settings-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-settings"></use></svg></span>
+          </header>
+          <p class="settings-loading row-placeholder" id="settings-loading" aria-hidden="true"></p>
+          <div class="settings-state" id="settings-load-error" hidden>
+            <p class="error-text" id="settings-load-message" role="alert"></p>
+            <button class="button" type="button" id="settings-retry">Tekrar dene</button>
+          </div>
+          <div class="settings-state" id="settings-conflict" hidden>
+            <p class="error-text" role="alert">Ayarlar başka bir oturumda değişti. Yeniden düzenlemeden önce güncel ayarları yükle. Kaydedilmemiş değişiklikler silinir.</p>
+            <button class="button" type="button" id="settings-reload">Güncel ayarları yükle</button>
+          </div>
+          <div id="settings-content" hidden>
+            <div class="settings-meta">
+              <span class="settings-scope" id="settings-scope"></span>
+              <p class="muted" id="settings-updated"></p>
+            </div>
+            <div class="settings-grid">
+              <section class="settings-card" aria-labelledby="settings-profile-title">
+                <header class="settings-card-head">
+                  <span class="settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-business"></use></svg></span>
+                  <div><h2 id="settings-profile-title">Platform bilgileri</h2><p class="muted">Ana sayfada yer alan platform bilgileri.</p></div>
+                </header>
+                <form id="settings-profile-form">
+                  <fieldset id="settings-profile-fields">
+                    <legend class="sr-only">Platform bilgilerini düzenle</legend>
+                    <label for="settings-name">Platform adı</label>
+                    <input id="settings-name" name="name" placeholder="Hallet" maxlength="80" required>
+                    <label for="settings-description">Platform açıklaması <span class="muted">(isteğe bağlı)</span></label>
+                    <textarea id="settings-description" name="description" rows="3" maxlength="240" placeholder="İşletmeler için online randevu sistemi"></textarea>
+                    <label for="settings-support-email">Destek e-postası <span class="muted">(isteğe bağlı)</span></label>
+                    <input id="settings-support-email" name="supportEmail" type="email" maxlength="254" placeholder="destek@ornek.com">
+                    <p class="settings-form-feedback" id="settings-profile-feedback" role="status" hidden></p>
+                    <button class="button primary" type="submit" id="settings-profile-save">Platform bilgilerini kaydet</button>
+                  </fieldset>
+                </form>
+              </section>
+              <section class="settings-card" aria-labelledby="settings-maintenance-title">
+                <header class="settings-card-head">
+                  <span class="settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-shield"></use></svg></span>
+                  <div><h2 id="settings-maintenance-title">Bakım modu</h2><p class="muted">Bu ortamın ziyaretçilere açık olup olmadığını belirle.</p></div>
+                  <span class="settings-state-badge" id="settings-mode"></span>
+                </header>
+                <form id="settings-maintenance-form">
+                  <fieldset id="settings-maintenance-fields">
+                    <legend class="sr-only">Bakım modunu düzenle</legend>
+                    <label class="settings-toggle" for="settings-maintenance-enabled">
+                      <input id="settings-maintenance-enabled" name="maintenanceEnabled" type="checkbox" role="switch" aria-describedby="settings-maintenance-impact">
+                      <span>Elle bakım</span>
+                    </label>
+                    <p class="muted settings-impact" id="settings-maintenance-impact">Bakım sırasında müşteri, işletme ve personel ekranları geçici olarak kapanır. Hallet Yönetim açık kalır.</p>
+                    <label for="settings-maintenance-message">Bakım mesajı <span class="muted">(isteğe bağlı)</span></label>
+                    <textarea id="settings-maintenance-message" name="maintenanceMessage" rows="3" maxlength="500" placeholder="Kısa bir bakım yapıyoruz. Lütfen biraz sonra tekrar gel."></textarea>
+                    <div class="settings-preview">
+                      <p>Bakım sayfası önizlemesi</p>
+                      <strong>Sistem bakımda</strong>
+                      <span id="settings-preview-message"></span>
+                    </div>
+                    <p class="settings-form-feedback" id="settings-maintenance-feedback" role="status" hidden></p>
+                    <button class="button primary" type="submit" id="settings-maintenance-save">Bakım mesajını kaydet</button>
+                  </fieldset>
+                </form>
+              </section>
+              <section class="settings-card settings-schedule-card" aria-labelledby="settings-schedule-title">
+                <header class="settings-card-head">
+                  <span class="settings-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-calendar"></use></svg></span>
+                  <div><h2 id="settings-schedule-title">Planlı bakım</h2><p class="muted">Bakımın otomatik açılıp kapanacağı aralığı seç.</p></div>
+                  <span class="settings-state-badge settings-schedule-badge" id="settings-schedule-mode" role="status"></span>
+                </header>
+                <p id="settings-schedule-window" class="settings-schedule-window muted" hidden></p>
+                <form id="settings-schedule-form" aria-describedby="settings-schedule-timezone settings-schedule-impact">
+                  <fieldset id="settings-schedule-fields">
+                    <legend class="sr-only">Bakım zaman aralığı</legend>
+                    <p id="settings-schedule-timezone" class="settings-impact muted">Tarih ve saatler İstanbul saatine göre uygulanır.</p>
+                    <div class="settings-schedule-dates">
+                      <div><label for="settings-schedule-start">Başlangıç</label><input id="settings-schedule-start" type="datetime-local" name="startsAt" step="60" required></div>
+                      <div><label for="settings-schedule-end">Bitiş</label><input id="settings-schedule-end" type="datetime-local" name="endsAt" step="60" required></div>
+                    </div>
+                    <p id="settings-schedule-impact" class="settings-impact muted">Elle açılan bakım, plan bitse de sen kapatana kadar açık kalır.</p>
+                    <p class="settings-form-feedback" id="settings-schedule-feedback" role="status" hidden></p>
+                    <div class="settings-schedule-actions">
+                      <button class="button primary" type="submit" id="settings-schedule-save">Planı kaydet</button>
+                      <button class="button" type="button" id="settings-schedule-remove" hidden>Planı kaldır</button>
+                    </div>
+                  </fieldset>
+                </form>
+              </section>
+            </div>
+          </div>
+          <p class="sr-only" role="status" id="settings-status"></p>
+          <dialog class="settings-dialog" id="settings-confirm" aria-labelledby="settings-confirm-title" aria-describedby="settings-confirm-description">
+            <div class="settings-dialog-content">
+              <h2 id="settings-confirm-title"></h2>
+              <p class="muted" id="settings-confirm-description"></p>
+              <form method="dialog" class="settings-dialog-actions">
+                <button class="button" type="submit" value="cancel" autofocus>Vazgeç</button>
+                <button class="button primary" type="submit" value="confirm" id="settings-confirm-action"></button>
+              </form>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="levels-workspace workspace-view" id="levels-view" aria-labelledby="levels-title" hidden>
+          <header class="levels-hero">
+            <div><p class="section-kicker">Hallet Yönetim</p><h1 id="levels-title" tabindex="-1">Seviyeler<span>.</span></h1>
+              <p>Tamamlanan randevular ve aktif çalışma günleri puana dönüşür.</p></div>
+            <span class="levels-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h5v-5h5V8h8M17 4l4 4-4 4"/></svg></span>
+          </header>
+          <p class="sr-only" id="levels-status" role="status"></p>
+          <div id="levels-loading" class="levels-panel levels-loading" aria-busy="true" hidden><div class="row-placeholder"></div></div>
+          <div id="levels-load-error" class="levels-panel levels-message" hidden><p id="levels-load-message" role="alert"></p><button id="levels-load-retry" class="button" type="button">Tekrar dene</button></div>
+          <div id="levels-main" class="levels-main" hidden>
+            <section class="levels-panel" aria-labelledby="levels-config-title">
+              <header class="levels-head"><div><h2 id="levels-config-title">Puan kuralları</h2><p class="muted">İşletme ve personel kendi puanlarıyla ilerler. En az bir tamamlanan randevunun olduğu gün aktif sayılır. Yeni kurallar mevcut puanları yeniden hesaplar.</p></div><span id="levels-global-state" class="levels-badge"></span></header>
+              <form id="levels-config-form">
+                <fieldset id="levels-config-fields" class="levels-fields">
+                  <legend class="sr-only">Seviye sistemi ayarları</legend>
+                  <label class="levels-toggle"><input id="levels-global-enabled" type="checkbox" role="switch"><span>Platformda seviye sistemini aç</span></label>
+                  <div class="levels-rules" id="levels-rules"></div>
+                  <div class="levels-action"><button id="levels-config-save" class="button primary" type="submit">Kuralları kaydet</button></div>
+                </fieldset>
+              </form>
+              <div id="levels-config-conflict" class="levels-message" hidden><p>Ayarlar başka bir oturumda değişti.</p><button type="button" class="button" id="levels-config-reload">Güncel kuralları yükle</button></div>
+              <p id="levels-config-feedback" class="levels-feedback" role="status" hidden></p>
+            </section>
+            <section class="levels-panel" id="levels-badges-panel" aria-labelledby="levels-badges-title">
+              <header class="levels-head">
+                <div><h2 id="levels-badges-title" tabindex="-1">Personel seviye rozetleri</h2><p class="muted">Rozetin adını, görünümünü ve açıldığı seviyeyi belirle. Puan eşiği seçilen seviyeden gelir.</p></div>
+              </header>
+              <div class="levels-loading" id="levels-badges-loading" hidden><div class="row-placeholder" aria-hidden="true"></div><p class="sr-only" role="status">Rozetler yükleniyor.</p></div>
+              <div class="levels-message" id="levels-badges-error" hidden><p id="levels-badges-error-text" role="alert"></p><button class="button" type="button" id="levels-badges-retry">Rozetleri tekrar yükle</button></div>
+              <form id="levels-badges-form" hidden>
+                <fieldset class="levels-fields" id="levels-badges-fields">
+                  <legend class="sr-only">Personel rozetlerini düzenle</legend>
+                  <div class="levels-badge-editor-grid" id="levels-badge-editor"></div>
+                  <p class="muted" id="levels-badges-empty" hidden>Personel için düzenlenecek rozet bulunamadı.</p>
+                  <div class="levels-action"><button class="button primary" id="levels-badges-save" type="submit">Rozetleri kaydet</button></div>
+                </fieldset>
+              </form>
+              <div class="levels-message" id="levels-badges-conflict" hidden><p role="alert">Rozetler veya seviye kuralları başka bir oturumda değişti.</p><button class="button" type="button" id="levels-badges-reload">Güncel rozetleri yükle</button></div>
+              <p id="levels-badges-feedback" class="levels-feedback" role="status" hidden></p>
+            </section>
+            <section class="levels-panel" aria-labelledby="levels-businesses-title">
+              <header class="levels-head"><div><h2 id="levels-businesses-title">İşletmeler ve ekipler</h2><p class="muted">Bir işletme seçerek seviye durumunu ve ekip ilerlemesini incele.</p></div></header>
+              <form class="levels-search" id="levels-search-form"><label class="sr-only" for="levels-search">İşletme ara</label><input id="levels-search" type="search" maxlength="160" placeholder="İşletme adı veya bağlantısı"><button class="button" type="submit">Ara</button></form>
+              <ul id="levels-business-list" class="levels-business-list"></ul>
+              <div id="levels-list-error" class="levels-message" hidden><p id="levels-list-message" role="alert"></p><button id="levels-list-retry" class="button" type="button">Tekrar dene</button></div>
+              <p id="levels-list-empty" class="muted levels-list-empty" hidden>Eşleşen işletme bulunamadı.</p>
+              <button id="levels-more" class="button levels-more" type="button" hidden>Daha fazla göster</button>
+            </section>
+            <section class="levels-panel levels-detail" id="levels-detail" aria-labelledby="levels-detail-title" hidden>
+              <header class="levels-head"><div><h2 id="levels-detail-title" tabindex="-1">İşletme seviyesi</h2><p id="levels-detail-slug" class="muted"></p></div><div class="levels-detail-controls"><span id="levels-detail-state" class="levels-badge" hidden></span><button id="levels-detail-switch" type="button" class="button" hidden></button></div></header>
+              <div id="levels-detail-loading" class="levels-loading" aria-busy="true" hidden><div class="row-placeholder"></div></div>
+              <div id="levels-detail-error" class="levels-message" hidden><p id="levels-detail-message" role="alert"></p><button id="levels-detail-retry" class="button" type="button">Tekrar dene</button></div>
+              <div id="levels-detail-content" hidden>
+                <p id="levels-detail-note" class="muted levels-detail-note" hidden></p>
+                <div id="levels-business-score"></div>
+                <section class="levels-detail-section" aria-labelledby="levels-staff-title"><h3 id="levels-staff-title">Personel seviyeleri</h3><p class="muted levels-detail-note">Tamamlanan randevular ve aktif günler, çalışma hacmini gösterir.</p><ul id="levels-staff" class="levels-staff"></ul><p id="levels-staff-empty" class="muted" hidden>Bu işletmede personel kaydı yok.</p></section>
+                <section class="levels-detail-section" aria-labelledby="levels-adjust-title">
+                  <h3 id="levels-adjust-title">Puan düzeltmesi</h3>
+                  <form id="levels-adjust-form"><fieldset class="levels-fields" id="levels-adjust-fields"><legend class="sr-only">Puan düzeltmesini kaydet</legend>
+                    <div class="levels-adjust-fields">
+                      <label>Uygulanacak hesap<select id="levels-adjust-target"></select></label>
+                      <label>Puan farkı<input id="levels-adjust-points" type="number" min="-100000" max="100000" step="1" placeholder="Örn. -50 veya 100" required></label>
+                    </div>
+                    <label class="levels-reason">Gerekçe<textarea id="levels-adjust-reason" maxlength="180" rows="2" placeholder="Düzeltmenin nedenini yaz" required></textarea></label>
+                    <button id="levels-adjust-save" class="button primary" type="submit">Düzeltmeyi kaydet</button>
+                  </fieldset></form>
+                  <p id="levels-detail-feedback" class="levels-feedback" role="status" hidden></p>
+                  <button id="levels-detail-refresh" type="button" class="button levels-more" hidden>İşletme bilgilerini yenile</button>
+                  <h4 class="levels-history-title">Son düzeltmeler</h4><ul id="levels-history" class="levels-history"></ul><p id="levels-history-empty" class="muted" hidden>Henüz puan düzeltmesi yapılmadı.</p>
+                </section>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="workspace-view platform-market" id="market-view" aria-labelledby="market-title" hidden>
+          <header class="platform-market-hero">
+            <div><p class="section-kicker">Hallet Yönetim</p><h1 id="market-title" tabindex="-1">Market<span>.</span></h1><p>Kataloğu ve işletmelerin market kredilerini yönet.</p></div>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-market"></use></svg>
+          </header>
+          <div class="platform-market-grid">
+            <section class="platform-market-panel" aria-labelledby="market-products-title">
+              <header class="platform-market-head"><h2 id="market-products-title">Ürün kataloğu</h2><button class="button" type="button" id="market-catalog-reload">Yenile</button></header>
+              <p class="muted" id="market-catalog-state" role="status"></p>
+              <div id="market-product-results" aria-busy="false">
+                <div class="platform-market-list platform-market-catalog-loading loading-sheen" id="market-catalog-loading" aria-hidden="true" hidden>
+                  <div class="platform-market-row platform-market-placeholder">
+                    <span class="platform-market-identity"><span class="booking-sheen"></span><span class="booking-sheen"></span></span><span class="booking-sheen"></span>
+                  </div>
+                  <div class="platform-market-row platform-market-placeholder">
+                    <span class="platform-market-identity"><span class="booking-sheen"></span><span class="booking-sheen"></span></span><span class="booking-sheen"></span>
+                  </div>
+                  <div class="platform-market-row platform-market-placeholder">
+                    <span class="platform-market-identity"><span class="booking-sheen"></span><span class="booking-sheen"></span></span><span class="booking-sheen"></span>
+                  </div>
+                </div>
+                <ul class="platform-market-list" id="market-products" role="list"></ul>
+              </div>
+              <form id="market-product-form" class="platform-market-form">
+                <div class="platform-market-head"><h3 id="market-editor-title">Yeni ürün</h3><button type="button" class="button" id="market-new" hidden>Yeni ürün oluştur</button></div>
+                <div id="market-product-save-loading" class="platform-market-editor-loading" hidden>
+                  <p class="muted" id="market-product-save-progress" role="status" tabindex="-1">Ürün kaydediliyor…</p>
+                  <div class="platform-market-editor-shapes loading-sheen" aria-hidden="true">
+                    <div class="platform-market-pair">
+                      <span class="booking-sheen platform-market-editor-input"></span>
+                      <span class="booking-sheen platform-market-editor-input"></span>
+                    </div>
+                    <span class="booking-sheen platform-market-editor-input"></span>
+                    <span class="booking-sheen platform-market-editor-textarea"></span>
+                    <span class="booking-sheen platform-market-editor-preview"></span>
+                    <span class="booking-sheen platform-market-editor-extra"></span>
+                    <span class="booking-sheen platform-market-editor-action"></span>
+                  </div>
+                </div>
+                <fieldset id="market-product-fields">
+                  <legend class="sr-only">Ürün bilgileri</legend>
+                  <div class="platform-market-pair"><label>Ürün türü<select id="market-kind"><option value="badge">Koleksiyon rozeti</option><option value="theme">İşletme kartı teması</option><option value="limited">Sınırlı koleksiyon</option><option value="rental">Süreli vitrin</option></select></label><label>Kredi fiyatı<input id="market-price" type="number" min="1" max="1000000" step="1" placeholder="Örn. 75" required></label></div>
+                  <label>Ürün adı<input id="market-name" maxlength="80" placeholder="Örn. Bakır Makas" required></label>
+                  <label>Açıklama<textarea id="market-description" maxlength="240" rows="2" placeholder="Ürünün işletme kartına ne kattığını yaz"></textarea></label>
+                  <div id="market-art-fields" class="platform-market-pair">
+                    <label id="market-badge-field">Rozet görseli<select id="market-badge-style"><option value="copper">Bakır</option><option value="amethyst">Ametist</option><option value="crown">Taç</option></select></label>
+                    <label id="market-theme-field" hidden>Kart teması<select id="market-theme-style"><option value="ember">Köz</option><option value="plum">Erik moru</option><option value="forest">Orman</option></select></label>
+                  </div>
+                  <div id="market-preview"></div>
+                  <div id="market-date-fields" hidden>
+                    <p class="muted">Satış aralığı İstanbul saatine göre kaydedilir.</p>
+                    <div class="platform-market-pair"><label>Satış başlangıcı<input id="market-start" type="datetime-local" step="60"></label><label>Satış bitişi<input id="market-end" type="datetime-local" step="60"></label></div>
+                  </div>
+                  <fieldset id="market-rental-fields" hidden disabled>
+                    <legend>Süreli vitrin ayarları</legend>
+                    <label>Kiralama süresi<select id="market-rental-duration"><option value="week">1 hafta</option><option value="month">1 ay</option></select></label>
+                    <label class="platform-market-check"><input id="market-rental-scheduled" type="checkbox"> Başlangıç seçilebilir</label>
+                    <p class="platform-market-hint muted">İşletme sahibi bu görünümler arasından seçim yapar.</p>
+                    <p id="market-rental-edit-note" class="platform-market-hint muted" hidden>Değişiklikler yeni satın alımlarda geçerli olur.</p>
+                    <div id="market-rental-looks" class="platform-market-looks"></div>
+                    <button type="button" class="button" id="market-rental-add-look">Görünüm ekle</button>
+                  </fieldset>
+                  <label class="platform-market-check"><input id="market-enabled" type="checkbox" checked> Ürünü yayına al</label>
+                  <button type="submit" class="button primary" id="market-product-save">Ürünü oluştur</button>
+                </fieldset>
+                <p class="platform-market-feedback" id="market-product-feedback" role="status" hidden></p>
+              </form>
+            </section>
+            <section class="platform-market-panel" aria-labelledby="market-credits-title">
+              <header class="platform-market-head"><h2 id="market-credits-title">İşletme kredileri</h2></header>
+              <form class="platform-market-search" id="market-search-form"><label class="sr-only" for="market-search">İşletme adı veya bağlantısı</label><input id="market-search" type="search" maxlength="100" placeholder="İşletme adı veya bağlantısı"><button type="submit" class="button">Ara</button></form>
+              <p class="muted" id="market-business-state" role="status"></p>
+              <ul class="platform-market-list" id="market-businesses" role="list"></ul>
+              <button type="button" class="button" id="market-more" hidden>Daha fazla işletme</button>
+              <section id="market-credit-detail" class="platform-market-form" aria-labelledby="market-business-title" hidden>
+                <div class="platform-market-head"><h3 id="market-business-title" tabindex="-1"></h3><strong id="market-credit-balance"></strong></div>
+                <form id="market-credit-form"><fieldset id="market-credit-fields">
+                  <legend class="sr-only">Kredi düzeltmesi</legend>
+                  <label>Kredi değişimi<input id="market-delta" type="number" min="-1000000" max="1000000" step="1" placeholder="Örn. 100 veya -25" required></label>
+                  <label>İşlem gerekçesi<textarea id="market-reason" maxlength="180" rows="2" placeholder="Kredi değişikliğinin nedenini yaz" required></textarea></label>
+                  <button type="submit" class="button primary" id="market-credit-save">Krediyi güncelle</button>
+                </fieldset></form>
+                <p class="platform-market-feedback" id="market-credit-feedback" role="status" hidden></p>
+                <h4 id="market-rentals-title">Süreli vitrinler</h4>
+                <ul class="platform-market-list" id="market-rentals" role="list" aria-labelledby="market-rentals-title"></ul>
+                <h4>Son hareketler</h4><ul class="platform-market-list platform-market-history" id="market-history" role="list"></ul>
+              </section>
+              <p class="platform-market-feedback" id="market-detail-feedback" role="status" hidden></p>
+            </section>
+          </div>
+          <template id="market-preview-template">
+            <div class="platform-market-preview market-themed-card" role="group" aria-label="Görsel önizleme">
+              <span class="market-collectible"><span class="market-collectible-mark" aria-hidden="true"></span><span class="market-collectible-copy"><small data-preview-label>Koleksiyon</small><strong data-preview-badge-name></strong></span></span>
+              <span data-preview-card-name>İşletme kartı</span>
+            </div>
+          </template>
+          <template id="market-look-template">
+            <fieldset class="platform-market-look">
+              <legend></legend>
+              <label>Görünüm adı<input maxlength="60" required></label>
+              <div class="platform-market-pair">
+                <label>Rozet görseli<select data-look-art="badge"></select></label>
+                <label>Kart teması<select data-look-art="theme"></select></label>
+              </div>
+              <button type="button" class="button">Görünümü kaldır</button>
+            </fieldset>
+          </template>
+        </section>
+
+        <section class="workspace-view platform-service-gallery" id="service-gallery-view" aria-labelledby="service-gallery-title" hidden>
+          <header class="view-heading service-gallery-heading">
+            <div>
+              <h1 id="service-gallery-title" tabindex="-1">Fotoğraf galerisi<span>.</span></h1>
+              <p class="muted">İşletmelerin hizmetlerine ekleyebileceği ortak fotoğrafları yönet.</p>
+            </div>
+            <button class="button primary" id="service-gallery-add" type="button" hidden>Fotoğraf ekle</button>
+          </header>
+
+          <div class="service-gallery-catalog">
+            <p class="service-gallery-feedback" id="service-gallery-feedback" role="status"></p>
+            <details class="service-gallery-categories" id="service-gallery-categories" hidden>
+              <summary id="service-gallery-category-summary">Kategoriler</summary>
+              <div class="service-gallery-category-content">
+                <button class="button" id="service-gallery-category-add" type="button" hidden>Kategori ekle</button>
+                <p class="muted" id="service-gallery-category-empty" hidden>Henüz kategori yok.</p>
+                <p class="muted" id="service-gallery-category-hint" hidden>Bir kategoriyi kaldırmak için içindeki fotoğrafları düzenleyip başka bir kategoriye taşıyın. Yayında olmayan fotoğraflar da sayıya dahildir.</p>
+                <ul class="service-gallery-category-list" id="service-gallery-category-list" role="list"></ul>
+              </div>
+            </details>
+            <div class="service-gallery-toolbar" id="service-gallery-toolbar" hidden>
+              <div class="service-gallery-select">
+                <label for="service-gallery-category-filter">Kategori</label><select id="service-gallery-category-filter"></select>
+              </div>
+              <div class="service-gallery-select">
+                <label for="service-gallery-status-filter">Yayın durumu</label>
+                <select id="service-gallery-status-filter">
+                  <option value="">Tüm durumlar</option>
+                  <option value="published">Yayında</option>
+                  <option value="unpublished">Yayın dışı</option>
+                </select>
+              </div>
+              <button class="button" id="service-gallery-reset" type="button" hidden>Filtreleri temizle</button>
+            </div>
+            <p class="sr-only" id="service-gallery-status" role="status"></p>
+            <div class="service-gallery-grid service-gallery-skeleton loading-sheen" id="service-gallery-loading" aria-hidden="true" hidden>
+              <div class="service-gallery-placeholder">
+                <div class="service-gallery-placeholder-image"></div>
+                <div class="service-gallery-card-content">
+                  <span class="booking-sheen"></span>
+                  <span class="booking-sheen"></span>
+                  <span class="booking-sheen"></span>
+                </div>
+              </div>
+              <div class="service-gallery-placeholder">
+                <div class="service-gallery-placeholder-image"></div>
+                <div class="service-gallery-card-content">
+                  <span class="booking-sheen"></span>
+                  <span class="booking-sheen"></span>
+                  <span class="booking-sheen"></span>
+                </div>
+              </div>
+              <div class="service-gallery-placeholder">
+                <div class="service-gallery-placeholder-image"></div>
+                <div class="service-gallery-card-content">
+                  <span class="booking-sheen"></span>
+                  <span class="booking-sheen"></span>
+                  <span class="booking-sheen"></span>
+                </div>
+              </div>
+            </div>
+            <div class="section-state" id="service-gallery-error" hidden>
+              <p class="error-text" role="alert">Fotoğraf galerisi yüklenemedi.</p>
+              <button class="button" id="service-gallery-retry" type="button">Tekrar dene</button>
+            </div>
+            <div class="section-state" id="service-gallery-empty" hidden>
+              <p id="service-gallery-empty-message"></p>
+            </div>
+            <ul class="service-gallery-grid" id="service-gallery-list" role="list" hidden></ul>
+          </div>
+
+          <dialog class="service-gallery-dialog" id="service-gallery-category-dialog" aria-labelledby="service-gallery-category-title" aria-describedby="service-gallery-category-note">
+            <form id="service-gallery-category-form">
+              <h2 id="service-gallery-category-title"></h2>
+              <p id="service-gallery-category-note" hidden></p>
+              <label for="service-gallery-category-name" id="service-gallery-category-name-label">Kategori adı
+                <input id="service-gallery-category-name" type="text" required placeholder="Örn. Saç bakımı" aria-describedby="service-gallery-category-error">
+              </label>
+              <p class="error-text" id="service-gallery-category-error" role="alert"></p>
+              <div class="service-gallery-actions">
+                <button class="button" id="service-gallery-category-cancel" type="button">Vazgeç</button>
+                <button class="button primary" id="service-gallery-category-save" type="submit"></button>
+              </div>
+            </form>
+          </dialog>
+
+          <dialog class="service-gallery-dialog" id="service-gallery-editor" aria-labelledby="service-gallery-editor-title">
+            <form id="service-gallery-edit-form">
+              <h2 id="service-gallery-editor-title"></h2>
+              <fieldset id="service-gallery-edit-fields">
+                <legend class="sr-only">Fotoğraf bilgileri</legend>
+                <label for="service-gallery-name">Fotoğraf adı
+                  <input id="service-gallery-name" required autofocus placeholder="Örn. Klasik saç kesimi">
+                </label>
+                <div class="service-gallery-select">
+                  <label for="service-gallery-category">Kategori</label><select id="service-gallery-category" aria-describedby="service-gallery-edit-error" required></select>
+                </div>
+                <div class="service-gallery-upload" id="service-gallery-upload">
+                  <label for="service-gallery-file">Fotoğraf dosyası
+                    <input type="file" id="service-gallery-file" accept="image/png,image/jpeg,image/webp" aria-describedby="service-gallery-file-hint service-gallery-file-error">
+                  </label>
+                  <p class="muted" id="service-gallery-file-hint">PNG, JPEG veya WebP · En fazla 3 MB · En az 256 × 256 piksel. Her kenar en fazla 4096 piksel, toplam en fazla 12 megapiksel.</p>
+                  <p class="muted" id="service-gallery-file-status" role="status"></p>
+                  <p class="error-text" id="service-gallery-file-error" role="alert"></p>
+                  <div class="service-gallery-crop" id="service-gallery-crop" hidden>
+                    <canvas id="service-gallery-preview" width="256" height="256" role="img" aria-label="Kare kırpma önizlemesi"></canvas>
+                    <div class="service-gallery-crop-controls">
+                      <p class="muted">512 × 512 piksel kırpımı ayarla.</p>
+                      <label for="service-gallery-zoom">Yakınlaştırma<input type="range" id="service-gallery-zoom" min="0" max="100" step="1" value="0"></label>
+                      <label for="service-gallery-horizontal">Yatay konum<input type="range" id="service-gallery-horizontal" min="0" max="100" step="1" value="50"></label>
+                      <label for="service-gallery-vertical">Dikey konum<input type="range" id="service-gallery-vertical" min="0" max="100" step="1" value="50"></label>
+                    </div>
+                  </div>
+                  <label class="service-gallery-check" for="service-gallery-published">
+                    <input type="checkbox" id="service-gallery-published"> Fotoğrafı yayına al
+                  </label>
+                </div>
+              </fieldset>
+              <p class="error-text" id="service-gallery-edit-error" role="alert"></p>
+              <button class="button service-gallery-category-refresh" id="service-gallery-category-refresh" type="button" hidden>Kategorileri yeniden yükle</button>
+              <div class="service-gallery-actions">
+                <button class="button" id="service-gallery-edit-cancel" type="button">Vazgeç</button>
+                <button class="button primary" id="service-gallery-save" type="submit"></button>
+              </div>
+            </form>
+          </dialog>
+
+          <dialog class="service-gallery-dialog" id="service-gallery-publication" aria-labelledby="service-gallery-publication-title" aria-describedby="service-gallery-publication-note">
+            <form id="service-gallery-publication-form">
+              <h2 id="service-gallery-publication-title"></h2>
+              <p id="service-gallery-publication-note"></p>
+              <p class="error-text" id="service-gallery-publication-error" role="alert"></p>
+              <div class="service-gallery-actions">
+                <button class="button" id="service-gallery-publication-cancel" type="button" autofocus>Vazgeç</button>
+                <button class="button primary" id="service-gallery-publication-save" type="submit"></button>
+              </div>
+            </form>
+          </dialog>
+        </section>
+
+        <section class="planned-view workspace-view" id="access-empty-view" aria-labelledby="access-empty-title" hidden>
+          <div class="view-heading"><h1 id="access-empty-title" tabindex="-1">Menü erişimi yok<span>.</span></h1></div>
+          <div class="planned-card"><p class="muted">Hesabına menü erişimi eklenmesi için ana yöneticiyle iletişime geç.</p></div>
+        </section>
+
+        <section class="planned-view workspace-view" id="planned-view" aria-labelledby="planned-title" hidden>
+          <div class="view-heading">
+            <p class="section-kicker" id="planned-group"></p>
+            <h1 id="planned-title" tabindex="-1"></h1>
+          </div>
+          <div class="planned-card">
+            <svg class="planned-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-box"></use></svg>
+            <div>
+              <h2>Planlanan bölüm</h2>
+              <p class="muted" id="planned-description"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <dialog class="mobile-menu" id="mobile-menu" aria-labelledby="mobile-menu-title">
+        <div class="mobile-menu-shell">
+          <header class="mobile-menu-header">
+            <h2 id="mobile-menu-title">Hallet Yönetim</h2>
+            <button class="icon-button" id="menu-close" type="button" aria-label="Menüyü kapat" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-close"></use></svg></button>
+          </header>
+          <div class="mobile-menu-content" id="mobile-menu-content"></div>
+        </div>
+      </dialog>
+    </div>
+    <noscript><p class="section-state">Bu paneli kullanmak için JavaScript’i etkinleştirin.</p></noscript>
+  </main>
+</body>
+</html>

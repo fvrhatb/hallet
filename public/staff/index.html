@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ef">
+  <meta name="referrer" content="no-referrer">
+  <title>Personel paneli | hallet</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/staff/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/staff/account.css">
+  <link rel="stylesheet" href="/staff/login.css">
+  <link rel="stylesheet" href="/ui/transitions.css">
+  <link rel="stylesheet" href="/ui/announcement-feed.css">
+  <link rel="stylesheet" href="/ui/level-badges.css">
+  <link rel="stylesheet" href="/staff/levels.css">
+  <link rel="stylesheet" href="/ui/telegram.css">
+  <link rel="stylesheet" href="/reset/style.css">
+  <script defer src="/ui/motion.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/staff/account.js"></script>
+  <script defer src="/ui/announcement-feed.js"></script>
+  <script defer src="/ui/level-badges.js"></script>
+  <script defer src="/staff/levels.js"></script>
+  <script defer src="/ui/telegram.js"></script>
+  <script defer src="/ui/login-loading.js"></script>
+  <script defer src="/staff/screen.js"></script>
+  <script defer src="/reset/link.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Ana içeriğe geç</a>
+  <header class="site-bar wrap account-topbar staff-topbar">
+    <img class="logo" src="/brand/hallet-wordmark.png" width="102" height="29" alt="Hallet">
+    <a class="login-booking-link" data-login-route="booking" href="/"><span data-icon="calendar"></span>Randevu sayfası</a>
+    <div id="account-navigation" class="account-navigation" hidden></div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript><p>Personel panelini kullanmak için JavaScript’i etkinleştirin.</p></noscript>
+    <div id="staff-session-loading">
+      <script>
+        (() => {
+          const root = document.currentScript.parentElement;
+          const views = {'#ajanda':'agenda', '#seviyem':'levels', '#telegram':'telegram', '#duyurular':'agenda'};
+          let hasSession = false;
+          try {
+            const stored = JSON.parse(sessionStorage.getItem('hallet.staff.session'));
+            hasSession = typeof stored?.token === 'string' && typeof stored.slug === 'string';
+          } catch {}
+          const defaultView = location.pathname.split('/')[2] || hasSession ? 'agenda' : 'login';
+          function selectPanel() {
+            if (!root.hidden) root.dataset.openingView = views[location.hash] ?? defaultView;
+          }
+          selectPanel();
+          window.addEventListener('hashchange', selectPanel);
+          document.querySelector('.skip').addEventListener('click', event => {
+            event.preventDefault();
+            root.parentElement.focus();
+          });
+        })();
+      </script>
+      <p class="sr-only" role="status">Personel oturumu kontrol ediliyor.</p>
+      <div class="intro staff-session-intro loading-sheen" aria-hidden="true">
+        <div>
+          <span class="booking-sheen"></span>
+          <span class="booking-sheen"></span>
+        </div>
+      </div>
+      <div class="views staff-session-views loading-sheen" aria-hidden="true">
+        <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+      </div>
+      <div class="surface panel staff-session-agenda loading-sheen" data-staff-loading-view="agenda" aria-hidden="true">
+        <span class="booking-sheen"></span>
+        <span class="booking-sheen"></span>
+        <span class="booking-sheen"></span>
+      </div>
+      <div class="surface panel staff-session-panel" data-staff-loading-view="levels" aria-hidden="true">
+        <span class="booking-sheen staff-session-title"></span>
+        <div class="staff-level-skeleton loading-sheen" aria-hidden="true">
+          <div class="staff-level-skeleton-head">
+            <span class="booking-sheen"></span>
+            <span class="booking-sheen"></span>
+            <span class="booking-sheen"></span>
+          </div>
+          <span class="booking-sheen staff-level-skeleton-progress"></span>
+          <div class="staff-level-skeleton-metrics">
+            <span class="booking-sheen"></span>
+            <span class="booking-sheen"></span>
+            <span class="booking-sheen"></span>
+          </div>
+        </div>
+      </div>
+      <div class="surface panel staff-session-panel" data-staff-loading-view="telegram" aria-hidden="true">
+        <div class="staff-session-telegram-heading">
+          <span class="booking-sheen"></span>
+          <div><span class="booking-sheen staff-session-title"></span><span class="booking-sheen"></span></div>
+        </div>
+        <div class="telegram-skeleton telegram-skeleton-card telegram-card loading-sheen" aria-hidden="true">
+          <div class="telegram-account-heading"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="telegram-skeleton-description"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="telegram-actions"><span class="booking-sheen"></span></div>
+        </div>
+      </div>
+      <div class="login-layout" data-staff-loading-view="login" aria-hidden="true">
+        <div class="login-scene staff-session-login-scene loading-sheen"><span class="booking-sheen"></span></div>
+        <div class="login-card loading-sheen">
+          <span class="booking-sheen staff-session-title"></span>
+          <div class="login-loading-fields">
+            <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+            <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+            <div class="login-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          </div>
+          <span class="booking-sheen login-loading-action"></span>
+        </div>
+      </div>
+    </div>
+    <section class="login-layout" id="login" aria-labelledby="login-title" data-motion-page hidden>
+      <form id="login-form" class="login-card">
+        <header class="login-heading">
+          <span class="login-icon" data-icon="calendar"></span>
+          <h1 id="login-title" tabindex="-1">Personel girişi<span aria-hidden="true">.</span></h1>
+          <p>Ajandanıza erişmek için giriş yapın.</p>
+        </header>
+        <label class="field" id="slug-field" for="slug">
+          <span>Salon adresi</span>
+          <input id="slug" name="slug" type="text" placeholder="ornek-salon" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100" pattern="[a-z0-9]+(?:\-[a-z0-9]+)*" required>
+        </label>
+        <label class="field" for="email">
+          <span>E-posta</span>
+          <input id="email" name="email" type="email" autocomplete="username" maxlength="254" placeholder="ornek@eposta.com" required>
+        </label>
+        <div class="field">
+          <label for="password">Parola</label>
+          <div class="login-password">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" placeholder="Parolanızı girin" required>
+            <button id="password-toggle" type="button" aria-controls="password" aria-label="Parolayı göster" hidden></button>
+          </div>
+        </div>
+        <a class="reset-login-link" href="/sifre-sifirla?panel=staff" data-reset-panel="staff">Şifreni mi unuttun?</a>
+        <p class="notice error" id="login-message" role="alert"></p>
+        <button class="button primary login-submit" id="login-submit" type="submit">Giriş yap <span data-icon="arrow"></span></button>
+        <span class="login-divider">veya</span>
+        <div class="google-entry" id="google-entry"></div>
+        <a class="login-counterpart" data-login-route="counterpart" href="/isletme">İşletme girişine geç <span data-icon="next"></span></a>
+      </form>
+      <div class="login-scene">
+        <div class="login-scene-caption">
+          <p class="login-scene-title">Haftalık ajandanız<span aria-hidden="true">.</span></p>
+          <p>Size atanan randevular tek bir yerde.</p>
+        </div>
+      </div>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="intro" aria-labelledby="workspace-title">
+        <div>
+          <p id="business-name" class="business-name" hidden></p>
+          <h1 id="workspace-title" tabindex="-1">Personel paneli</h1>
+          <p class="staff-name" id="staff-name" hidden></p>
+        </div>
+        <span class="intro-art" data-icon="calendar" aria-hidden="true"></span>
+      </section>
+      <nav class="views" aria-label="Personel görünümleri">
+        <button class="view-button" data-staff-view="agenda" type="button" aria-controls="agenda" aria-current="page"><span data-icon="calendar"></span>Ajanda</button>
+        <button class="view-button" data-staff-view="levels" type="button" aria-controls="levels"><span data-icon="levels"></span>Seviyem</button>
+        <button class="view-button" data-staff-view="telegram" type="button" aria-controls="telegram"><span data-icon="telegram"></span>Telegram</button>
+      </nav>
+      <section class="surface panel" id="agenda" aria-labelledby="agenda-title">
+        <header class="panel-head">
+          <div>
+            <h2 id="agenda-title" tabindex="-1">Haftalık ajanda</h2>
+            <p class="muted" id="week-label"></p>
+          </div>
+          <div class="week-nav" aria-label="Ajanda haftası">
+            <button class="button secondary icon-button" id="previous-week" type="button" aria-label="Önceki hafta"><span data-icon="back"></span></button>
+            <button class="button secondary" id="current-week" type="button">Bu hafta</button>
+            <button class="button secondary icon-button" id="next-week" type="button" aria-label="Sonraki hafta"><span data-icon="next"></span></button>
+          </div>
+        </header>
+        <label class="field selector" id="agenda-branch-field" for="agenda-branch" hidden>
+          <span>Şube</span>
+          <select id="agenda-branch"></select>
+        </label>
+        <p id="agenda-status" class="sr-only" role="status"></p>
+        <div id="agenda-body"></div>
+      </section>
+      <section class="surface panel" id="levels" aria-labelledby="levels-title" hidden>
+        <h2 id="levels-title" tabindex="-1">Seviyem</h2>
+        <p class="sr-only" id="staff-level-status" role="status"></p>
+        <div class="staff-level-content" id="staff-level-content"></div>
+      </section>
+      <section class="surface panel telegram-panel" id="telegram" aria-labelledby="telegram-title" hidden>
+        <header class="telegram-heading">
+          <span class="telegram-icon" data-icon="telegram"></span>
+          <div><h2 id="telegram-title" tabindex="-1">Telegram</h2><p>Size ait bildirimler için kendi Telegram hesabınızı bağlayın.</p></div>
+        </header>
+        <div id="telegram-body"></div>
+      </section>
+    </div>
+    <template id="agenda-loading-template">
+      <div class="staff-agenda-skeleton loading-sheen" aria-hidden="true">
+        <div class="day">
+          <span class="staff-agenda-skeleton-date booking-sheen"></span>
+          <div class="appointments">
+            <div class="appointment">
+              <span class="appointment-time"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+              <span class="appointment-title"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+              <span class="appointment-phone booking-sheen"></span>
+              <span class="badge booking-sheen"></span>
+            </div>
+            <div class="appointment">
+              <span class="appointment-time"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+              <span class="appointment-title"><span class="booking-sheen"></span><span class="booking-sheen"></span></span>
+              <span class="appointment-phone booking-sheen"></span>
+              <span class="badge booking-sheen"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </main>
+</body>
+</html>

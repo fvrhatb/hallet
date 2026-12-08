@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f3ef">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Şifre sıfırlama | Hallet</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="/reset/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <script defer src="/reset/link.js"></script>
+  <script defer src="/reset/screen.js"></script>
+</head>
+<body class="reset-page">
+  <main class="reset-shell" data-reset-opening>
+    <div class="reset-intro loading-sheen" id="reset-intro-loading" aria-hidden="true">
+      <span class="reset-logo booking-sheen"></span>
+      <div class="reset-intro-copy">
+        <span class="booking-sheen reset-opening-panel"></span>
+        <span class="booking-sheen reset-opening-heading"></span>
+        <span class="booking-sheen reset-opening-heading"></span>
+      </div>
+      <ol class="reset-steps reset-steps-loading">
+        <li><span class="booking-sheen"></span></li>
+        <li><span class="booking-sheen"></span></li>
+        <li><span class="booking-sheen"></span></li>
+      </ol>
+    </div>
+    <header class="reset-intro" id="reset-intro">
+      <img class="reset-logo" src="/brand/hallet-wordmark.png" width="104" height="29" alt="Hallet">
+      <div class="reset-intro-copy">
+        <p class="reset-panel" id="panel-name"></p>
+        <h1>Şifreni mi unuttun?</h1>
+      </div>
+      <ol class="reset-steps" aria-label="Sıfırlama adımları" id="steps" hidden>
+        <li aria-current="step">E-posta</li>
+        <li>Yeni şifre</li>
+        <li>Tamamlandı</li>
+      </ol>
+    </header>
+
+    <div class="reset-card">
+      <noscript><p>Şifreni sıfırlamak için tarayıcında JavaScript’i etkinleştir.</p></noscript>
+      <div id="reset-loading" class="reset-loading loading-sheen">
+        <p id="reset-loading-status" role="status" tabindex="-1">Şifre sıfırlama yükleniyor…</p>
+        <div class="reset-loading-fields" aria-hidden="true">
+          <span class="booking-sheen reset-loading-title"></span>
+          <span class="booking-sheen reset-loading-copy"></span>
+          <div class="reset-loading-field"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="reset-loading-field reset-loading-extra"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="reset-loading-field reset-loading-confirm"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <span class="booking-sheen reset-loading-submit"></span>
+        </div>
+      </div>
+      <p id="reset-unavailable" role="alert" hidden>Şifre sıfırlama ekranı yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>
+      <section id="request-step" aria-labelledby="request-title" hidden>
+        <h2 id="request-title" tabindex="-1">Doğrulama kodu al</h2>
+        <p id="request-description">Hesabına kayıtlı e-posta adresini gir.</p>
+        <form id="request-form" class="reset-form" action="/api/v1/password-reset/request" method="post" novalidate>
+          <div class="reset-field">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="ornek@eposta.com" required>
+          </div>
+          <div class="reset-field" id="slug-field" hidden>
+            <label for="slug">İşletme adresi <span class="reset-optional">(isteğe bağlı)</span></label>
+            <input id="slug" name="slug" aria-describedby="slug-hint" placeholder="ornek-salon" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="100">
+            <p class="reset-hint" id="slug-hint">Panel adresinde işletme adının yer aldığı kısım.</p>
+          </div>
+          <p class="reset-error" id="request-error" role="alert"></p>
+          <button class="reset-primary" id="request-button" type="submit">Kod gönder</button>
+        </form>
+      </section>
+
+      <section id="confirm-step" aria-labelledby="confirm-title" hidden>
+        <h2 id="confirm-title" tabindex="-1">Yeni şifre belirle</h2>
+        <p>Bu e-postayla eşleşen bir hesap varsa kodu gönderdik. Gelen kutunu ve istenmeyen postaları kontrol et.</p>
+        <form id="confirm-form" class="reset-form" action="/api/v1/password-reset/confirm" method="post" novalidate>
+          <input id="reset-username" name="email" type="hidden" autocomplete="username">
+          <div class="reset-field">
+            <label for="code">Doğrulama kodu</label>
+            <input class="reset-code" id="code" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-describedby="code-hint" placeholder="000000" required>
+            <p class="reset-hint" id="code-hint">E-postadaki 6 haneli kodu gir.</p>
+          </div>
+          <div class="reset-field">
+            <label for="password">Yeni şifre</label>
+            <div class="reset-password">
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" aria-describedby="password-hint" placeholder="Yeni şifreni yaz" required>
+              <button class="reset-toggle" type="button" aria-controls="password" aria-label="Yeni şifreyi göster" data-show="Yeni şifreyi göster" data-hide="Yeni şifreyi gizle">Göster</button>
+            </div>
+            <p class="reset-hint" id="password-hint">En az 12 karakter kullan.</p>
+          </div>
+          <div class="reset-field">
+            <label for="password-repeat">Yeni şifreyi doğrula</label>
+            <div class="reset-password">
+              <input id="password-repeat" type="password" autocomplete="new-password" maxlength="256" placeholder="Yeni şifreni tekrar yaz" required>
+              <button class="reset-toggle" type="button" aria-controls="password-repeat" aria-label="Şifre tekrarını göster" data-show="Şifre tekrarını göster" data-hide="Şifre tekrarını gizle">Göster</button>
+            </div>
+          </div>
+          <p class="reset-error" id="confirm-error" role="alert"></p>
+          <button class="reset-primary" id="confirm-button" type="submit">Yeni şifreyi kaydet</button>
+        </form>
+        <div class="reset-actions">
+          <button class="reset-secondary" id="resend-button" type="button">Kodu yeniden gönder</button>
+          <button class="reset-secondary" id="edit-button" type="button">E-postayı değiştir</button>
+        </div>
+        <p class="reset-hint" id="status" role="status"></p>
+      </section>
+
+      <section id="success-step" aria-labelledby="success-title" hidden>
+        <span class="reset-check" aria-hidden="true">✓</span>
+        <h2 id="success-title" tabindex="-1">Şifren güncellendi</h2>
+        <p>Yeni şifrenle hesabına giriş yapabilirsin.</p>
+        <a class="reset-primary reset-return" href="/hesabim" id="login-link">Girişe dön</a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

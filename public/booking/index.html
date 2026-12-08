@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2f2">
+  <meta name="referrer" content="no-referrer">
+  <title>Randevu al | hallet</title>
+  <link rel="icon" href="/brand/hallet-favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/brand/hallet-apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="/booking/style.css">
+  <link rel="stylesheet" href="/booking/skeleton.css">
+  <link rel="stylesheet" href="/booking/campaigns.css">
+  <link rel="stylesheet" href="/booking/membership-badge.css">
+  <link rel="stylesheet" href="/ui/market.css">
+  <link rel="stylesheet" href="/booking/brand-theme.css">
+  <link rel="stylesheet" href="/ui/panel-shortcuts.css">
+  <link rel="stylesheet" href="/booking/account-menu.css">
+  <link rel="stylesheet" href="/booking/phone-field.css">
+  <link rel="stylesheet" href="/booking/phone-verify.css">
+  <link rel="stylesheet" href="/ui/transitions.css">
+  <link rel="stylesheet" href="/booking/badge-gallery.css">
+  <script defer src="/ui/motion.js"></script>
+  <script defer src="/ui/transitions.js"></script>
+  <script defer src="/booking/client.js"></script>
+  <script defer src="/ui/panel-shortcuts.js"></script>
+  <script defer src="/ui/profile-avatar.js"></script>
+  <script defer src="/booking/account-menu.js"></script>
+  <script defer src="/booking/phone-field.js"></script>
+  <script defer src="/booking/phone-verify.js"></script>
+  <script defer src="/booking/membership-levels.js"></script>
+  <script defer src="/booking/account-age-levels.js"></script>
+  <script defer src="/booking/membership-art.js"></script>
+  <script defer src="/booking/special-badges.js"></script>
+  <script defer src="/booking/badge-gallery.js"></script>
+  <script defer src="/booking/action-deadlines.js"></script>
+  <script defer src="/booking/service-art.js"></script>
+  <script defer src="/booking/screen.js"></script>
+</head>
+<body>
+  <a class="skip" href="#view-title">Randevu seçimine geç</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="booking-header" data-motion-page>
+    <div class="bar wrap">
+      <a href="/" aria-label="Hallet ana sayfa"><img class="brand" src="/brand/hallet-wordmark.png" width="104" height="29" alt=""></a>
+      <nav class="customer-menu" id="customer-menu" aria-label="Hesap"></nav>
+    </div>
+  </header>
+  <div role="status" id="status" class="sr-only">Randevu bilgileri yükleniyor.</div>
+  <main class="wrap board">
+    <script>
+      (() => {
+        const skip = document.querySelector('.skip');
+        const hasGuestBooking = () => new URLSearchParams(location.hash.slice(1)).has('r');
+        if (hasGuestBooking()) {
+          document.currentScript.parentElement.dataset.bookingView = 'detail';
+          skip.setAttribute('href', '#detail-loading-title');
+          document.getElementById('status').textContent = 'Randevu bilgileri yükleniyor.';
+        }
+        skip.addEventListener('click', event => {
+          if (!hasGuestBooking()) return;
+          const heading = document.getElementById(skip.hash.slice(1));
+          if (!heading) return;
+          event.preventDefault();
+          heading.focus();
+        });
+      })();
+    </script>
+    <div class="salon-side">
+      <div id="booking-loading-cover" aria-hidden="true">
+        <div class="hero booking-skeleton-cover">
+          <div><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+        </div>
+        <div class="summary booking-skeleton-summary">
+          <span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span>
+          <span class="booking-sheen"></span><span class="booking-sheen"></span>
+        </div>
+      </div>
+      <div class="salon-card" hidden>
+        <section class="hero market-themed-card" aria-labelledby="salon">
+          <div class="salon-mark" aria-hidden="true" hidden></div>
+          <div class="hero-copy">
+            <h1 id="salon">Hallet<span aria-hidden="true">.</span></h1>
+            <div class="hero-meta" hidden><span data-icon="pin"></span><span id="branch-label"></span></div>
+          </div>
+          <button class="photo-glass" id="salon-info" aria-label="Salon bilgileri" title="Salon bilgileri"><span data-icon="info"></span></button>
+        </section>
+        <div class="salon-awards" id="salon-awards" role="group" aria-labelledby="salon-awards-label" hidden>
+          <span id="salon-awards-label">Rozetler</span>
+          <div class="salon-awards-actions"></div>
+        </div>
+      </div>
+    </div>
+    <div id="flow" aria-busy="true">
+      <section class="manage salon-directory-skeleton loading-sheen" data-loading-panel="directory" aria-labelledby="directory-loading-title">
+        <h2 id="directory-loading-title" tabindex="-1">Salonlar</h2>
+        <div aria-hidden="true">
+          <div class="booking-link"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="booking-link"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="booking-link"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+        </div>
+      </section>
+      <section class="manage appointment-detail-skeleton loading-sheen" data-loading-panel="detail" aria-labelledby="detail-loading-title">
+        <h2 id="detail-loading-title" tabindex="-1">Randevu bilgileri</h2>
+        <span class="booking-sheen appointment-skeleton-meta" aria-hidden="true"></span>
+        <dl aria-hidden="true">
+          <div class="line"><dt>Hizmet</dt><dd><span class="booking-sheen"></span></dd></div>
+          <div class="line"><dt>Kuaför</dt><dd><span class="booking-sheen"></span></dd></div>
+          <div class="line"><dt>Tarih &amp; saat</dt><dd><span class="booking-sheen"></span><span class="booking-sheen appointment-skeleton-clock"></span></dd></div>
+          <div class="line"><dt>Süre</dt><dd><span class="booking-sheen"></span></dd></div>
+        </dl>
+        <div class="sum-total" aria-hidden="true"><span>Toplam</span><span class="booking-sheen appointment-skeleton-total"></span></div>
+      </section>
+      <section class="content booking-skeleton" data-loading-panel="booking">
+        <h2 class="sr-only" id="view-title" tabindex="-1">Randevu bilgileri yükleniyor</h2>
+        <div aria-hidden="true">
+          <div class="booking-skeleton-progress progress-head"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="booking-skeleton-steps steps"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="booking-skeleton-title booking-sheen"></div>
+          <div class="booking-skeleton-hint booking-sheen"></div>
+          <div class="booking-skeleton-branch"><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          <div class="choices">
+            <div class="booking-skeleton-choice"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+            <div class="booking-skeleton-choice"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+            <div class="booking-skeleton-choice"><span class="booking-sheen"></span><span class="booking-sheen"></span><span class="booking-sheen"></span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><span>hallet ile randevu</span></footer>
+  <dialog id="dialog" data-motion-dialog><div id="dialog-body"></div></dialog>
+  <noscript>Randevu almak için JavaScript’i etkinleştirin.</noscript>
+</body>
+</html>

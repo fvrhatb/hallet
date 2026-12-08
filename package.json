@@ -1,0 +1,28 @@
+{
+  "name": "hallet-randevu",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build:frontend": "node frontend/build.cjs",
+    "build:errors": "node frontend/build-error-pages.cjs",
+    "start": "node app.cjs",
+    "test": "node --test api/booking-mode-test.cjs api/campaign-booking-test.cjs api/campaign-core-test.cjs api/test.cjs api/account-test.cjs api/google-login-test.cjs api/customer-account-test.cjs api/customer-bookings-test.cjs api/customer-return-reminder-test.cjs api/phone-verification-test.cjs api/phone-routes-test.cjs api/appointment-notifications-test.cjs api/membership-test.cjs api/special-badges-test.cjs api/reports-test.cjs api/finance-test.cjs api/platform-admin-test.cjs api/platform-users-test.cjs api/plan-catalog-test.cjs api/platform-billing-test.cjs api/platform-notifications-test.cjs api/platform-announcements-test.cjs api/support-tickets-test.cjs api/support-mail-test.cjs api/platform-integrations-test.cjs api/integration-probes-test.cjs api/platform-system-status-test.cjs api/system-cron-test.cjs api/platform-badges-test.cjs api/platform-permissions-test.cjs api/platform-delegated-auth-test.cjs api/platform-audit-test.cjs api/platform-settings-test.cjs api/platform-settings-public-test.cjs api/platform-levels-test.cjs api/levels-scoring-test.cjs api/market-test.cjs api/custom-domains-test.cjs frontend/action-deadlines-test.cjs api/password-reset-test.cjs api/platform-password-reset-test.cjs api/http-errors-test.cjs api/availability-status-test.cjs api/plan-benefits-test.cjs api/admin-grants-test.cjs api/branch-owner-access-test.cjs api/business-signup-session-test.cjs api/owner-onboarding-test.cjs api/service-images-test.cjs api/telegram-test.cjs api/telegram-worker-test.cjs frontend/service-art-test.cjs",
+    "test:db": "node api/integration.cjs"
+  },
+  "dependencies": {
+    "google-auth-library": "10.9.1",
+    "luxon": "^3.7.2",
+    "mariadb": "3.5.5",
+    "nodemailer": "10.6.2",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "@fontsource/poppins": "^5.3.0",
+    "esbuild": "0.28.2",
+    "motion": "14.14.0",
+    "sass": "^1.108.2"
+  }
+}

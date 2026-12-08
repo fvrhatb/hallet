@@ -1,0 +1,123 @@
+.telegram-heading, .telegram-account-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.telegram-heading { margin-bottom: 24px; }
+.telegram-heading p, .telegram-description {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.telegram-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-radius: 14px;
+}
+.telegram-icon .icon { width: 23px; height: 23px; }
+.telegram-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.telegram-grid-owner { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.telegram-card {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.telegram-card :is(h3, legend) { letter-spacing: -.025em; }
+.telegram-account-heading { justify-content: space-between; }
+.telegram-card fieldset { margin-top: 18px; }
+.telegram-card legend { font-size: 15px; margin-bottom: 4px; }
+.telegram-setting { border-bottom: 1px solid var(--line); }
+.telegram-settings > .telegram-setting { margin-top: 8px; }
+.telegram-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.telegram-toggle:has(input:disabled) { color: var(--muted); cursor: default; }
+.telegram-toggle input {
+  appearance: none;
+  display: grid;
+  align-items: center;
+  width: 40px;
+  height: 24px;
+  margin: 0 2px 0 0;
+  padding: 3px;
+  color: white;
+  background: var(--muted);
+  border: 1px solid var(--muted);
+  border-radius: 20px;
+  cursor: inherit;
+}
+.telegram-toggle input::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.telegram-toggle input:checked { background: var(--accent); border-color: var(--accent); }
+.telegram-toggle input:checked::before { justify-self: end; }
+.telegram-toggle input:disabled { opacity: .55; }
+.telegram-policy {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.telegram-pair {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.telegram-pair .telegram-policy { margin-bottom: 0; }
+.telegram-pair a { color: white; text-decoration: none; }
+.telegram-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.telegram-card .notice:not(:empty) { margin-top: 12px; }
+.telegram-skeleton { display: grid; gap: 10px; }
+.telegram-skeleton > span {
+  display: block;
+  height: 44px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.telegram-skeleton > span:last-child { width: 72%; }
+.telegram-skeleton-card { gap: 14px; }
+.telegram-skeleton-card .telegram-account-heading .booking-sheen:first-child { width: min(52%, 154px); height: 18px; }
+.telegram-skeleton-card .telegram-account-heading .booking-sheen:last-child { width: min(28%, 92px); height: 23px; }
+.telegram-skeleton-description { display: grid; gap: 7px; }
+.telegram-skeleton-description .booking-sheen { width: min(95%, 370px); height: 11px; }
+.telegram-skeleton-description .booking-sheen:last-child { width: min(62%, 240px); }
+.telegram-skeleton-card .telegram-actions { margin-top: 4px; }
+.telegram-skeleton-card .telegram-actions .booking-sheen { width: min(56%, 150px); height: 42px; border-radius: 11px; }
+
+@media (max-width: 760px) {
+  .telegram-grid-owner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+  .telegram-toggle input { display: revert; appearance: auto; width: 20px; height: 20px; }
+  .telegram-toggle input::before { content: none; }
+}

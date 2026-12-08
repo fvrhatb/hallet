@@ -1,0 +1,221 @@
+.owner-market-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: clamp(17px,3vw,30px);
+  border: 1px solid #edcbbb;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 92% 0%, #ffdfc8, transparent 72%), #fdf1e8;
+}
+.owner-market-heading p { margin: 4px 0 0; color: #67463c; font-size: 14px; }
+.owner-market-wallet {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid #ead0c1;
+  border-radius: 12px;
+  background: #fff9f3;
+  color: #713722;
+}
+.owner-market-wallet div { display: grid; }
+.owner-market-wallet small { font-size: 11px; line-height: 1.35; }
+.owner-market-wallet strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+.owner-market-wallet .icon { width: 22px; height: 22px; }
+.owner-market-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 21px 0 10px; }
+.owner-market-toolbar .button { min-height: 39px; }
+.owner-market-catalog { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(9px,2vw,17px); align-items: start; }
+.owner-market-group { min-width: 0; }
+.owner-market-group h4 { margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px solid #efdfd4; font-size: 14px; font-weight: 650; }
+.owner-market-products, .owner-market-inventory-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.owner-market-rental-group { grid-column: 1 / -1; }
+.owner-market-rental-group .owner-market-products { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.owner-market-product {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #ebdcd2;
+  border-radius: 15px;
+  background: #fffaf6;
+  overflow-wrap: anywhere;
+}
+.owner-market-art {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 87px;
+  padding: 9px;
+  overflow: hidden;
+  border: 1px solid #eccdbd;
+  border-radius: 12px;
+  background: var(--market-tone, radial-gradient(ellipse at top right,#734532,transparent 85%), #2a1d20);
+}
+.owner-market-art .market-collectible { position: relative; z-index: 1; max-width: 100%; }
+.owner-market-art-card {
+  width: min(96px,85%);
+  height: 54px;
+  display: grid;
+  gap: 4px;
+  padding: 10px;
+  border: 1px solid #f8ddcdb5;
+  border-radius: 8px;
+  background: #1b121759;
+  box-shadow: 0 6px 16px #0004;
+  transform: rotate(-6deg);
+}
+.owner-market-art-card i { height: 3px; border-radius: 8px; background: #f6e3da; }
+.owner-market-art-card i:first-child { width: 25px; height: 10px; }
+.owner-market-art-card i:last-child { width: 60%; opacity: .7; }
+.owner-market-product-copy { display: grid; gap: 4px; padding: 10px 3px 8px; }
+.owner-market-product-copy h5 { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.35; }
+.owner-market-product-copy p { margin: 0; color: #614d45; font-size: 12px; }
+.owner-market-product-copy .owner-market-deadline { margin-top: 2px; color: #753d31; font-size: 11px; }
+.owner-market-product-copy .owner-market-duration { margin-top: 2px; color: #792f19; font-weight: 650; }
+.owner-market-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 3px 0;
+  border-top: 1px solid #eee0d6;
+}
+.owner-market-product-footer strong { color: #792f19; font-size: 13px; }
+.owner-market-product-footer button { min-height: 38px; padding-inline: 10px; }
+.owner-market-loading { border-radius: 15px; }
+.owner-market-loading .owner-market-art { background: #f1e1d7; border-color: #ebd9cd; }
+.owner-market-loading .owner-market-product-copy { gap: 7px; }
+.owner-market-loading .owner-market-product-copy .booking-sheen:first-child { width: 61%; height: 13px; }
+.owner-market-loading .owner-market-product-copy .booking-sheen:last-child { width: 83%; height: 10px; }
+.owner-market-loading .owner-market-product-footer .booking-sheen:first-child { width: min(42%, 72px); height: 11px; }
+.owner-market-loading .owner-market-product-footer .booking-sheen:last-child { width: min(49%, 99px); height: 38px; border-radius: 10px; }
+.owner-market-inventory { margin-top: 24px; padding-top: 14px; border-top: 1px solid #eee0d6; }
+.owner-market-inventory h3 { margin-bottom: 8px; }
+.owner-market-inventory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 13px;
+  padding: 9px 11px;
+  border: 1px solid #ebdcd2;
+  border-radius: 12px;
+  background: #fffaf6;
+  overflow-wrap: anywhere;
+}
+.owner-market-inventory-name { display: grid; }
+.owner-market-inventory-name small { color: #664d42; }
+.owner-market-inventory-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.owner-market-inventory-controls button { min-height: 37px; }
+.owner-market-active { padding: 3px 7px; border-radius: 12px; background: #e3f0e6; color: #325641; }
+.owner-market-rental-row { gap: 9px 13px; }
+.owner-market-rental-name { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+.owner-market-rental-dates { display: flex; flex-wrap: wrap; gap: 2px 12px; color: #664d42; }
+.owner-market-rental-dates p { margin: 0; font-size: 12px; }
+.owner-market-rental-dates time { font-variant-numeric: tabular-nums; }
+.owner-market-rental-state { padding: 2px 7px; border-radius: 12px; background: #eee6df; font-size: 11px; }
+.owner-market-rental-state[data-status='active'] { background: #e3f0e6; color: #325641; }
+.owner-market-rental-state[data-status='scheduled'] { background: #f7e4d1; color: #703717; }
+.owner-market-rental-note { margin: 0 0 8px; color: #664d42; font-size: 12px; }
+.owner-market-feedback { margin: 8px 0; color: #325641; font-size: 13px; }
+.owner-market-feedback.is-error { color: #8a2d1f; }
+.owner-market-empty { margin: 10px 0 0; padding: 10px 12px; border: 1px dashed #e0c8b8; border-radius: 12px; color: #634b41; font-size: 13px; }
+.owner-market-empty button { margin-top: 6px; }
+.owner-market-dialog {
+  width: min(465px,calc(100% - 22px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: 1px solid #ebcbb9;
+  border-radius: 18px;
+  color: var(--ink);
+  background: #fffaf6;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.owner-market-dialog::backdrop { background: #2c1c1877; }
+.owner-market-dialog-inner { padding: clamp(12px,3vw,24px); }
+.owner-market-dialog h3, .owner-market-dialog p { overflow-wrap: anywhere; }
+.owner-market-dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.owner-market-options:not(:empty) { display: grid; gap: 9px; margin-top: 12px; }
+.owner-market-options .owner-market-rental-note { margin: 0; }
+.owner-market-field { display: grid; gap: 4px; min-width: 0; }
+.owner-market-field[hidden] { display: none; }
+.owner-market-field label { color: #513628; font-size: 13px; font-weight: 650; }
+.owner-market-field :is(input,select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid #ab8671;
+  border-radius: 9px;
+  background: #fffdfb;
+  color: #513628;
+  font: inherit;
+}
+.owner-market :is(button,input,select):focus-visible { outline: 2px solid #903516; outline-offset: 3px; }
+.owner-market-checkout { margin-top: 11px; color: #604236; font-size: 13px; }
+.owner-market-preview { margin-top: 14px; }
+.owner-market-preview-loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: clamp(148px,32vw,230px);
+  margin-top: 14px;
+  padding: clamp(12px,3vw,21px);
+  border: 1px solid #ead4c9;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#fbefe6,#f1ddd1);
+}
+.owner-market-preview-loading .booking-sheen { background: #e9d1c4; }
+.owner-market-preview-loading-mark { width: min(37%, 100px); height: 32px; border-radius: 9px; }
+.owner-market-preview-loading-copy { display: grid; gap: 9px; }
+.owner-market-preview-loading-copy .booking-sheen:first-child { width: min(77%, 236px); height: 20px; }
+.owner-market-preview-loading-copy .booking-sheen:last-child { width: min(58%, 176px); height: 10px; }
+.owner-market-card-preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-content: end;
+  gap: 10px;
+  min-height: clamp(148px,32vw,230px);
+  padding: clamp(12px,3vw,21px);
+  overflow: hidden;
+  border: 1px solid #654f48;
+  border-radius: 16px;
+  background: var(--market-tone, radial-gradient(ellipse at 95% 10%,#643b2d,transparent 76%), #291d22);
+  color: #fff7ef;
+}
+.owner-market-preview:has(.owner-market-preview-awards) .owner-market-card-preview { border-radius: 16px 16px 0 0; }
+.owner-market-preview-awards {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 44px; padding: 0 13px; border: 1px solid #e4d9d1; border-top: 0;
+  border-radius: 0 0 16px 16px; background: #fffcfa; color: #654d40; font-size: 12px; font-weight: 600;
+}
+.owner-market-preview-awards .owner-market-preview-medal { padding: 0; border: 0; background: transparent; }
+.owner-market-preview-medal .market-collectible-mark { width: 24px; height: 24px; flex-basis: 24px; }
+.owner-market-preview-medal .market-collectible-mark::after { font-size: 12px; }
+.owner-market-card-image { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.owner-market-card-preview:has(.owner-market-card-image)::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: var(--market-overlay,linear-gradient(transparent 4%,#1c121bab 52%,#1c121bf2));
+}
+.owner-market-card-logo { align-self: start; width: min(105px,48%); max-height: 65px; object-fit: contain; object-position: left center; }
+.owner-market-card-copy { display: grid; align-self: end; grid-row: 2; gap: 3px; }
+.owner-market-card-copy > strong { font-size: clamp(19px,5vw,30px); line-height: 1.2; }
+.owner-market-card-copy > small { font-size: 11px; }
+.owner-market-card-copy :is(strong,small) { overflow-wrap: anywhere; }
+@media (max-width: 730px) {
+  .owner-market-catalog, .owner-market-rental-group .owner-market-products { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 490px) {
+  .owner-market-catalog, .owner-market-rental-group .owner-market-products { grid-template-columns: minmax(0,1fr); }
+}

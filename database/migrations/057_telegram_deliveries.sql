@@ -1,0 +1,21 @@
+CREATE TABLE telegram_deliveries (
+    environment_scope VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    event_key VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    business_id BIGINT UNSIGNED NOT NULL,
+    branch_id BIGINT UNSIGNED NOT NULL,
+    membership_id BIGINT UNSIGNED NOT NULL,
+    status ENUM('pending','processing','sent','unknown','failed','cancelled') NOT NULL DEFAULT 'pending',
+    attempts INT UNSIGNED NOT NULL DEFAULT 0,
+    available_at_utc DATETIME(6) NOT NULL,
+    expires_at_utc DATETIME(6) NOT NULL,
+    lease_until_utc DATETIME(6) NULL,
+    lease_token BINARY(16) NULL,
+    last_error_code VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
+    sent_at_utc DATETIME(6) NULL,
+    created_at_utc DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
+    PRIMARY KEY (environment_scope,event_key,membership_id),
+    KEY ix_telegram_delivery_due (environment_scope,status,available_at_utc),
+    KEY ix_telegram_delivery_lease (environment_scope,status,lease_until_utc),
+    CONSTRAINT fk_telegram_delivery_member FOREIGN KEY (business_id,membership_id) REFERENCES memberships (business_id,id) ON DELETE CASCADE,
+    CONSTRAINT fk_telegram_delivery_branch FOREIGN KEY (business_id,branch_id) REFERENCES branches (business_id,id) ON DELETE CASCADE
+) ENGINE=InnoDB;

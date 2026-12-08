@@ -1,0 +1,192 @@
+.renewal-metric-link { min-height: 44px; }
+
+.subscriptions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(17px, 3vw, 34px) clamp(16px, 3.2vw, 38px);
+  border: 1px solid #fff;
+  border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(110deg, #fffdfc 32%, #fff3ec 68%, #ffdbcc);
+  box-shadow: var(--shadow);
+}
+
+.subscriptions-header h1 { font-size: clamp(34px, 4.3vw, 58px); }
+.subscriptions-header .muted { margin-top: 10px; }
+.subscriptions-header-icon {
+  flex: none;
+  width: clamp(42px, 6.3vw, 76px);
+  height: clamp(42px, 6.3vw, 76px);
+  padding: clamp(9px, 1.35vw, 16px);
+  border: 1px solid #fff;
+  border-radius: 23%;
+  background: linear-gradient(145deg, #fff8f0, #ffccba);
+  color: var(--accent);
+  box-shadow: 0 9px 19px #a1382024, inset 0 1px 0 #fff;
+  transform: rotate(-8deg);
+}
+
+.subscription-controls { margin-block: 22px 17px; }
+.subscription-summary-heading,
+.subscription-directory-header,
+.subscription-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+}
+.subscription-summary-heading { margin-bottom: 10px; }
+.subscription-summary-heading h2, .subscription-directory h2 { font-size: 20px; }
+.subscription-filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.subscription-filters button {
+  min-width: 0;
+  padding: 9px 11px 10px;
+  border: 1px solid #fff;
+  border-radius: 14px;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.subscription-filters button:hover { border-color: var(--control-border); }
+.subscription-filters button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: var(--shadow), inset 0 2px var(--accent);
+  color: var(--accent);
+}
+.subscription-filters span { display: block; font-size: 12px; font-weight: 600; }
+.subscription-filters strong {
+  display: block;
+  min-height: 24px;
+  margin-top: 5px;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.subscription-filters strong:empty { width: 25px; min-height: 20px; border-radius: 5px; background: #eadfd9; }
+
+.subscription-directory {
+  min-width: 0;
+  border: 1px solid #fff;
+  border-radius: var(--radius);
+  background: var(--glass);
+  box-shadow: var(--shadow);
+}
+.subscription-directory-header { padding: 16px 20px; }
+.subscription-directory-title p { margin-top: 4px; font-size: 12px; }
+.subscription-toolbar { flex: 1 1 auto; justify-content: flex-end; }
+.subscription-toolbar .search { width: min(100%, 320px); }
+.subscription-window { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.subscriptions select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.subscription-list { margin: 0; padding: 0; list-style: none; }
+.subscription-row { padding: 13px 20px; border-top: 1px solid var(--line); }
+.subscription-row:focus-within { background: #fffaf6; }
+.subscription-row-overview {
+  display: grid;
+  grid-template-columns: minmax(100px, .9fr) minmax(0, 2.8fr) minmax(106px, auto);
+  align-items: center;
+  gap: 12px 16px;
+}
+.subscription-identity { min-width: 0; overflow-wrap: anywhere; }
+.subscription-business-link { display: flex; align-items: center; width: fit-content; min-height: 44px; line-height: 1.25; }
+.subscription-slug { display: block; margin-top: -5px; font-size: 11px; }
+.subscription-business-inactive { margin-top: 5px; }
+.subscription-facts {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.03fr) minmax(0, 1.75fr);
+  align-items: start;
+  gap: 8px 11px;
+}
+.subscription-facts > div, .subscription-renewal-terms > div { min-width: 0; overflow-wrap: anywhere; }
+.subscription-facts dt, .subscription-renewal-terms dt { margin-bottom: 3px; color: var(--muted); font-size: 11px; font-weight: 600; }
+.subscription-facts dd { font-size: 13px; }
+.subscription-facts small { display: block; margin-top: 3px; font-size: 11px; }
+.subscription-facts .subscription-next { margin-top: 6px; color: #714515; }
+.subscription-next strong { display: block; }
+.subscription-gap-link { font-size: 11px; }
+.subscription-row .badge-due { background: #ffead1; color: #713f0c; }
+.subscription-row .badge-ended { background: #fbe9e3; color: #853926; }
+.subscription-extend { padding-inline: 10px; font-size: 12px; }
+.subscription-row-actions { justify-self: end; }
+.subscription-state, .subscription-footer { border-top: 1px solid var(--line); }
+.subscription-footer { padding: 10px 20px; }
+
+.subscription-renewal {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(90px, 1fr);
+  align-items: end;
+  gap: 10px 16px;
+  margin-top: 9px;
+  padding: 14px;
+  border: 1px solid #e7c9bb;
+  border-radius: 14px;
+  background: #fff4ee;
+}
+.subscription-renewal h3 { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.subscription-renewal h3, .subscription-renewal-hint, .subscription-renewal-actions, .subscription-renewal-error { grid-column: 1 / -1; }
+.subscription-renewal-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 13px; }
+.subscription-renewal-terms dd { font-size: 13px; font-weight: 600; }
+.subscription-renewal-duration { display: grid; gap: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.subscription-renewal-hint { font-size: 12px; }
+.subscription-renewal-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.subscription-notice:not(:empty) {
+  margin: 0 20px 14px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.subscription-notice-success { background: #e1f2e7; color: #245637; }
+.subscription-notice-warning { background: #fff0d8; color: #714515; }
+
+@media (max-width: 1150px) {
+  .subscription-row-overview { grid-template-columns: minmax(97px, .8fr) minmax(0, 2.5fr) minmax(106px, auto); column-gap: 10px; }
+}
+
+@media (max-width: 760px) {
+  .subscription-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .subscription-directory-header, .subscription-row, .subscription-footer, .subscription-state { padding-inline: 14px; }
+  .subscription-toolbar { justify-content: flex-start; }
+  .subscription-row-overview { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; }
+  .subscription-facts { grid-column: 1 / -1; grid-row: 2; }
+  .subscription-notice:not(:empty) { margin-inline: 14px; }
+}
+
+@media (max-width: 430px) {
+  .subscriptions-header { align-items: flex-start; }
+  .subscriptions-header-icon { margin-top: 4px; }
+  .subscription-toolbar .search { width: 100%; }
+  .subscription-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .subscription-facts > :last-child { grid-column: 1 / -1; }
+  .subscription-renewal { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 365px) {
+  .subscription-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .subscriptions-header, .subscription-directory, .subscription-filters button { background: var(--surface); }
+}
+
+@media (forced-colors: active) {
+  .subscriptions-header-icon { display: none; }
+  .subscription-filters button { border-color: ButtonText; }
+  .subscription-filters button[aria-pressed='true'] { border-color: Highlight; outline: 1px solid Highlight; }
+  .subscription-notice:not(:empty), .subscription-row .badge { border: 1px solid currentColor; }
+}

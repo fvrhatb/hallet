@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.p12
+*.sql.gz
+*.zip
+*.bak
+.playwright-cli/
+coverage/

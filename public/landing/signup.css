@@ -1,0 +1,198 @@
+.signup-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 96% 2%, #f6c8b498, transparent 41%),
+    radial-gradient(ellipse at 4% 91%, #f6d3c46e, transparent 32%),
+    #f4f1ee;
+}
+.signup-header { grid-template-columns: minmax(0, 1fr) auto; min-height: 69px; padding-top: 0; }
+.signup-page {
+  --signup-padding: clamp(22px, 3.8vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(265px, .78fr) minmax(0, 1.42fr);
+  align-items: start;
+  width: min(1090px, calc(100% - 64px));
+  gap: clamp(24px, 4.4vw, 64px);
+  margin-inline: auto;
+  padding-block: clamp(34px, 7vh, 85px) 42px;
+}
+.signup-intro { padding: clamp(14px, 2.5vw, 32px) 0 0; min-width: 0; }
+.signup-intro h1 {
+  max-width: 10ch;
+  color: #261b17;
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1.01;
+  letter-spacing: -.077em;
+  text-wrap: balance;
+}
+.signup-intro h1 span, .signup-success h2 span { color: var(--hot); }
+.signup-intro > p { max-width: 34ch; margin-top: 15px; color: var(--muted); font-size: 14px; text-wrap: pretty; }
+.signup-plan {
+  margin-top: 25px;
+  padding: 16px 18px;
+  border: 1px solid #e8c2af;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at right top, #ffd8c4, transparent 78%), #fff7f0;
+  box-shadow: 0 24px 35px -32px #87472879, inset 0 1px #fff;
+  font-size: 13px;
+}
+.signup-plan-top, .signup-plan-main { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; }
+.signup-plan-top > p { font-size: 12px; color: #704636; }
+.signup-plan-main { margin-block: 7px 1px; }
+.signup-plan-main strong { font-size: clamp(18px, 2vw, 23px); letter-spacing: -.045em; line-height: 1.25; }
+#signup-plan-price { color: #932e17; font-weight: 600; }
+#signup-plan-limits { color: var(--muted); }
+.signup-plan-features { margin-top: 10px; border-top: 1px solid #e9cdbf; }
+.signup-plan-features summary { display: list-item; width: fit-content; min-height: 36px; padding-top: 8px; cursor: pointer; color: #712e19; font-weight: 600; }
+.signup-plan-features summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+.signup-plan-features ul { margin: 4px 0 2px; padding-inline-start: 20px; }
+.signup-plan-top a, .signup-link { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0; border: 0; background: transparent; color: #8e2c18; font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.signup-plan-top a:hover, .signup-link:hover { color: #5e1b0d; }
+
+.signup-workspace {
+  overflow: clip;
+  min-width: 0;
+  border: 1px solid #fff9f5;
+  border-radius: 28px;
+  background: #fffdfbf5;
+  box-shadow: 0 25px 64px -44px #6c4137, 0 5px 15px #42251709, inset 0 0 0 1px #e6d7cf50;
+}
+.signup-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(5px, 1.5vw, 14px);
+  margin: 0;
+  padding: 20px var(--signup-padding) 16px;
+  border-bottom: 1px solid #efe4dc;
+  background: #fff8f3;
+  list-style: none;
+}
+.signup-progress li { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; padding-bottom: 8px; border-bottom: 2px solid #e7dad1; color: #674f44; font-size: 12px; line-height: 1.2; }
+.signup-step-number { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 9px; background: #f1e7df; font-weight: 600; }
+.signup-progress li[aria-current=step] { border-color: #bf381e; color: #9b2d17; font-weight: 600; }
+.signup-progress [aria-current=step] .signup-step-number { background: #b53016; color: #fffaf7; box-shadow: 0 4px 10px #a8341929; }
+.signup-progress .signup-step-done { border-color: #e5a68f; color: #904430; }
+.signup-step-done .signup-step-number { color: #993719; background: #ffe3d3; }
+
+.signup-form { display: grid; gap: 16px; padding: clamp(24px, 3vw, 35px) var(--signup-padding) var(--signup-padding); }
+.signup-body:has(noscript .signup-unavailable) :is([data-signup-loader], #signup-loading-status) { display: none; }
+.signup-intro-loading-title { display: grid; gap: clamp(6px, 1vw, 10px); }
+.signup-intro-loading-title .booking-sheen { height: clamp(34px, 3.7vw, 54px); width: min(84%, 272px); border-radius: 11px; }
+.signup-intro-loading-title .booking-sheen:nth-child(2) { width: min(96%, 318px); }
+.signup-intro-loading-title .booking-sheen:last-child { width: min(69%, 216px); background: #efd8cc; }
+.signup-intro-loading-copy { display: grid; gap: 7px; margin-top: 15px; }
+.signup-intro-loading-copy .booking-sheen { width: min(90%, 302px); height: 11px; }
+.signup-intro-loading-copy .booking-sheen:last-child { width: min(67%, 230px); }
+.signup-plan-loading { display: grid; gap: 6px; }
+.signup-plan-loading :is(.signup-plan-top, .signup-plan-main) { align-items: center; }
+.signup-plan-loading .signup-plan-top { min-height: 32px; }
+.signup-plan-loading .signup-plan-top .booking-sheen { width: min(35%, 100px); height: 12px; }
+.signup-plan-loading .signup-plan-main .booking-sheen { width: min(54%, 144px); height: 21px; }
+.signup-plan-loading .signup-plan-main .booking-sheen:last-child { width: min(34%, 84px); height: 15px; }
+.signup-plan-loading-limits { width: min(76%, 196px); height: 12px; }
+#signup-progress-loading li { flex-wrap: nowrap; }
+#signup-progress-loading .signup-step-number { flex: none; }
+#signup-progress-loading .booking-sheen:not(.signup-step-number) { width: min(52%, 67px); height: 12px; }
+#signup-progress-loading li:first-child { border-color: #e5a68f; }
+#signup-progress-loading li:first-child .signup-step-number { background-color: #eed0c0; }
+.signup-form-loading .signup-step-heading .booking-sheen:first-child { width: min(75%, 230px); height: clamp(30px, 3.2vw, 42px); }
+.signup-form-loading .signup-step-heading .booking-sheen:last-child { width: min(88%, 308px); height: 12px; margin-top: 7px; }
+.signup-form-loading .signup-fields { padding-top: 4px; }
+.signup-loading-action { width: min(50%, 140px); height: 47px; border-radius: 11px; }
+@media (min-width: 521px) {
+  .signup-form .login-loading-fields:has(.login-loading-field:nth-child(3):not([hidden])) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+  .signup-form .login-loading-fields > :is(.login-loading-field:nth-child(3), .login-loading-action) { grid-column: 1 / -1; }
+}
+.signup-step { display: grid; gap: 20px; min-width: 0; }
+.signup-step-heading h2, .signup-success h2 { font-size: clamp(29px, 3.2vw, 42px); line-height: 1.12; letter-spacing: -.062em; }
+.signup-step-heading h2:focus, .signup-success h2:focus { outline: none; }
+.signup-step-heading p, .signup-success p { margin-top: 7px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.signup-fields, .signup-extra-branch { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+.signup-field-wide { grid-column: 1 / -1; }
+.signup-form label, .signup-field { display: grid; min-width: 0; gap: 5px; font-size: 13px; font-weight: 600; }
+.signup-form input {
+  min-width: 0;
+  width: 100%;
+  min-height: 49px;
+  padding: 9px 12px;
+  border: 1px solid #b8a59b;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font: 400 16px/1.4 Poppins, sans-serif;
+}
+.signup-form input::placeholder { color: #71625a; opacity: 1; }
+.signup-form input:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.signup-input-addon { display: flex; align-items: center; gap: 0; }
+.signup-input-addon > span { flex-shrink: 0; display: grid; place-items: center; align-self: stretch; padding-inline: 11px; border: 1px solid #b8a59b; border-right: 0; border-radius: 11px 0 0 11px; background: #f7ebe3; color: #70412e; }
+.signup-input-addon input { border-start-start-radius: 0; border-end-start-radius: 0; }
+.signup-password { position: relative; }
+.signup-password input { border-radius: 11px; padding-right: 88px; }
+.signup-password-toggle { position: absolute; right: 6px; min-width: 68px; min-height: 38px; padding: 3px 8px; border: 0; border-radius: 7px; background: #f8ede6; color: #77311f; font-size: 12px; font-weight: 600; cursor: pointer; }
+.signup-password-toggle:hover { background: #f6dfd3; }
+.signup-form .field-hint { color: #66554b; font-size: 11px; font-weight: 400; }
+.signup-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.signup-form legend { margin-bottom: 5px; padding: 0; font-size: 13px; font-weight: 600; }
+.signup-form legend small { color: var(--muted); font-size: 11px; font-weight: 400; }
+.signup-extra-branch { margin-bottom: 10px; padding: 12px; border: 1px solid #eddbce; border-radius: 13px; background: #fff8f3; }
+.signup-extra-branch .signup-link { justify-self: start; grid-column: 1 / -1; }
+.signup-add { padding-inline: 11px; border: 1px solid #e6c5b5; border-radius: 9px; min-height: 39px; text-decoration: none; }
+.signup-add span { font-size: 17px; }
+.signup-add + .field-hint { margin-top: 5px; }
+.signup-code-input { width: min(100%, 330px); }
+.signup-code-input input { padding-inline: 15px; font-variant-numeric: tabular-nums; font-size: 20px; letter-spacing: .34em; }
+.signup-code-actions { display: flex; align-items: baseline; gap: 8px; margin-top: 5px; }
+.signup-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding-top: 15px; border-top: 1px solid #eee1d7; }
+.signup-actions .button { min-height: 47px; border-radius: 12px; }
+.signup-actions .button, .signup-form .signup-link { cursor: pointer; }
+.signup-actions .button:disabled, .signup-form .signup-link:disabled, #signup-plan-retry:disabled { opacity: .62; cursor: default; }
+.signup-actions .button .signup-submit-text { font-size: 13px; line-height: 1.2; }
+.signup-actions .button-primary { box-shadow: 0 11px 15px -12px #9b341f; }
+.signup-unavailable { padding: var(--signup-padding); color: var(--muted); font-size: 13px; }
+.signup-feedback, .signup-error { padding: 9px 12px; border-radius: 9px; color: #812b19; background: #fff0e6; font-size: 12px; overflow-wrap: anywhere; }
+.signup-feedback { color: #295843; background: #e8f5ef; }
+.signup-feedback:empty, .signup-error:empty { display: none; }
+.signup-plan .signup-error { margin-top: 8px; }
+.signup-success { display: grid; justify-items: start; gap: 12px; padding: var(--signup-padding); }
+.signup-success p { margin-top: 0; }
+.signup-success a { margin-top: 5px; }
+.signup-success-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: #dff0e5; color: #265641; font-size: 26px; }
+@media (prefers-reduced-motion: no-preference) {
+  .signup-step, .signup-success { animation: signup-appear .28s cubic-bezier(.22,.7,.33,1) both; }
+  @keyframes signup-appear {
+    from { opacity: .45; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (max-width: 860px) {
+  .signup-page { grid-template-columns: minmax(0, 1fr); width: min(610px, calc(100% - 36px)); gap: 20px; padding-top: 28px; }
+  .signup-intro { padding: 0; }
+  .signup-intro h1 { max-width: none; font-size: clamp(31px, 6vw, 46px); letter-spacing: -.064em; text-wrap: initial; }
+  .signup-intro > p { max-width: none; margin-top: 6px; font-size: 13px; }
+  .signup-intro-loading-title .booking-sheen { height: clamp(28px, 5vw, 42px); }
+  .signup-intro-loading-title .booking-sheen:last-child { display: none; }
+  .signup-intro-loading-copy { margin-top: 8px; }
+  .signup-plan { margin-top: 13px; padding: 10px 14px; border-radius: 16px; }
+  .signup-plan-main { margin-top: 2px; }
+  .signup-plan-features { margin-top: 6px; }
+  .signup-plan-features summary { min-height: 31px; padding-top: 6px; }
+}
+@media (max-width: 520px) {
+  .signup-page { --signup-padding: 15px; width: calc(100% - 24px); gap: 14px; padding-top: 19px; }
+  .signup-header { min-height: 62px; }
+  .signup-header .header-login { min-height: 40px; padding-inline: 11px; }
+  .signup-header .landing-opening-login { height: 40px; }
+  .signup-workspace { border-radius: 20px; }
+  .signup-progress { padding-block: 12px 8px; }
+  .signup-progress li { font-size: 11px; gap: 4px; }
+  .signup-step-number { width: 22px; height: 22px; border-radius: 7px; }
+  .signup-form { gap: 13px; padding-top: 19px; }
+  .signup-step { gap: 15px; }
+  .signup-fields, .signup-extra-branch { grid-template-columns: 1fr; gap: 11px; }
+  .signup-actions .button { padding-inline: 12px; }
+  .signup-actions .button-primary { flex: 1; }
+  .signup-loading-action { width: 100%; }
+}
